@@ -47,7 +47,7 @@ jobs:
           chmod -R a+rX _site
 
       - name: Configurar Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Enviar artefato do Pages
         uses: actions/upload-pages-artifact@v5
