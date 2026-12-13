@@ -13,6 +13,20 @@ _Nada ainda._
 
 ---
 
+## [1.2.0] - 2026-12-13
+
+### Added
+- **Convite para instalar o app** na própria página: um aviso no rodapé (**Instalar a CalcDirect**) aparece 2,5 s depois de abrir, sem atrapalhar a primeira conta.
+  - **Chrome, Edge e Samsung Internet:** o botão **Instalar** abre a janela nativa de instalação (evento `beforeinstallprompt`).
+  - **iPhone e iPad:** o botão abre o passo a passo do Safari (**Compartilhar → Adicionar à Tela de Início**), já que o Safari não tem instalação automática.
+  - **Agora não** esconde o convite por 7 dias; o item **Instalar app** continua nos menus **≡** e **⋮**.
+  - Nada aparece quando o app já está instalado (modo *standalone*) ou logo depois de instalar (evento `appinstalled`).
+
+### Changed
+- `PRIVACIDADE-E-TERMOS.md` e `privacidade.html` citam o novo item guardado no aparelho (data do “Agora não”).
+
+---
+
 ## [1.1.0] - 2026-12-13
 
 ### Added

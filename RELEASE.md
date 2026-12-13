@@ -1,4 +1,4 @@
-# CalcDirect v1.1.0
+# CalcDirect v1.2.0
 
 **Data da versão:** 13 de dezembro de 2026
 
@@ -26,7 +26,7 @@ Relatar problemas 	[Abrir uma *issue*](https://github.com/gerivanc/CalcDirect/is
 
 ## 📋 Visão geral
 
-O **🧮 CalcDirect** v1.1.0 traz cor para a calculadora sem anúncios. Além do teclado padrão e do modo científico que funcionam até no modo avião, agora são **27 temas de cores**, claros e escuros, que ficam salvos no aparelho e mudam até a cor da barra do celular.
+O **🧮 CalcDirect** v1.2.0 convida você a instalar a calculadora direto da página, e mantém a cor que chegou na v1.1.0. Além do teclado padrão e do modo científico que funcionam até no modo avião, agora são **27 temas de cores**, claros e escuros, que ficam salvos no aparelho e mudam até a cor da barra do celular.
 
 Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaScript puros no GitHub Pages, com CSP estrita sem `unsafe-inline`, instalável no celular e no computador.
 
@@ -34,6 +34,7 @@ Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaSc
 
 ## ✨ Novidades desta versão
 
+- **Convite para instalar**: botão **Instalar** no rodapé que abre a janela nativa no Android/Chrome/Edge e mostra o passo a passo no iPhone. “Agora não” respeita você por 7 dias.
 - **27 temas de cores**: 22 claros (do Verde clássico ao Ardósia) e 5 escuros (Noite verde, Meia-noite, Matrix, Cyber neon e Escuro laranja).
 - **Porcentagem como na calculadora de mão**: `200 + 10%` = `220`; `200 − 10%` = `180`.
 - **Política de Privacidade e Termos de Uso** no site e no repositório.
@@ -119,6 +120,7 @@ Abra <http://localhost:8000/>. Prefira o servidor local a abrir o arquivo direto
 
 ### Instalar como app
 
+- **Pela própria página:** toque em **Instalar** no aviso do rodapé (ou em **≡ / ⋮ → Instalar app**).
 - **Android (Chrome):** menu ⋮ → **Instalar app** ou **Adicionar à tela inicial**.
 - **iPhone/iPad (Safari):** Compartilhar → **Adicionar à Tela de Início**.
 - **Windows, macOS, Linux (Chrome/Edge):** ícone de instalar na barra de endereço.

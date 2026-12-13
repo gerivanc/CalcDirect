@@ -101,7 +101,7 @@ O CalcDirect corta esse caminho:
 
 **Por baixo do capô**
 
-- **PWA instalável** com ícones normais e *maskable*, tela cheia e modo retrato.
+- **PWA instalável com convite próprio**: botão **Instalar** que abre a janela nativa no Android/Chrome/Edge e passo a passo no iPhone; ícones normais e *maskable*, tela cheia e modo retrato.
 - **Offline-first**: *cache* versionado automaticamente a cada deploy.
 - **Interpretador próprio**, sem `eval()`: nada do que você digita é executado como código.
 - **CSP estrita** sem `unsafe-inline` e sem `unsafe-eval`, conferida pelo CI a cada *push*.
@@ -155,9 +155,11 @@ A metodologia completa, com todas as regras e limitações, está no [CALCDIRECT
 
 ## 📲 Instalar como app
 
-- **Android (Chrome):** menu ⋮ → **Instalar app** ou **Adicionar à tela inicial**.
-- **iPhone/iPad (Safari):** Compartilhar → **Adicionar à Tela de Início**.
-- **Windows, macOS, Linux (Chrome/Edge):** ícone de instalar na barra de endereço.
+A própria página convida: alguns segundos depois de abrir, aparece no rodapé o aviso **Instalar a CalcDirect**.
+
+- **Android, Windows, macOS e Linux (Chrome, Edge, Samsung Internet):** toque em **Instalar** e confirme na janela do navegador.
+- **iPhone/iPad (Safari):** toque em **Instalar** para ver o passo a passo: Compartilhar → **Adicionar à Tela de Início**.
+- Fechou o aviso? Ele volta em 7 dias, e o item **Instalar app** fica sempre nos menus **≡** e **⋮**.
 
 Depois de instalado, o CalcDirect abre em tela cheia, sem barra de endereço, e funciona offline.
 
@@ -298,7 +300,7 @@ Outras camadas: `referrer` `no-referrer`, histórico renderizado com `textConten
 A [Política de Privacidade e Termos de Uso](https://calc.gerivan.me/privacidade.html) completa está no site (menu **≡ → Privacidade e Termos**) e no arquivo [`PRIVACIDADE-E-TERMOS.md`](PRIVACIDADE-E-TERMOS.md). Em resumo:
 
 - As contas são feitas no seu aparelho. **Nada é enviado** ao autor ou a terceiros.
-- O histórico, o Ans, o modo, a unidade de ângulo e o tema ficam no `localStorage` **do seu navegador**, e você apaga quando quiser (**⋮ → Limpar histórico** ou limpando os dados do site).
+- O histórico, o Ans, o modo, a unidade de ângulo, o tema e a resposta ao convite de instalação ficam no `localStorage` **do seu navegador**, e você apaga quando quiser (**⋮ → Limpar histórico** ou limpando os dados do site).
 - Sem cookies, sem anúncios, sem analytics, sem fontes ou scripts de terceiros.
 
 ## 🆚 CalcDirect vs. calculadoras com anúncio

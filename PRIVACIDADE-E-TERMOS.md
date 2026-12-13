@@ -17,7 +17,7 @@
 ## 📌 Em 30 segundos
 
 - As contas que você faz **são calculadas só no seu aparelho**. Nada é enviado para o autor nem para ninguém.
-- O histórico, o último resultado (Ans), o modo, a unidade de ângulo e o tema ficam **salvos só no seu navegador**, para você não perdê-los ao fechar o app. Você apaga tudo quando quiser.
+- O histórico, o último resultado (Ans), o modo, a unidade de ângulo, o tema e a sua resposta ao convite de instalação ficam **salvos só no seu navegador**, para você não perdê-los ao fechar o app. Você apaga tudo quando quiser.
 - **Não há cadastro, cookies, anúncios nem estatísticas de acesso.**
 - O CalcDirect é uma ferramenta de apoio: confira resultados importantes antes de usá-los em decisões financeiras, médicas, de engenharia ou legais.
 
@@ -63,6 +63,10 @@ Nenhuma conta, resultado ou tecla pressionada é enviada pela internet. Não exi
 
 A opção **Copiar resultado** apenas *coloca* o número exibido na área de transferência do seu aparelho, quando você pede. O CalcDirect nunca lê o que já estava lá.
 
+### Instalar como app
+
+O convite **Instalar a CalcDirect** usa o recurso de instalação do próprio navegador (Chrome, Edge, Samsung Internet) ou mostra o passo a passo do Safari. A instalação é feita pelo sistema do aparelho, sem loja de apps, sem cadastro e sem nenhuma permissão extra.
+
 ### Funcionamento offline
 
 Na primeira visita, o navegador guarda uma cópia dos arquivos do próprio site (páginas, estilos, scripts e ícones) para que a calculadora abra mesmo sem internet. Essa cópia contém **só o código do site**, nunca as suas contas.
@@ -78,6 +82,7 @@ Para a calculadora lembrar de você entre uma visita e outra, o CalcDirect guard
 | Modo (padrão ou científica) | Abrir no mesmo modo da última vez |
 | Unidade de ângulo (graus ou radianos) | Manter a sua escolha nas funções trigonométricas |
 | Tema de cores | Abrir com a cor que você escolheu |
+| Data em que você tocou em “Agora não” no convite de instalação | Não repetir o convite por 7 dias |
 
 Esses dados **não saem do aparelho**, não são lidos pelo autor e não são compartilhados. Para apagá-los:
 
