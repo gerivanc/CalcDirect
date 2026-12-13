@@ -12,7 +12,7 @@
 
 ---
 
-> Este arquivo tem o mesmo texto da página [calc.gerivan.me/privacidade.html](https://calc.gerivan.me/privacidade.html) (arquivo [`docs/privacidade.html`](docs/privacidade.html)), gerada a partir dele por `tools/build_privacidade.py`. Ao mudar este arquivo, gere a página de novo.
+> Este arquivo tem o mesmo texto da página [calc.gerivan.me/privacidade.html](https://calc.gerivan.me/privacidade.html) (arquivo [`docs/privacidade.html`](docs/privacidade.html)), gerada a partir dele por `tools/build_privacidade.py`. 
 
 ## 📌 Em 30 segundos
 
