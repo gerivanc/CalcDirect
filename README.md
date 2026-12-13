@@ -378,4 +378,4 @@ Distribuído sob a licença MIT. Veja [LICENSE](LICENSE) para os detalhes.
 
 ---
 
-**CalcDirect - A calculadora sem anúncios** © 2026 - Gerivan Costa dos Santos
+**CalcDirect - A calculadora sem anúncios** - some o carrinho, não os anúncios © 2026 - Gerivan Costa dos Santos
