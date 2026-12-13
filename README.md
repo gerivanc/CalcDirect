@@ -157,7 +157,8 @@ A metodologia completa, com todas as regras e limitações, está no [CALCDIRECT
 
 A própria página convida: alguns segundos depois de abrir, aparece no rodapé o aviso **Instalar a CalcDirect**.
 
-- **Android, Windows, macOS e Linux (Chrome, Edge, Samsung Internet):** toque em **Instalar** e confirme na janela do navegador.
+- **Android:** toque em **Instalar**. Se o navegador já liberou a instalação, abre a janela nativa (com prévias do app); se não, aparece o passo a passo do Chrome, Samsung Internet, Firefox ou Edge.
+- **Windows, macOS e Linux (Chrome, Edge):** o aviso aparece quando o navegador libera a instalação; toque em **Instalar** e confirme.
 - **iPhone/iPad (Safari):** toque em **Instalar** para ver o passo a passo: Compartilhar → **Adicionar à Tela de Início**.
 - Fechou o aviso? Ele volta em 7 dias, e o item **Instalar app** fica sempre nos menus **≡** e **⋮**.
 

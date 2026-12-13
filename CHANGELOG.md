@@ -13,6 +13,19 @@ _Nada ainda._
 
 ---
 
+## [1.2.1] - 2026-12-13
+
+### Fixed
+- **Convite de instalação não aparecia no Android.** O Chrome para Android só dispara o `beforeinstallprompt` depois de um toque e cerca de 30 segundos de uso, e nunca quando o app já está instalado; o convite dependia só desse evento. Agora, no celular, o aviso **Instalar a CalcDirect** aparece 4 s após abrir mesmo sem o evento: se a janela nativa estiver disponível, ela abre; se não, aparece o passo a passo do navegador (Chrome, Samsung Internet, Firefox e Edge).
+- O evento `beforeinstallprompt` passa a ser capturado no `theme.js`, no `<head>`, para não se perder quando chega antes do `app.js`.
+- **Versão nova só aparecia na segunda abertura.** O *service worker* servia a página do cache antes da rede. Agora a navegação é “rede primeiro” (com limite de 3 s e cópia offline de reserva), e o pré-cache usa `cache: 'reload'` para não herdar arquivos antigos do cache HTTP.
+
+### Added
+- Detecção de app já instalado no Android (`getInstalledRelatedApps` + `related_applications` no manifesto): o convite não aparece para quem já instalou.
+- `screenshots` no `site.webmanifest` (modo padrão, científico e seletor de temas), que deixam a janela de instalação do Android maior e com prévias.
+
+---
+
 ## [1.2.0] - 2026-12-13
 
 ### Added

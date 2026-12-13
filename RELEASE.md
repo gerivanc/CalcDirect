@@ -1,4 +1,4 @@
-# CalcDirect v1.2.0
+# CalcDirect v1.2.1
 
 **Data da versão:** 13 de dezembro de 2026
 
@@ -34,7 +34,8 @@ Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaSc
 
 ## ✨ Novidades desta versão
 
-- **Convite para instalar**: botão **Instalar** no rodapé que abre a janela nativa no Android/Chrome/Edge e mostra o passo a passo no iPhone. “Agora não” respeita você por 7 dias.
+- **Convite para instalar**: botão **Instalar** no rodapé, que agora aparece também no Android mesmo antes de o Chrome liberar a instalação (abre a janela nativa quando disponível ou o passo a passo do navegador) e mostra o passo a passo no iPhone.
+- **Atualizações na hora**: a página vem da rede primeiro, então cada versão nova aparece já na primeira abertura, sem perder o modo offline. “Agora não” respeita você por 7 dias.
 - **27 temas de cores**: 22 claros (do Verde clássico ao Ardósia) e 5 escuros (Noite verde, Meia-noite, Matrix, Cyber neon e Escuro laranja).
 - **Porcentagem como na calculadora de mão**: `200 + 10%` = `220`; `200 − 10%` = `180`.
 - **Política de Privacidade e Termos de Uso** no site e no repositório.
