@@ -77,11 +77,13 @@
   <button id="mSci" role="menuitemradio" aria-checked="false">Científica</button>
   <hr>
   <button id="dTema">Temas de cores <span id="dTemaV"></span></button>
+  <button id="dInst" hidden>Instalar app <span>📲</span></button>
   <a href="privacidade.html">Privacidade e Termos</a>
   <a href="https://github.com/gerivanc/CalcDirect" rel="noopener">Código no GitHub</a>
   <div class="ver" id="ver">CalcDirect · offline · sem anúncios</div>
 </nav>
 <div class="menu" id="menu" role="menu">
+  <button id="oInst" hidden>Instalar app <span>📲</span></button>
   <button id="oTema">Tema <span id="oTemaV"></span></button>
   <button id="oAng">Ângulo <span id="oAngV">Graus</span></button>
   <button id="oClr">Limpar histórico</button>
@@ -96,6 +98,23 @@
   <div class="grid" id="thLight"></div>
   <h3>Escuros</h3>
   <div class="grid" id="thDark"></div>
+</section>
+<aside class="inst" id="inst" hidden aria-labelledby="instT">
+  <img src="icon-192.png" alt="" width="44" height="44">
+  <div class="txt"><strong id="instT">Instalar a CalcDirect</strong><span>Abre em tela cheia e funciona sem internet.</span></div>
+  <button class="go" id="instGo">Instalar</button>
+  <button class="no" id="instNo" aria-label="Agora não">✕</button>
+</aside>
+<section class="sheet" id="iosSheet" role="dialog" aria-modal="true" aria-labelledby="iosT">
+  <div class="grip"></div>
+  <h2 id="iosT">Instalar no iPhone ou iPad</h2>
+  <p>O Safari não tem botão de instalar automático. São três toques:</p>
+  <ol class="steps">
+    <li>Toque em <b>Compartilhar</b> <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 8 7h3v8h2V7h3zM5 10v10h14V10h-3v2h1v6H7v-6h1v-2z"/></svg> na barra do Safari.</li>
+    <li>Role e escolha <b>Adicionar à Tela de Início</b>.</li>
+    <li>Toque em <b>Adicionar</b>. Pronto: o ícone da CalcDirect aparece junto dos seus apps.</li>
+  </ol>
+  <button class="go wide" id="iosOk">Entendi</button>
 </section>
 
 <script src="config.js"></script>

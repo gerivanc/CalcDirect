@@ -161,7 +161,7 @@
   function closeMenus() {
     $('drawer').classList.remove('on');
     $('menu').classList.remove('on');
-    $('sheet').classList.remove('on');
+    document.querySelectorAll('.sheet').forEach(x => x.classList.remove('on'));
     $('scrim').classList.remove('on');
   }
 

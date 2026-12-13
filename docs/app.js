@@ -84,6 +84,60 @@
     }
   });
 
+  // Convite para instalar o app (PWA)
+  // Chrome/Edge/Samsung: guarda o evento beforeinstallprompt e abre a janela nativa no botão "Instalar".
+  // iPhone/iPad: o Safari não tem esse evento, então mostramos o passo a passo do "Adicionar à Tela de Início".
+  const INST_KEY = 'calc.installDismissed';
+  const WAIT_DAYS = 7;
+  let deferred = null;
+  const standalone = () => root.matchMedia('(display-mode: standalone)').matches ||
+    root.matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const dismissedRecently = () => {
+    try { const t = Number(JSON.parse(localStorage.getItem(INST_KEY))); return t > 0 && Date.now() - t < WAIT_DAYS * 864e5; }
+    catch (e) { return false; }
+  };
+  const remember = () => { try { localStorage.setItem(INST_KEY, JSON.stringify(Date.now())); } catch (e) { /* sem storage */ } };
+  function offerInstall(showBanner) {
+    if (standalone()) return;
+    $('dInst').hidden = false;
+    $('oInst').hidden = false;
+    if (showBanner && !dismissedRecently()) setTimeout(() => { if (!standalone()) $('inst').hidden = false; }, 2500);
+  }
+  function hideInstall() {
+    $('inst').hidden = true;
+    $('dInst').hidden = true;
+    $('oInst').hidden = true;
+  }
+  async function install() {
+    $('inst').hidden = true;
+    ui.closeMenus();
+    if (deferred) {
+      const ev = deferred;
+      deferred = null;
+      try {
+        ev.prompt();
+        const choice = await ev.userChoice;
+        if (choice && choice.outcome === 'accepted') hideInstall(); else remember();
+      } catch (e) { remember(); }
+    } else if (ios) {
+      open('iosSheet');
+    }
+  }
+  root.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();          // segura o aviso automático do navegador; o convite é nosso
+    deferred = e;
+    offerInstall(true);
+  });
+  root.addEventListener('appinstalled', () => { deferred = null; hideInstall(); });
+  $('instGo').addEventListener('click', install);
+  $('dInst').addEventListener('click', install);
+  $('oInst').addEventListener('click', install);
+  $('instNo').addEventListener('click', () => { $('inst').hidden = true; remember(); });
+  $('iosOk').addEventListener('click', ui.closeMenus);
+  if (ios) offerInstall(true);
+
   // PWA: só registra em HTTPS (GitHub Pages). Em visualizadores sandbox é ignorado.
   if ('serviceWorker' in navigator && root.location.protocol === 'https:') {
     root.addEventListener('load', () => {

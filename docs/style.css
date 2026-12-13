@@ -8,6 +8,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Montserrat",s
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 button:focus-visible,a:focus-visible{outline:2px solid var(--gt);outline-offset:-2px}
 svg{display:block}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Topo */
@@ -86,6 +87,21 @@ header h1{flex:1;margin:0 0 0 10px;font-size:26px;font-weight:500;letter-spacing
 .th:active{background:var(--press)}
 .th[aria-pressed=true]{border-color:var(--gt);background:var(--soft);font-weight:600}
 .sw{width:40px;height:40px;border-radius:50%;border:1px solid rgba(127,127,127,.35);box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}
+
+/* Convite para instalar (PWA) */
+.inst{position:fixed;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:584px;margin:auto;z-index:4;display:flex;align-items:center;gap:12px;padding:12px 10px 12px 14px;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.3);animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(120%)}to{transform:none}}
+.inst img{width:44px;height:44px;border-radius:10px;flex:none}
+.inst .txt{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.inst strong{font-size:16px}
+.inst span{font-size:13px;color:var(--dim)}
+.go{background:var(--g);color:var(--on);border-radius:22px;padding:0 18px;min-height:44px;font-weight:600;font-size:15px;flex:none}
+.go:active{background:var(--gd)}
+.go.wide{width:100%;margin-top:14px}
+.inst .no{width:40px;height:44px;color:var(--dim);font-size:18px;flex:none}
+.steps{margin:0;padding-left:22px;line-height:1.5}
+.steps li{margin:8px 0}
+.steps svg{display:inline-block;vertical-align:-4px;fill:var(--gt)}
 
 /* Páginas de texto (404 e privacidade) */
 .err-page{min-height:100dvh;display:grid;place-items:center;text-align:center;padding:24px}
