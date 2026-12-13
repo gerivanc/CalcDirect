@@ -85,27 +85,38 @@
   });
 
   // Convite para instalar o app (PWA)
-  // Chrome/Edge/Samsung: guarda o evento beforeinstallprompt e abre a janela nativa no botão "Instalar".
-  // iPhone/iPad: o Safari não tem esse evento, então mostramos o passo a passo do "Adicionar à Tela de Início".
+  // 1. Chrome/Edge/Samsung disparam "beforeinstallprompt" (capturado cedo no theme.js) → botão abre a janela nativa.
+  //    No Android esse evento só vem depois de ~30 s de uso e de um toque, e nunca vem se o app já está instalado.
+  // 2. Por isso, no celular o convite aparece mesmo sem o evento: o botão mostra o passo a passo do navegador.
+  // 3. iPhone/iPad: o Safari não tem instalação automática; o botão mostra o "Adicionar à Tela de Início".
   const INST_KEY = 'calc.installDismissed';
   const WAIT_DAYS = 7;
-  let deferred = null;
+  const ua = navigator.userAgent;
+  const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const android = /android/i.test(ua);
+  const mobile = ios || android;
+  let installed = false;
+  let bannerTimer = null;
+  const deferred = () => root.__calcBIP || null;
   const standalone = () => root.matchMedia('(display-mode: standalone)').matches ||
-    root.matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    root.matchMedia('(display-mode: fullscreen)').matches ||
+    root.matchMedia('(display-mode: minimal-ui)').matches || navigator.standalone === true;
   const dismissedRecently = () => {
     try { const t = Number(JSON.parse(localStorage.getItem(INST_KEY))); return t > 0 && Date.now() - t < WAIT_DAYS * 864e5; }
     catch (e) { return false; }
   };
   const remember = () => { try { localStorage.setItem(INST_KEY, JSON.stringify(Date.now())); } catch (e) { /* sem storage */ } };
-  function offerInstall(showBanner) {
-    if (standalone()) return;
+  const blocked = () => installed || standalone();
+
+  function offerInstall(delay) {
+    if (blocked()) return;
     $('dInst').hidden = false;
     $('oInst').hidden = false;
-    if (showBanner && !dismissedRecently()) setTimeout(() => { if (!standalone()) $('inst').hidden = false; }, 2500);
+    if (bannerTimer || dismissedRecently()) return;
+    bannerTimer = setTimeout(() => { if (!blocked()) $('inst').hidden = false; }, delay);
   }
   function hideInstall() {
+    clearTimeout(bannerTimer);
     $('inst').hidden = true;
     $('dInst').hidden = true;
     $('oInst').hidden = true;
@@ -113,30 +124,40 @@
   async function install() {
     $('inst').hidden = true;
     ui.closeMenus();
-    if (deferred) {
-      const ev = deferred;
-      deferred = null;
+    const ev = deferred();
+    if (ev) {
+      root.__calcBIP = null;               // o evento só pode ser usado uma vez
       try {
         ev.prompt();
         const choice = await ev.userChoice;
         if (choice && choice.outcome === 'accepted') hideInstall(); else remember();
       } catch (e) { remember(); }
-    } else if (ios) {
-      open('iosSheet');
+      return;
     }
+    // Sem o evento: passo a passo do navegador
+    document.querySelectorAll('#manSheet [data-os]').forEach(el => {
+      el.hidden = el.dataset.os !== (android ? 'android' : 'desktop');
+    });
+    open(ios ? 'iosSheet' : 'manSheet');
   }
-  root.addEventListener('beforeinstallprompt', e => {
-    e.preventDefault();          // segura o aviso automático do navegador; o convite é nosso
-    deferred = e;
-    offerInstall(true);
-  });
-  root.addEventListener('appinstalled', () => { deferred = null; hideInstall(); });
+
+  root.addEventListener('calc:installable', () => offerInstall(2500));
+  root.addEventListener('appinstalled', () => { installed = true; root.__calcBIP = null; hideInstall(); });
   $('instGo').addEventListener('click', install);
   $('dInst').addEventListener('click', install);
   $('oInst').addEventListener('click', install);
   $('instNo').addEventListener('click', () => { $('inst').hidden = true; remember(); });
   $('iosOk').addEventListener('click', ui.closeMenus);
-  if (ios) offerInstall(true);
+  $('manOk').addEventListener('click', ui.closeMenus);
+
+  if (deferred()) offerInstall(2500);      // o evento chegou antes deste script
+  else if (mobile) offerInstall(4000);     // celular: convida mesmo sem o evento
+  // App já instalado neste Android? (manifest → related_applications)
+  if (navigator.getInstalledRelatedApps) {
+    navigator.getInstalledRelatedApps().then(apps => {
+      if (apps && apps.length) { installed = true; hideInstall(); }
+    }).catch(() => { /* sem suporte */ });
+  }
 
   // PWA: só registra em HTTPS (GitHub Pages). Em visualizadores sandbox é ignorado.
   if ('serviceWorker' in navigator && root.location.protocol === 'https:') {

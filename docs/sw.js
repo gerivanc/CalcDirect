@@ -3,7 +3,7 @@
  * Ao lançar uma versão nova, suba CACHE_VERSION (padrão calc-vX.Y.Z, conferido no CI).
  * O deploy acrescenta o hash do commit, então o cache sempre se renova em produção.
  */
-const CACHE_VERSION = 'calc-v1.2.0';
+const CACHE_VERSION = 'calc-v1.2.1';
 
 // Sem estes o app não funciona: se um falhar, a instalação do SW falha.
 const REQUIRED_ASSETS = [
@@ -33,8 +33,9 @@ const OPTIONAL_ASSETS = [
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_VERSION);
-    await cache.addAll(REQUIRED_ASSETS);
-    await Promise.all(OPTIONAL_ASSETS.map(u => cache.add(u).catch(() => {})));
+    // cache: 'reload' ignora o cache HTTP do navegador, para a versão nova não herdar arquivos velhos
+    await cache.addAll(REQUIRED_ASSETS.map(u => new Request(u, { cache: 'reload' })));
+    await Promise.all(OPTIONAL_ASSETS.map(u => cache.add(new Request(u, { cache: 'reload' })).catch(() => {})));
     await self.skipWaiting();
   })());
 });
@@ -50,6 +51,28 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+
+  // Páginas (navegação): rede primeiro, para cada deploy aparecer já na primeira abertura.
+  // Sem rede (ou rede lenta, 3 s), usa a cópia guardada: o app continua funcionando offline.
+  if (req.mode === 'navigate') {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_VERSION);
+      try {
+        const res = await Promise.race([
+          fetch(req),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 3000))
+        ]);
+        if (res.ok && res.type === 'basic') cache.put(req, res.clone());
+        return res;
+      } catch (e) {
+        return (await caches.match(req, { ignoreSearch: true })) ||
+               (await caches.match('index.html')) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  // Demais arquivos: cache primeiro (o cache é trocado inteiro a cada versão).
   event.respondWith((async () => {
     const hit = await caches.match(req, { ignoreSearch: true });
     if (hit) return hit;
@@ -61,7 +84,6 @@ self.addEventListener('fetch', event => {
       }
       return res;
     } catch (e) {
-      if (req.mode === 'navigate') return (await caches.match('index.html')) || Response.error();
       return Response.error();
     }
   })());

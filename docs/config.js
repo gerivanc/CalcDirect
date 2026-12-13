@@ -7,7 +7,7 @@
   'use strict';
   root.CalcConfig = Object.freeze({
     appName: 'CalcDirect',
-    version: '1.2.0',
+    version: '1.2.1',
     historyLimit: 50,      // contas guardadas no histórico
     vibrateMs: 6,          // retorno tátil ao tocar (0 desliga)
     defaultDeg: true,      // true = graus, false = radianos

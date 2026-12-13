@@ -192,6 +192,14 @@
   }
   function current() { return find(document.documentElement.getAttribute('data-theme')); }
 
+  // Captura antecipada do convite de instalação do navegador: o evento pode chegar
+  // antes do app.js (fim da página). O app.js lê root.__calcBIP e o aviso "calc:installable".
+  root.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    root.__calcBIP = e;
+    root.dispatchEvent(new Event('calc:installable'));
+  });
+
   root.CalcThemes = Object.freeze({ list: Object.freeze(THEMES.map(Object.freeze)), apply: apply, set: set, current: current });
   apply(saved());
 })(self);
