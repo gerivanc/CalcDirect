@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3a8e3f">
+<title>Fórmula de Bhaskara (equação do 2º grau) · CalcDirect</title>
+<meta name="description" content="Resolva equações do 2º grau com a fórmula de Bhaskara: Δ, raízes, passo a passo, vértice e gráfico da parábola, até sem internet.">
+<link rel="canonical" href="https://calc.gerivan.me/bhaskara.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gerivan.me">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Fórmula de Bhaskara · CalcDirect">
+<meta property="og:description" content="Digite a, b e c e veja Δ, x₁ e x₂ com o passo a passo, o vértice e o gráfico da parábola.">
+<meta property="og:url" content="https://calc.gerivan.me/bhaskara.html">
+<meta property="og:image" content="https://calc.gerivan.me/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=1.4.0">
+<script src="fresh.js?v=1.4.0"></script>
+<script src="theme.js?v=1.4.0"></script>
+</head>
+<body class="unitpage quadpage">
+<header>
+  <a class="ib" href="./" aria-label="Voltar à calculadora"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg></a>
+  <h1>Fórmula de Bhaskara</h1>
+</header>
+
+<main class="units">
+  <section class="card" aria-labelledby="qT">
+    <h2 id="qT">Equação do 2º grau</h2>
+    <p class="qeq" id="qEq" aria-live="polite">ax² + bx + c = 0</p>
+    <div class="coef">
+      <div>
+        <label class="fld" for="qA">a</label>
+        <input id="qA" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1">
+      </div>
+      <div>
+        <label class="fld" for="qB">b</label>
+        <input id="qB" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="-10">
+      </div>
+      <div>
+        <label class="fld" for="qC">c</label>
+        <input id="qC" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="9">
+      </div>
+    </div>
+    <p class="hint">Use vírgula para decimais e o sinal de menos para negativos (ex.: −10 ou 2,5). Termo que não aparece na equação vale 0.</p>
+
+    <output id="qOut" class="res" aria-live="polite"></output>
+    <p id="qKind" class="kind"></p>
+
+    <h3>Passo a passo</h3>
+    <div id="qSteps" class="rule steps"></div>
+
+    <div class="acts">
+      <button type="button" class="go" id="qCopy">Copiar resultado</button>
+      <button type="button" class="go alt" id="qSave">Salvar no histórico</button>
+    </div>
+
+    <h3>Exemplos para testar</h3>
+    <div class="chips" id="qEx"></div>
+  </section>
+
+  <section class="card" id="qGraphCard" aria-labelledby="qGT">
+    <h2 id="qGT">Gráfico da parábola</h2>
+    <svg class="plot" id="qPlot" viewBox="0 0 320 210" role="img" aria-label="Gráfico da função"></svg>
+    <p class="legend" id="qLegend"></p>
+  </section>
+
+  <section class="card" id="qMoreCard" aria-labelledby="qMT">
+    <h2 id="qMT">Mais sobre esta equação</h2>
+    <table class="all"><tbody id="qMore"></tbody></table>
+  </section>
+
+  <section class="card" aria-labelledby="qHT">
+    <h2 id="qHT">Histórico</h2>
+    <p class="hint">Fica só neste aparelho. Toque numa equação para abrir de novo.</p>
+    <ul class="qhist" id="qHist"></ul>
+    <button type="button" class="go alt" id="qClear" hidden>Limpar histórico</button>
+  </section>
+
+  <section class="card" aria-labelledby="qLT">
+    <h2 id="qLT">Como funciona</h2>
+    <p>Toda equação do 2º grau pode ser escrita como <b>ax² + bx + c = 0</b>, com <b>a ≠ 0</b>. A fórmula de Bhaskara resolve em duas etapas: primeiro o discriminante, depois as raízes.</p>
+    <div class="rule">Δ = b² − 4·a·c<br>x = (−b ± √Δ) ÷ 2a</div>
+    <h3>O que o Δ diz</h3>
+    <ul class="rel">
+      <li><b>Δ &gt; 0:</b> duas raízes reais diferentes (a parábola corta o eixo x em dois pontos).</li>
+      <li><b>Δ = 0:</b> uma raiz real dupla (a parábola só encosta no eixo x, no vértice).</li>
+      <li><b>Δ &lt; 0:</b> nenhuma raiz real (a parábola não toca o eixo x); as raízes são números complexos.</li>
+    </ul>
+    <h3>Para conferir</h3>
+    <ul class="rel">
+      <li><b>Soma das raízes:</b> x₁ + x₂ = −b ÷ a</li>
+      <li><b>Produto das raízes:</b> x₁ · x₂ = c ÷ a</li>
+      <li><b>Vértice:</b> xᵥ = −b ÷ 2a e yᵥ = −Δ ÷ 4a</li>
+    </ul>
+    <p class="tip">Exemplo: em x² − 10x + 9 = 0, Δ = (−10)² − 4·1·9 = 100 − 36 = 64. Como √64 = 8, x₁ = (10 + 8) ÷ 2 = 9 e x₂ = (10 − 8) ÷ 2 = 1.</p>
+  </section>
+
+  <p class="note">Tudo é calculado no seu aparelho e funciona sem internet. O histórico fica guardado só neste navegador.</p>
+</main>
+
+<script src="core.js?v=1.4.0"></script>
+<script src="quad.js?v=1.4.0"></script>
+<script src="bhaskara.js?v=1.4.0"></script>
+</body>
+</html>

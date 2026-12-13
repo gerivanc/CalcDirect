@@ -97,6 +97,13 @@ O CalcDirect corta esse caminho:
 - **Converte na hora**, mostra a **regra de três passo a passo** (ou a fórmula, na temperatura) e o mesmo valor em todas as unidades.
 - **Para aprender**: unidade-padrão do SI, relações entre as unidades e exemplos resolvidos em cada grandeza. No mol, converte para a quantidade de entidades e calcula o total de átomos de uma molécula.
 
+**Fórmula de Bhaskara** (☰ → **Bhaskara (2º grau)**)
+
+- Três campos (**a**, **b**, **c**) com teclado numérico no celular e a equação montada enquanto você digita.
+- **Δ, x₁ e x₂** com o **passo a passo**; para Δ < 0, as **raízes complexas**.
+- **Gráfico da parábola**, vértice, valor mínimo/máximo, concavidade, soma e produto das raízes e forma fatorada.
+- Resolve o **1º grau** quando a = 0, tem **exemplos prontos**, **histórico próprio** e **Copiar resultado**.
+
 **Conforto**
 
 - **Histórico** das últimas 50 contas (toque em **^** ou no relógio). Tocar num item reaproveita o resultado.
@@ -111,7 +118,8 @@ O CalcDirect corta esse caminho:
 - **Offline-first**: *cache* versionado automaticamente a cada deploy.
 - **Interpretador próprio**, sem `eval()`: nada do que você digita é executado como código.
 - **CSP estrita** sem `unsafe-inline` e sem `unsafe-eval`, conferida pelo CI a cada *push*.
-- **Testes automáticos** do motor de cálculo, dos temas e do conversor de unidades antes de cada publicação.
+- **Testes automáticos** do motor de cálculo, dos temas, do conversor de unidades e da fórmula de Bhaskara antes de cada publicação.
+- **Versão no endereço** de cada CSS/JS (`style.css?v=…`) e conferência pelo `fresh.js`: depois de uma atualização, nenhuma página abre com o estilo de outra versão.
 
 ## 🎨 27 temas de cores
 
@@ -214,6 +222,7 @@ CalcDirect/
 │   ├── index.html                   # estrutura da calculadora (sem CSS/JS embutido)
 │   ├── privacidade.html             # Política de Privacidade e Termos (gerada do .md)
 │   ├── unidades.html                # unidades de medida: conhecer e converter (8 grandezas)
+│   ├── bhaskara.html                # fórmula de Bhaskara: equação do 2º grau
 │   ├── style.css                    # visual e os 27 temas
 │   ├── theme.js                     # lista de temas; carregado no <head> para não piscar
 │   ├── config.js                    # configuração pública (sem segredos)
@@ -221,6 +230,9 @@ CalcDirect/
 │   ├── ui.js                        # teclas, visor, histórico e menus
 │   ├── units.js                     # unidades de medida: dados e conversões (sem eval)
 │   ├── unidades.js                  # tela da página de unidades
+│   ├── quad.js                      # equação do 2º grau: Δ, raízes, vértice (sem eval)
+│   ├── bhaskara.js                  # tela da página de Bhaskara (gráfico em SVG, histórico)
+│   ├── fresh.js                     # confere se o CSS é da mesma versão da página
 │   ├── app.js                       # eventos, teclado físico, temas e service worker
 │   ├── sw.js                        # service worker (offline-first)
 │   ├── site.webmanifest             # PWA
@@ -234,6 +246,8 @@ CalcDirect/
 ├── tests/
 │   ├── core.test.js                 # motor de cálculo, formatação e erros
 │   ├── themes.test.js               # cada tema tem cor e amostra no CSS
+│   ├── bhaskara.test.js             # fórmula de Bhaskara: Δ, raízes, complexas, 1º grau e precisão
+│   ├── version.test.js              # versão igual em config, sw, fresh, CSS e páginas
 │   └── units.test.js                # conversor de unidades: 8 grandezas, regra de três e leitura pt-BR
 │
 ├── tools/
@@ -271,6 +285,8 @@ Rode os mesmos testes do CI (precisa de **Node.js 18+**):
 node tests/core.test.js     # motor de cálculo
 node tests/themes.test.js   # temas
 node tests/units.test.js    # conversor de unidades
+node tests/bhaskara.test.js # fórmula de Bhaskara
+node tests/version.test.js  # versão única
 ```
 
 | Workflow | Quando roda | O que faz |

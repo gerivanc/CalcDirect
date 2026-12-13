@@ -2,8 +2,14 @@
  * CalcDirect — service worker (cache-first, 100% offline após a 1ª visita).
  * Ao lançar uma versão nova, suba CACHE_VERSION (padrão calc-vX.Y.Z, conferido no CI).
  * O deploy acrescenta o hash do commit, então o cache sempre se renova em produção.
+ *
+ * As páginas pedem CSS e JS como nome?v=versão (ex.: style.css?v=1.4.0). Cada versão
+ * tem endereços próprios: uma página nova nunca recebe o estilo de uma versão antiga.
+ * O deploy troca ?v=X.Y.Z por ?v=X.Y.Z-hash nas páginas, igual ao CACHE_VERSION.
  */
-const CACHE_VERSION = 'calc-v1.3.1';
+const CACHE_VERSION = 'calc-v1.4.0';
+const V = CACHE_VERSION.slice('calc-v'.length);
+const versioned = u => /\.(css|js)$/.test(u) ? u + '?v=' + V : u;
 
 // Sem estes o app não funciona: se um falhar, a instalação do SW falha.
 const REQUIRED_ASSETS = [
@@ -18,7 +24,11 @@ const REQUIRED_ASSETS = [
   'site.webmanifest',
   'unidades.html',
   'units.js',
-  'unidades.js'
+  'unidades.js',
+  'fresh.js',
+  'bhaskara.html',
+  'quad.js',
+  'bhaskara.js'
 ];
 
 // Desejáveis, mas não bloqueiam a instalação se faltarem.
@@ -37,8 +47,8 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_VERSION);
     // cache: 'reload' ignora o cache HTTP do navegador, para a versão nova não herdar arquivos velhos
-    await cache.addAll(REQUIRED_ASSETS.map(u => new Request(u, { cache: 'reload' })));
-    await Promise.all(OPTIONAL_ASSETS.map(u => cache.add(new Request(u, { cache: 'reload' })).catch(() => {})));
+    await cache.addAll(REQUIRED_ASSETS.map(u => new Request(versioned(u), { cache: 'reload' })));
+    await Promise.all(OPTIONAL_ASSETS.map(u => cache.add(new Request(versioned(u), { cache: 'reload' })).catch(() => {})));
     await self.skipWaiting();
   })());
 });
@@ -51,6 +61,14 @@ self.addEventListener('activate', event => {
   })());
 });
 
+// Página direto do servidor (cache: 'no-cache' revalida e ignora o cache HTTP de até 10 min do
+// GitHub Pages). Um pedido de navegação não aceita opções novas, então é refeito pelo endereço;
+// se o servidor redirecionar, segue o pedido original, que o navegador sabe redirecionar.
+async function fresh(req) {
+  const res = await fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }));
+  return res.redirected ? fetch(req) : res;
+}
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
@@ -62,7 +80,7 @@ self.addEventListener('fetch', event => {
       const cache = await caches.open(CACHE_VERSION);
       try {
         const res = await Promise.race([
-          fetch(req),
+          fresh(req),
           new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 3000))
         ]);
         if (res.ok && res.type === 'basic') cache.put(req, res.clone());
@@ -75,9 +93,10 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Demais arquivos: cache primeiro (o cache é trocado inteiro a cada versão).
+  // Demais arquivos: cache primeiro, pelo endereço exato (com ?v=versão).
+  // Endereço de outra versão não casa com o cache: vem da rede.
   event.respondWith((async () => {
-    const hit = await caches.match(req, { ignoreSearch: true });
+    const hit = await caches.match(req);
     if (hit) return hit;
     try {
       const res = await fetch(req);

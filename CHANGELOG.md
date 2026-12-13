@@ -13,6 +13,27 @@ _Nada ainda._
 
 ---
 
+## [1.4.0] - 2026-12-13
+
+### Added
+- **Fórmula de Bhaskara**: nova página `bhaskara.html`, aberta pelo menu lateral (☰ → **Bhaskara (2º grau)**). Você digita **a**, **b** e **c** (com teclado numérico no celular) e vê na hora:
+  - a equação montada enquanto digita (ex.: `x² − 10x + 9 = 0`);
+  - o **Δ**, as raízes **x₁** e **x₂** e o **passo a passo** completo;
+  - para Δ < 0, as **raízes complexas** (ex.: `−1 ± 2i`);
+  - **gráfico da parábola** com raízes e vértice;
+  - vértice, valor mínimo/máximo, concavidade, soma e produto das raízes e forma fatorada.
+- A página também resolve o **1º grau** quando a = 0, traz **exemplos prontos** (Δ > 0, Δ = 0, Δ < 0, incompletas, a < 0), um **histórico próprio** (até 20 equações, só no aparelho) e o botão **Copiar resultado**. Os coeficientes ficam no endereço (`#a=1&b=-10&c=9`), para recarregar ou compartilhar.
+- As raízes usam a forma numericamente estável da fórmula, que não perde algarismos quando b² é muito maior que 4ac, e um Δ que deveria ser 0 mas sobra resíduo do ponto flutuante é tratado como 0.
+- `docs/quad.js` (cálculo, sem `eval`), `docs/bhaskara.js` (tela) e os testes `tests/bhaskara.test.js` e `tests/version.test.js`, que rodam no CI e no deploy.
+
+### Fixed
+- **Página desordenada ao abrir pela primeira vez** (Unidades de medida, e o mesmo valeria para qualquer página nova): a página vinha da rede, mas o `style.css` vinha do cache antigo do *service worker*, que ainda não tinha os estilos dela; só um CTRL+F5 ou "puxar para atualizar" arrumava. Agora:
+  - CSS e JS são pedidos com a versão no endereço (`style.css?v=1.4.0`, e o deploy acrescenta o hash do commit), e o *service worker* só aceita o arquivo da mesma versão;
+  - o novo `fresh.js` confere se o estilo carregado é da versão da página; se um cache antigo misturar versões, apaga esse cache e troca o estilo na hora, sem tela desordenada e sem precisar atualizar à mão;
+  - o CI confere que a versão é a mesma em `config.js`, `sw.js`, `fresh.js`, `style.css` e nas páginas.
+
+---
+
 ## [1.3.1] - 2026-12-13
 
 ### Changed

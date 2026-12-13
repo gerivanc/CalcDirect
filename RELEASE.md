@@ -1,4 +1,4 @@
-# CalcDirect v1.3.1
+# CalcDirect v1.4.0
 
 **Data da versão:** 13 de dezembro de 2026
 
@@ -26,13 +26,18 @@ Relatar problemas 	[Abrir uma *issue*](https://github.com/gerivanc/CalcDirect/is
 
 ## 📋 Visão geral
 
-O **🧮 CalcDirect** v1.3.0 traz a página **Unidades de medida**, para conhecer e converter as unidades de 8 grandezas, e ajusta o modo científico para caber inteiro em celulares como o Galaxy A34 e o A14. Ele continua convidando você a instalar a calculadora direto da página. Além do teclado padrão e do modo científico que funcionam até no modo avião, agora são **27 temas de cores**, claros e escuros, que ficam salvos no aparelho e mudam até a cor da barra do celular.
+O **🧮 CalcDirect** v1.4.0 traz a **fórmula de Bhaskara** e garante que as páginas abram arrumadas já na primeira vez. A v1.3 trouxe a página **Unidades de medida**, para conhecer e converter as unidades de 8 grandezas, e ajusta o modo científico para caber inteiro em celulares como o Galaxy A34 e o A14. Ele continua convidando você a instalar a calculadora direto da página. Além do teclado padrão e do modo científico que funcionam até no modo avião, agora são **27 temas de cores**, claros e escuros, que ficam salvos no aparelho e mudam até a cor da barra do celular.
 
 Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaScript puros no GitHub Pages, com CSP estrita sem `unsafe-inline`, instalável no celular e no computador.
 
 ---
 
 ## ✨ Novidades desta versão
+
+- **Fórmula de Bhaskara** (☰ → **Bhaskara (2º grau)**): digite a, b e c e veja Δ, x₁ e x₂ com o passo a passo, raízes complexas quando Δ < 0, gráfico da parábola, vértice, soma e produto, forma fatorada, exemplos prontos e histórico próprio. Resolve também o 1º grau quando a = 0.
+- **Páginas sempre arrumadas**: abrir Unidades de medida (ou qualquer página nova) logo depois de uma atualização não mostra mais a tela desordenada, sem precisar de CTRL+F5 ou de puxar para atualizar.
+
+### Na v1.3
 
 - **Resultado ao vivo maior**: o número que aparece embaixo da conta ficou maior e mais fácil de ler.
 - **Unidades de medida** (☰ → **Unidades de medida**): converta massa, volume, pressão, temperatura, comprimento, energia na forma de calor, tempo e mol, com a regra de três passo a passo, o valor em todas as unidades e uma seção para conhecer cada unidade. Funciona offline.
@@ -56,6 +61,7 @@ Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaSc
 - **Modo científico**: `sin`, `cos`, `tan` e inversas (DEG/RAD), `ln`, `log`, `√`, `x²`, `xʸ`, `n!`, `1/x`, `|x|`, `π`, `e`, `EXP` e `Ans`.
 - **Resultado ao vivo**, **histórico** das últimas 50 contas e **Copiar resultado**.
 - **Unidades de medida**: 8 grandezas, com conversão, regra de três e explicações.
+- **Fórmula de Bhaskara**: Δ, raízes reais e complexas, passo a passo, gráfico, vértice e histórico.
 - **Offline-first**: funciona sem internet depois da primeira visita.
 - **Teclado físico** no computador e retorno tátil no Android.
 - **PWA instalável**, em tela cheia e modo retrato.

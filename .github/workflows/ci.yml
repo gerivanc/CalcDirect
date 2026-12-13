@@ -41,6 +41,12 @@ jobs:
       - name: Conversor de unidades (8 grandezas, regra de três, leitura pt-BR)
         run: node tests/units.test.js
 
+      - name: Fórmula de Bhaskara (Δ, raízes reais e complexas, 1º grau, precisão)
+        run: node tests/bhaskara.test.js
+
+      - name: Versão única (config, sw, fresh, style.css e ?v= das páginas)
+        run: node tests/version.test.js
+
       - name: Sintaxe dos scripts
         run: |
           shopt -s nullglob
@@ -79,7 +85,7 @@ jobs:
 
       - name: CSP sem 'unsafe-inline'/'unsafe-eval' e sem script/estilo inline
         run: |
-          for f in docs/index.html docs/404.html docs/privacidade.html docs/unidades.html; do
+          for f in docs/index.html docs/404.html docs/privacidade.html docs/unidades.html docs/bhaskara.html; do
             [ -f "$f" ] || { echo "::error file=$f::Arquivo ausente"; exit 1; }
             csp=$(grep -o 'http-equiv="Content-Security-Policy" content="[^"]*"' "$f" || true)
             [ -n "$csp" ] || { echo "::error file=$f::Sem CSP"; exit 1; }

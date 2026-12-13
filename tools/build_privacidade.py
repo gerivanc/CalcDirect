@@ -66,8 +66,9 @@ html = f"""<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="style.css">
-<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css?v=1.4.0">
+<script src="fresh.js?v=1.4.0"></script>
+<script src="theme.js?v=1.4.0"></script>
 </head>
 <body class="docpage">
 <main class="doc">

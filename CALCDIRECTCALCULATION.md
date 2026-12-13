@@ -214,6 +214,37 @@ arredondada a 15 algarismos significativos para limpar o ruído do ponto flutuan
 
 ---
 
+# 🔢 Fórmula de Bhaskara
+
+A página **Bhaskara (2º grau)** (`docs/bhaskara.html`) usa as funções de `docs/quad.js`, testadas em `tests/bhaskara.test.js`.
+
+Para `ax² + bx + c = 0`:
+
+```
+Δ = b² − 4·a·c
+x = (−b ± √Δ) ÷ 2a        x₁ usa o "+", x₂ usa o "−"
+```
+
+| Caso | O que a tela mostra |
+|---|---|
+| Δ > 0 | duas raízes reais diferentes, x₁ e x₂ |
+| Δ = 0 | uma raiz real dupla, x₁ = x₂ = −b ÷ 2a |
+| Δ < 0 | sem raízes reais; as raízes complexas `−b ÷ 2a ± (√−Δ ÷ 2|a|)·i` |
+| a = 0, b ≠ 0 | equação do 1º grau: x = −c ÷ b |
+| a = b = 0 | `0 = 0` (qualquer x) ou `c = 0` falso (nenhum x) |
+
+Exemplo: `x² − 10x + 9 = 0` → Δ = (−10)² − 4·1·9 = 100 − 36 = **64**, √Δ = 8, x₁ = (10 + 8) ÷ 2 = **9** e x₂ = (10 − 8) ÷ 2 = **1**.
+
+**Precisão.** A fórmula escolar perde algarismos quando b² é muito maior que 4ac (em `−b + √Δ`, dois números quase iguais se cancelam). Por isso o cálculo usa a forma equivalente e estável: `q = −(b + sinal(b)·√Δ) ÷ 2`, com uma raiz `q ÷ a` e a outra `c ÷ q`. Em `x² − 10⁸x + 1 = 0`, a raiz pequena sai `1E−8` exata. O passo a passo continua mostrando a fórmula escolar.
+
+**Δ quase zero.** Com decimais, o ponto flutuante pode deixar um resíduo em Δ (em `x² + 0,2x + 0,01`, Δ dá `6,9 × 10⁻¹⁸` em vez de 0). Quando `|Δ| ≤ 10⁻¹² × maior(b², |4ac|)`, Δ é tratado como 0.
+
+**Também na tela:** vértice `V(−b ÷ 2a; −Δ ÷ 4a)`, concavidade (para cima se a > 0), ponto `(0; c)` no eixo y, soma `−b ÷ a` e produto `c ÷ a` das raízes (relações de Girard) e forma fatorada `a(x − x₁)(x − x₂)`.
+
+**Por que JavaScript e não Python.** O CalcDirect é um site estático no GitHub Pages, que não roda Python no servidor. No navegador, Python exigiria baixar um interpretador inteiro (Pyodide, cerca de 10 MB) e liberar `wasm-unsafe-eval` na CSP, o que deixaria a página lenta, mais pesada offline e menos segura. O JavaScript roda nativo, offline e com a CSP estrita, e os resultados são os mesmos: os dois usam números de ponto flutuante IEEE 754 de 64 bits.
+
+---
+
 # 🚧 Limitações conhecidas
 
 - **Precisão:** inteiros acima de `2⁵³` (≈ 9 × 10¹⁵) perdem exatidão, e o visor mostra 12 algarismos significativos. Para cálculos financeiros de grande valor, confira por outro meio.

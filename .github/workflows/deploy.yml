@@ -38,6 +38,9 @@ jobs:
         run: |
           node tests/core.test.js
           node tests/themes.test.js
+          node tests/units.test.js
+          node tests/bhaskara.test.js
+          node tests/version.test.js
 
       - name: Montar _site com versão de cache única
         run: |
@@ -48,6 +51,10 @@ jobs:
           grep -Eq "const CACHE_VERSION = 'calc-v[0-9]+\.[0-9]+\.[0-9]+'" _site/sw.js
           sed -i -E "s/const CACHE_VERSION = '(calc-v[0-9]+\.[0-9]+\.[0-9]+)'/const CACHE_VERSION = '\1-${GITHUB_SHA::7}'/" _site/sw.js
           grep -o "const CACHE_VERSION = '[^']*'" _site/sw.js
+          # CSS/JS das páginas com o mesmo carimbo do cache (style.css?v=X.Y.Z-hash):
+          # cada deploy tem endereços próprios, então nenhum cache antigo mistura versões
+          sed -i -E "s/\?v=([0-9]+\.[0-9]+\.[0-9]+)\"/?v=\1-${GITHUB_SHA::7}\"/g" _site/*.html
+          grep -c "?v=.*-${GITHUB_SHA::7}" _site/index.html
           chmod -R a+rX _site
 
       - name: Configurar Pages
