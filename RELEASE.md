@@ -162,4 +162,4 @@ Obrigado por usar o **CalcDirect**! A calculadora sem anúncios. 🧮
 
 ---
 
-#### Copyright © 2026 Gerivan Costa dos Santos
+#### **CalcDirect - A calculadora sem anúncios** - some o carrinho, não os anúncios © 2026 - Gerivan Costa dos Santos
