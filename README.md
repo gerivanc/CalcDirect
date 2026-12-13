@@ -1,1 +1,351 @@
-# CalcDirect
+<div align="center">
+
+<a href="https://calc.gerivan.me/"><img src="docs/og-image.png" alt="CalcDirect: a calculadora do celular sem anúncios. Padrão e científica, até offline. Três celulares mostrando a calculadora nos temas rosa, verde e Matrix" width="900"></a>
+
+# 🧮 CalcDirect
+
+### *A calculadora do celular **sem anúncios**. Padrão e científica, abre em tela cheia, funciona até no modo avião e vem com 27 temas de cores.*
+
+[![Usar agora](https://img.shields.io/badge/usar%20agora-calc.gerivan.me-6FDC74?style=for-the-badge&labelColor=0C1410)](https://calc.gerivan.me/)
+[![CI](https://img.shields.io/github/actions/workflow/status/gerivanc/CalcDirect/ci.yml?branch=main&style=for-the-badge&label=testes&labelColor=0C1410)](https://github.com/gerivanc/CalcDirect/actions/workflows/ci.yml)
+[![Deploy](https://img.shields.io/github/actions/workflow/status/gerivanc/CalcDirect/deploy.yml?branch=main&style=for-the-badge&label=deploy&labelColor=0C1410)](https://github.com/gerivanc/CalcDirect/actions/workflows/deploy.yml)
+<br>
+[![Anúncios](https://img.shields.io/badge/anúncios-zero-FF5C8A?style=for-the-badge&labelColor=0C1410)](#-privacidade)
+[![Offline](https://img.shields.io/badge/offline-sim-64B5F6?style=for-the-badge&labelColor=0C1410)](#-funcionalidades)
+[![Temas](https://img.shields.io/badge/temas-27-FFB300?style=for-the-badge&labelColor=0C1410)](#-27-temas-de-cores)
+[![PWA](https://img.shields.io/badge/PWA-instalável-E040FB?style=for-the-badge&labelColor=0C1410)](#-instalar-como-app)
+[![CSP](https://img.shields.io/badge/CSP-sem%20unsafe--inline-6FDC74?style=for-the-badge&labelColor=0C1410)](#️-segurança-do-front-end)
+[![Licença MIT](https://img.shields.io/badge/licença-MIT-FFFFFF?style=for-the-badge&labelColor=0C1410)](LICENSE)
+
+**🌐 Abrir a calculadora:** [**calc.gerivan.me**](https://calc.gerivan.me/) · **📲 Instalar:** abra no celular e toque em *Instalar app*
+
+</div>
+
+---
+
+## 📑 Sumário
+
+1. [O que é](#-o-que-é)
+2. [O problema que ele resolve](#-o-problema-que-ele-resolve)
+3. [Demo ao vivo](#-demo-ao-vivo)
+4. [Funcionalidades](#-funcionalidades)
+5. [27 temas de cores](#-27-temas-de-cores)
+6. [Como usar](#-como-usar)
+7. [Instalar como app](#-instalar-como-app)
+8. [Como as contas são feitas](#-como-as-contas-são-feitas)
+9. [Estrutura do projeto](#️-estrutura-do-projeto)
+10. [Rodando localmente](#️-rodando-localmente)
+11. [Testes e GitHub Actions](#-testes-e-github-actions)
+12. [Publicação no GitHub Pages](#️-publicação-no-github-pages)
+13. [Segurança do front-end](#️-segurança-do-front-end)
+14. [Privacidade](#-privacidade)
+15. [CalcDirect vs. calculadoras com anúncio](#-calcdirect-vs-calculadoras-com-anúncio)
+16. [Documentação do projeto](#-documentação-do-projeto)
+17. [Contribuindo](#-contribuindo)
+18. [Licença](#-licença)
+
+---
+
+## 📌 O que é
+
+**CalcDirect** é uma calculadora gratuita, **padrão e científica**, que roda no navegador e se instala no celular como um aplicativo. Ela abre em tela cheia, funciona **sem internet** depois da primeira visita e não mostra **nenhum anúncio**.
+
+- **Sem anúncios.** Nem banner, nem vídeo, nem tela cheia entre uma conta e outra.
+- **Sem cadastro e sem servidor.** É um site estático no GitHub Pages, em HTML, CSS e JavaScript puros, sem framework e sem dependências.
+- **Sem rastreamento.** Nenhum analytics, cookie, fonte ou script de terceiros. A CSP só deixa a página falar com o próprio site.
+- **Offline de verdade.** Um *service worker* guarda o app no aparelho: no mercado sem sinal ou no modo avião, a conta sai do mesmo jeito.
+- **Do seu jeito.** 27 temas de cores, claros e escuros, que ficam salvos no aparelho.
+
+## 🎯 O problema que ele resolve
+
+Você está no mercado, quer somar os itens do carrinho ou conferir um desconto, abre a calculadora do celular e... aparece um anúncio. Fecha, aparece outro. Muitos apps de calculadora gratuitos vivem de propaganda, e alguns ainda pedem permissões que uma calculadora não precisa.
+
+O CalcDirect corta esse caminho:
+
+- **abre direto no teclado**, em tela cheia, como a calculadora nativa do Android;
+- **não depende de bloqueador de anúncios** nem de DNS filtrado, porque não tem anúncio para bloquear;
+- **não pede permissão nenhuma**: nada de localização, contatos, câmera ou microfone;
+- **funciona sem sinal**, depois de aberta uma vez.
+
+## 🌐 Demo ao vivo
+
+- 🚀 **Aplicação:** https://calc.gerivan.me/
+- 📁 **Código-fonte:** https://github.com/gerivanc/CalcDirect/
+- 🐛 **Reportar problema ou sugerir melhoria:** https://github.com/gerivanc/CalcDirect/issues/new/choose
+- 📋 **Notas da versão:** [RELEASE.md](RELEASE.md) · **Histórico:** [CHANGELOG.md](CHANGELOG.md)
+- 🔒 **Privacidade e Termos:** https://calc.gerivan.me/privacidade.html
+- 👤 **Autor:** https://github.com/gerivanc/
+
+## ✨ Funcionalidades
+
+**Teclado padrão**
+
+- As quatro operações, **porcentagem inteligente** (`200 + 10%` = `220`; `200 × 10%` = `20`), **C**, **⌫** e **±**.
+- **( )** inteligente: decide sozinho se abre ou fecha o parêntese. Parênteses esquecidos são fechados ao tocar em **=**.
+- **00** para digitar valores redondos mais rápido, e **vírgula decimal** com separador de milhar no padrão brasileiro (`1.250,75`).
+- **Resultado ao vivo**: a prévia aparece embaixo da conta enquanto você digita.
+
+**Modo científico** (toque em **•••**)
+
+- `sin`, `cos`, `tan` e as inversas, em **graus (DEG)** ou **radianos (RAD)**.
+- `ln`, `log`, `√`, `x²`, `xʸ`, `n!`, `1/x`, `|x|`, `π`, `e`, notação **EXP** e **Ans** (último resultado).
+- **Multiplicação implícita**: `2π` e `3(4+1)` funcionam como no papel.
+
+**Conforto**
+
+- **Histórico** das últimas 50 contas (toque em **^** ou no relógio). Tocar num item reaproveita o resultado.
+- **27 temas de cores**, com a barra do sistema do celular acompanhando a cor escolhida.
+- **Teclado físico** no computador: números, `+ - * /`, `^`, `( )`, `%`, Enter, Backspace e Esc.
+- **Copiar resultado** pelo menu **⋮**.
+- **Retorno tátil** leve ao tocar (no Android).
+
+**Por baixo do capô**
+
+- **PWA instalável** com ícones normais e *maskable*, tela cheia e modo retrato.
+- **Offline-first**: *cache* versionado automaticamente a cada deploy.
+- **Interpretador próprio**, sem `eval()`: nada do que você digita é executado como código.
+- **CSP estrita** sem `unsafe-inline` e sem `unsafe-eval`, conferida pelo CI a cada *push*.
+- **Testes automáticos** do motor de cálculo e dos temas antes de cada publicação.
+
+## 🎨 27 temas de cores
+
+<div align="center">
+<img src="assets/temas.png" alt="Oito celulares lado a lado com a CalcDirect nos temas Verde clássico, Meia-noite, Rosa, Matrix, Laranja, Âmbar, Violeta e Escuro laranja" width="100%">
+</div>
+
+Toque em **⋮ → Tema** (ou **≡ → Temas de cores**) e escolha. A cor fica salva no aparelho e já aparece ao abrir o app, sem piscar.
+
+| Claros (22) | | | |
+| --- | --- | --- | --- |
+| 🟩 Verde clássico | 🟩 Esmeralda | 🟩 Menta | 🟩 Oliva |
+| 🟦 Azul | 🟦 Azul-marinho | 🟦 Céu | 🟦 Petróleo |
+| 🟪 Roxo | 🟪 Violeta | 🟪 Lavanda | 🩷 Rosa |
+| 🩷 Chiclete | 🟥 Vermelho | 🟧 Coral | 🟧 Laranja |
+| 🟨 Âmbar | 🟨 Mostarda | 🟫 Terracota | 🟫 Café |
+| ⬛ Grafite | ⬛ Ardósia | | |
+
+| Escuros (5) | |
+| --- | --- |
+| 🌙 Noite verde | 🌙 Meia-noite |
+| 💻 Matrix | 💜 Cyber neon |
+| 🌑 Escuro laranja | |
+
+Os temas são gerados por [`tools/gen_themes.py`](tools/gen_themes.py) a partir de uma única lista, e o teste [`tests/themes.test.js`](tests/themes.test.js) garante que cada tema tem cor e amostra no CSS. Nos tons claros demais para texto (Âmbar, Mostarda, Laranja...), os símbolos das teclas usam uma versão mais escura da cor, para manter a leitura.
+
+## 🚀 Como usar
+
+1. Abra https://calc.gerivan.me/ (ou o app instalado).
+2. Digite a conta: a prévia do resultado aparece embaixo, em cinza.
+3. Toque em **=** para fechar a conta e guardá-la no histórico.
+4. Precisa de funções científicas? Toque em **•••**. Para trocar entre graus e radianos, use a tecla **DEG/RAD**.
+5. Errou? **⌫** apaga o último caractere (ou a função inteira, como `sin(`); **C** limpa tudo.
+
+| Você digita | Resultado | Por quê |
+| --- | --- | --- |
+| `2+3×4` | `14` | Multiplicação antes da soma |
+| `200+10%` | `220` | Porcentagem do valor anterior |
+| `200×10%` | `20` | 10% de 200 |
+| `2^3^2` | `512` | Potência resolvida da direita para a esquerda |
+| `−2^2` | `−4` | A potência vem antes do sinal |
+| `sin(30` | `0,5` | Em graus; o parêntese fecha sozinho |
+| `2π` | `6,28318530718` | Multiplicação implícita |
+| `10^20` | `1E20` | Notação científica para valores enormes |
+
+A metodologia completa, com todas as regras e limitações, está no [CALCDIRECTCALCULATION.md](CALCDIRECTCALCULATION.md).
+
+## 📲 Instalar como app
+
+- **Android (Chrome):** menu ⋮ → **Instalar app** ou **Adicionar à tela inicial**.
+- **iPhone/iPad (Safari):** Compartilhar → **Adicionar à Tela de Início**.
+- **Windows, macOS, Linux (Chrome/Edge):** ícone de instalar na barra de endereço.
+
+Depois de instalado, o CalcDirect abre em tela cheia, sem barra de endereço, e funciona offline.
+
+## 🧠 Como as contas são feitas
+
+O motor de cálculo fica em [`docs/core.js`](docs/core.js): um **analisador descendente recursivo** escrito para o projeto, que lê a expressão símbolo a símbolo e respeita a precedência:
+
+```
+expressão  →  termo  ( (+ | −) termo )*
+termo      →  unário ( (× | ÷ | implícita) unário )*
+unário     →  (− | +) unário  |  potência
+potência   →  pósfixo ( ^ unário )?          ← direita para a esquerda
+pósfixo    →  primário ( ! | % )*
+primário   →  número | π | e | Ans | função( expressão ) | ( expressão )
+```
+
+Os números usam a aritmética de ponto flutuante do navegador (IEEE 754, dupla precisão) e são exibidos com até **12 algarismos significativos**, o que elimina ruídos como `0,1 + 0,2 = 0,30000000000000004`. Detalhes, exemplos reais e limitações no [CALCDIRECTCALCULATION.md](CALCDIRECTCALCULATION.md).
+
+## 🗂️ Estrutura do projeto
+
+```
+CalcDirect/
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md            # modelo de relato de bug
+│   │   ├── issue_template.md        # modelo de sugestão ou melhoria
+│   │   └── config.yml               # desativa issue em branco e aponta segurança para o relato privado
+│   ├── workflows/
+│   │   ├── ci.yml                   # testes, sintaxe, CSP, cache offline e segredos a cada push/PR
+│   │   ├── deploy.yml               # testa e publica a pasta docs/ no GitHub Pages
+│   │   └── manual.yml               # verificação manual do site no ar (HTTPS, TLS, 404, security.txt)
+│   └── dependabot.yml               # mantém as Actions atualizadas
+│
+├── assets/                          # imagens do README (não vão para o site)
+│   ├── temas.png
+│   └── seletor-de-temas.png
+│
+├── docs/                            # tudo o que vai para o ar
+│   ├── .well-known/
+│   │   └── security.txt             # contato de segurança (RFC 9116)
+│   ├── .gitignore
+│   ├── .nojekyll
+│   ├── 404.html                     # "Essa conta não fecha"
+│   ├── CNAME                        # calc.gerivan.me
+│   ├── index.html                   # estrutura da calculadora (sem CSS/JS embutido)
+│   ├── privacidade.html             # Política de Privacidade e Termos (gerada do .md)
+│   ├── style.css                    # visual e os 27 temas
+│   ├── theme.js                     # lista de temas; carregado no <head> para não piscar
+│   ├── config.js                    # configuração pública (sem segredos)
+│   ├── core.js                      # motor de cálculo e formatação pt-BR
+│   ├── ui.js                        # teclas, visor, histórico e menus
+│   ├── app.js                       # eventos, teclado físico, temas e service worker
+│   ├── sw.js                        # service worker (offline-first)
+│   ├── site.webmanifest             # PWA
+│   ├── favicon.svg / favicon.ico / favicon-96x96.png
+│   ├── apple-touch-icon.png         # 180 px
+│   ├── icon-192.png / icon-512.png  # ícones do app (normal e maskable)
+│   ├── og-image.png                 # 1200x630, prévia ao compartilhar o link
+│   ├── robots.txt
+│   └── sitemap.xml
+│
+├── tests/
+│   ├── core.test.js                 # motor de cálculo, formatação e erros
+│   └── themes.test.js               # cada tema tem cor e amostra no CSS
+│
+├── tools/
+│   ├── gen_themes.py                # gera theme.js + bloco de temas do style.css
+│   └── build_privacidade.py         # gera docs/privacidade.html a partir do .md
+│
+├── .gitignore
+├── CALCDIRECTCALCULATION.md         # metodologia de cálculo
+├── CHANGELOG.md                     # histórico de versões (Keep a Changelog + SemVer)
+├── CONTRIBUTING.md                  # como contribuir: ambiente, padrões, CSP e testes
+├── LICENSE
+├── PRIVACIDADE-E-TERMOS.md          # Política de Privacidade e Termos de Uso
+├── README.md
+├── RELEASE.md                       # notas da versão atual
+└── SECURITY.md                      # como relatar vulnerabilidades
+```
+
+## 🛠️ Rodando localmente
+
+Não há build nem dependências para o site.
+
+```bash
+git clone https://github.com/gerivanc/CalcDirect.git
+cd CalcDirect
+python3 -m http.server 8000 -d docs
+```
+
+Abra http://localhost:8000. Prefira o servidor local a abrir o arquivo direto (`file://`), para o manifesto, os ícones e os scripts carregarem como no ar. O *service worker* só é registrado em HTTPS, então localmente a calculadora funciona normalmente, mas sem o modo offline.
+
+## 🧪 Testes e GitHub Actions
+
+Rode os mesmos testes do CI (precisa de **Node.js 18+**):
+
+```bash
+node tests/core.test.js     # motor de cálculo
+node tests/themes.test.js   # temas
+```
+
+| Workflow | Quando roda | O que faz |
+| --- | --- | --- |
+| [`ci.yml`](.github/workflows/ci.yml) | *push* e *pull request* na `main` | Testes do núcleo e dos temas, sintaxe dos `.js`, manifest, arquivos do cache offline, CSP sem `unsafe-*` e sem código inline, ausência de `eval` e de segredos no `config.js` |
+| [`deploy.yml`](.github/workflows/deploy.yml) | *push* em `docs/` ou `tests/` | Roda os testes de novo, versiona o *cache* com o hash do commit e publica no GitHub Pages |
+| [`manual.yml`](.github/workflows/manual.yml) | Manual (aba **Actions → Verificar site no ar**) | Confere HTTP 200 em todos os arquivos, 404 próprio, CSP no ar, redirecionamento HTTP→HTTPS, validade do certificado TLS e do `security.txt` |
+
+## ☁️ Publicação no GitHub Pages
+
+1. Envie os arquivos para o branch `main`.
+2. Em **Settings → Pages**, escolha **Source: GitHub Actions**. O workflow `deploy.yml` publica a pasta `docs/`.
+3. Em **Custom domain**, informe `calc.gerivan.me` e marque **Enforce HTTPS**.
+4. No DNS do domínio, crie o registro `CNAME calc → gerivanc.github.io`.
+5. Depois do deploy, rode **Actions → Verificar site no ar** para conferir tudo de uma vez.
+
+O `deploy.yml` usa `include-hidden-files: true` para publicar a pasta `.well-known/`, que ficaria de fora por começar com ponto.
+
+## 🛡️ Segurança do front-end
+
+O GitHub Pages não deixa definir cabeçalhos HTTP próprios. Por isso a política de segurança vai no `<head>` de cada página, como `<meta http-equiv="Content-Security-Policy">`:
+
+| Diretiva | Valor | Efeito |
+| --- | --- | --- |
+| `default-src` | `'none'` | Bloqueia tudo que não for liberado abaixo |
+| `script-src` | `'self'` | Só roda os arquivos `.js` do próprio site; nenhum `<script>` embutido nem `onclick=""` |
+| `style-src` | `'self'` | Só aplica o `style.css`; nenhum `<style>` embutido nem `style=""` |
+| `connect-src`, `worker-src`, `manifest-src` | `'self'` | *Service worker*, *cache* e manifesto só do próprio domínio |
+| `img-src` | `'self' data:` | Ícones do próprio site |
+| `base-uri`, `form-action`, `object-src` | `'none'` | Impede troca de `<base>`, envio de formulário e plugins |
+| `upgrade-insecure-requests` | — | Força HTTPS |
+
+Como não há código embutido, **não é preciso recalcular hashes** ao editar o CSS ou o JavaScript: basta mantê-los nos arquivos `.css` e `.js`. O CI barra qualquer `<script>` sem `src`, `<style>`, `style=""`, `on*=""`, `unsafe-inline`, `unsafe-eval`, `eval(` ou `new Function(`.
+
+Outras camadas: `referrer` `no-referrer`, histórico renderizado com `textContent` (nunca `innerHTML` com dados), entrada limitada a 1.000 caracteres e `security.txt` (RFC 9116).
+
+## 🔒 Privacidade
+
+A [Política de Privacidade e Termos de Uso](https://calc.gerivan.me/privacidade.html) completa está no site (menu **≡ → Privacidade e Termos**) e no arquivo [`PRIVACIDADE-E-TERMOS.md`](PRIVACIDADE-E-TERMOS.md). Em resumo:
+
+- As contas são feitas no seu aparelho. **Nada é enviado** ao autor ou a terceiros.
+- O histórico, o Ans, o modo, a unidade de ângulo e o tema ficam no `localStorage` **do seu navegador**, e você apaga quando quiser (**⋮ → Limpar histórico** ou limpando os dados do site).
+- Sem cookies, sem anúncios, sem analytics, sem fontes ou scripts de terceiros.
+
+## 🆚 CalcDirect vs. calculadoras com anúncio
+
+| | App de calculadora comum | CalcDirect |
+| --- | --- | --- |
+| Anúncios | Banners e vídeos | ❌ Nenhum |
+| Permissões pedidas | Às vezes rede, armazenamento, ID de publicidade | Nenhuma |
+| Funciona offline | Depende | ✅ Sim |
+| Rastreadores | Comuns | ❌ Nenhum |
+| Código aberto e auditável | Raramente | ✅ MIT |
+| Temas de cores | Poucos ou pagos | ✅ 27, grátis |
+| Instalar | Loja de apps | Direto do navegador (PWA) |
+
+## 📚 Documentação do projeto
+
+| Arquivo | O que tem |
+|---|---|
+| [`RELEASE.md`](RELEASE.md) | Notas da versão atual, requisitos, instalação local, uso e como publicar uma nova versão |
+| [`CHANGELOG.md`](CHANGELOG.md) | Histórico de mudanças (Keep a Changelog + SemVer) |
+| [`CALCDIRECTCALCULATION.md`](CALCDIRECTCALCULATION.md) | Metodologia de cálculo: gramática, precedência, porcentagem, funções, formatação, exemplos e limitações |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Como contribuir: ambiente, padrões de código, CSP, temas e testes |
+| [`SECURITY.md`](SECURITY.md) | Como relatar vulnerabilidades e o modelo de segurança |
+| [`PRIVACIDADE-E-TERMOS.md`](PRIVACIDADE-E-TERMOS.md) | Política de Privacidade e Termos de Uso (LGPD), também em [calc.gerivan.me/privacidade.html](https://calc.gerivan.me/privacidade.html) |
+| [Modelos de *issue*](https://github.com/gerivanc/CalcDirect/issues/new/choose) | Relato de bug e sugestão ou melhoria |
+
+## 🤝 Contribuindo
+
+Contribuições são bem-vindas! Leia o [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir um *pull request*.
+
+Toda *issue* parte de um modelo, porque as *issues* em branco estão desativadas:
+
+| Modelo | Quando usar |
+| --- | --- |
+| [🐛 Relato de bug](https://github.com/gerivanc/CalcDirect/issues/new?template=bug_report.md) | Conta com resultado errado, tecla que não funciona, tema que não salva, problema no app instalado |
+| [💡 Sugestão ou melhoria](https://github.com/gerivanc/CalcDirect/issues/new?template=issue_template.md) | Novas funções, novos temas, visual, acessibilidade ou documentação |
+| [📋 Todos os modelos](https://github.com/gerivanc/CalcDirect/issues/new/choose) | Tela de escolha, com os links de segurança e de contato |
+
+Os arquivos dos modelos ficam em [`.github/ISSUE_TEMPLATE/`](https://github.com/gerivanc/CalcDirect/tree/main/.github/ISSUE_TEMPLATE).
+
+- 🔐 Falhas de segurança: siga o [SECURITY.md](SECURITY.md) e relate de forma privada, sem abrir *issue* pública.
+- ✉️ Dúvidas: [ask@gerivan.me](mailto:ask@gerivan.me).
+
+## 📄 Licença
+
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE) para os detalhes.
+
+---
+
+**CalcDirect - A calculadora sem anúncios** © 2026 - Gerivan Costa dos Santos

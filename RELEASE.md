@@ -1,0 +1,149 @@
+# CalcDirect v1.1.0
+
+**Data da versão:** 13 de dezembro de 2026
+
+Publicado em 	2026/12/13
+
+Última atualização 	2026/12/13
+
+App web 	[CalcDirect](https://calc.gerivan.me/)
+
+Publicado por 	[gerivanc](https://github.com/gerivanc/)
+
+Contato 	[ask@gerivan.me](mailto:ask@gerivan.me)
+
+Changelog 	[CHANGELOG.md](https://github.com/gerivanc/CalcDirect/blob/main/CHANGELOG.md)
+
+Notas da versão 	[RELEASE.md](https://github.com/gerivanc/CalcDirect/blob/main/RELEASE.md)
+
+Cálculos 	[CALCDIRECTCALCULATION.md](https://github.com/gerivanc/CalcDirect/blob/main/CALCDIRECTCALCULATION.md)
+
+Privacidade 	[PRIVACIDADE-E-TERMOS.md](https://github.com/gerivanc/CalcDirect/blob/main/PRIVACIDADE-E-TERMOS.md)
+
+Relatar problemas 	[Abrir uma *issue*](https://github.com/gerivanc/CalcDirect/issues/new/choose)
+
+---
+
+## 📋 Visão geral
+
+O **🧮 CalcDirect** v1.1.0 traz cor para a calculadora sem anúncios. Além do teclado padrão e do modo científico que funcionam até no modo avião, agora são **27 temas de cores**, claros e escuros, que ficam salvos no aparelho e mudam até a cor da barra do celular.
+
+Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaScript puros no GitHub Pages, com CSP estrita sem `unsafe-inline`, instalável no celular e no computador.
+
+---
+
+## ✨ Novidades desta versão
+
+- **27 temas de cores**: 22 claros (do Verde clássico ao Ardósia) e 5 escuros (Noite verde, Meia-noite, Matrix, Cyber neon e Escuro laranja).
+- **Porcentagem como na calculadora de mão**: `200 + 10%` = `220`; `200 − 10%` = `180`.
+- **Política de Privacidade e Termos de Uso** no site e no repositório.
+- **Banner e prévia social** para quando o link for compartilhado.
+- Novos ícones (`favicon.ico`, `favicon-96x96.png`, `apple-touch-icon.png`), `sitemap.xml` e documentação completa.
+
+---
+
+## ✨ Recursos
+
+- **Teclado padrão** com **C**, **( )** inteligente, **%**, **00**, **±**, vírgula decimal e separador de milhar.
+- **Modo científico**: `sin`, `cos`, `tan` e inversas (DEG/RAD), `ln`, `log`, `√`, `x²`, `xʸ`, `n!`, `1/x`, `|x|`, `π`, `e`, `EXP` e `Ans`.
+- **Resultado ao vivo**, **histórico** das últimas 50 contas e **Copiar resultado**.
+- **Offline-first**: funciona sem internet depois da primeira visita.
+- **Teclado físico** no computador e retorno tátil no Android.
+- **PWA instalável**, em tela cheia e modo retrato.
+- **Segurança**: CSP `default-src 'none'`, `script-src 'self'`, `style-src 'self'`; interpretador próprio sem `eval()`; `no-referrer`; nenhum recurso de terceiros; `security.txt` (RFC 9116).
+
+---
+
+## ⚠️ Limitações conhecidas
+
+- Os resultados usam ponto flutuante (IEEE 754) e mostram até 12 algarismos significativos; confira por outro meio contas de grande valor.
+- `tan(90)` em graus mostra um número enorme em vez de “indefinido”.
+- A porcentagem relativa só vale no formato `valor ± número%`.
+
+Detalhes no [CALCDIRECTCALCULATION.md](https://github.com/gerivanc/CalcDirect/blob/main/CALCDIRECTCALCULATION.md#-limitações-conhecidas).
+
+---
+
+# 📋 Requisitos
+
+**Para usar:** só um navegador atualizado (Chrome, Edge, Firefox, Safari ou Samsung Internet), no computador ou no celular.
+
+**Para desenvolver:** Git, Python 3 (servidor local e geradores) e Node.js 18+ (testes).
+
+```bash
+sudo apt update
+sudo apt install git python3 nodejs
+```
+
+Depois de instalar, confira as versões:
+
+```bash
+git --version
+python3 --version
+node --version
+```
+
+---
+
+# 💾 Instalação local
+
+```bash
+git clone https://github.com/gerivanc/CalcDirect.git
+cd CalcDirect
+node tests/core.test.js && node tests/themes.test.js
+python3 -m http.server 8000 -d docs
+```
+
+Abra <http://localhost:8000/>. Prefira o servidor local a abrir o arquivo direto (`file://`), para o manifesto, os ícones e os scripts carregarem como no ar.
+
+---
+
+# 🛠 Como usar
+
+### Fazer uma conta
+
+1. Acesse [calc.gerivan.me](https://calc.gerivan.me/).
+2. Digite a conta; a prévia aparece embaixo, em cinza.
+3. Toque em **=** para fechar a conta e guardá-la no histórico.
+
+### Usar o modo científico
+
+1. Toque em **•••**.
+2. Escolha **DEG** (graus) ou **RAD** (radianos) na tecla de ângulo.
+3. Use as funções; o parêntese fecha sozinho ao tocar em **=**.
+
+### Trocar o tema
+
+1. Toque em **⋮ → Tema** (ou **≡ → Temas de cores**).
+2. Toque numa cor: ela é aplicada na hora e fica salva.
+
+### Instalar como app
+
+- **Android (Chrome):** menu ⋮ → **Instalar app** ou **Adicionar à tela inicial**.
+- **iPhone/iPad (Safari):** Compartilhar → **Adicionar à Tela de Início**.
+- **Windows, macOS, Linux (Chrome/Edge):** ícone de instalar na barra de endereço.
+
+---
+
+# 🚀 Publicando uma nova versão
+
+1. Registre as mudanças no [CHANGELOG.md](https://github.com/gerivanc/CalcDirect/blob/main/CHANGELOG.md), movendo o bloco `[Unreleased]` para a nova versão com a data.
+2. Suba a versão em `docs/config.js` (`version`) e em `docs/sw.js` (`CACHE_VERSION = 'calc-vX.Y.Z'`; o CI exige esse formato).
+3. Mudou temas? Rode `python3 tools/gen_themes.py`. Mudou a política? Rode `python3 tools/build_privacidade.py`.
+4. Rode `node tests/core.test.js` e `node tests/themes.test.js`, e teste com `python3 -m http.server 8000 -d docs` (console sem violação de CSP).
+5. Atualize este `RELEASE.md` e, se mudar alguma regra de cálculo, o [CALCDIRECTCALCULATION.md](https://github.com/gerivanc/CalcDirect/blob/main/CALCDIRECTCALCULATION.md).
+6. Envie para `main` e confira os workflows **CI** e **Deploy (GitHub Pages)** verdes.
+7. Rode **Actions → Verificar site no ar** e confira [calc.gerivan.me](https://calc.gerivan.me/) e [`/.well-known/security.txt`](https://calc.gerivan.me/.well-known/security.txt).
+8. Crie a Release no GitHub com a tag `vX.Y.Z`.
+
+---
+
+## 📬 Feedback
+
+Ajude a melhorar o projeto abrindo uma *issue* pelos [modelos disponíveis](https://github.com/gerivanc/CalcDirect/issues/new/choose) ou escrevendo para [ask@gerivan.me](mailto:ask@gerivan.me).
+
+Obrigado por usar o **CalcDirect**! A calculadora sem anúncios. 🧮
+
+---
+
+#### Copyright © 2026 Gerivan Costa dos Santos
