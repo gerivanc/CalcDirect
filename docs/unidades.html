@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3a8e3f">
+<title>Unidades de medida e conversão · CalcDirect</title>
+<meta name="description" content="Conheça as principais unidades de medida (massa, volume, pressão, temperatura, comprimento, energia, tempo e mol) e converta na hora, até sem internet.">
+<link rel="canonical" href="https://calc.gerivan.me/unidades.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gerivan.me">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Unidades de medida e conversão · CalcDirect">
+<meta property="og:description" content="Massa, volume, pressão, temperatura, comprimento, energia, tempo e mol: entenda e converta, com a regra de três passo a passo.">
+<meta property="og:url" content="https://calc.gerivan.me/unidades.html">
+<meta property="og:image" content="https://calc.gerivan.me/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body class="unitpage">
+<header>
+  <a class="ib" href="./" aria-label="Voltar à calculadora"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg></a>
+  <h1>Unidades de medida</h1>
+</header>
+
+<nav class="cats" id="uCats" role="tablist" aria-label="Grandezas"></nav>
+
+<main class="units">
+  <section class="card" aria-labelledby="uConvT">
+    <h2 id="uConvT">Conversão</h2>
+    <label class="fld" for="uVal">Valor</label>
+    <input id="uVal" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1">
+    <div class="pair">
+      <div>
+        <label class="fld" for="uFrom">De</label>
+        <select id="uFrom"></select>
+      </div>
+      <button type="button" class="swap" id="uSwap" aria-label="Inverter as unidades">⇅</button>
+      <div>
+        <label class="fld" for="uTo">Para</label>
+        <select id="uTo"></select>
+      </div>
+    </div>
+    <div id="uMol" hidden>
+      <label class="fld" for="uPer">Átomos por molécula (opcional, ex.: 3 para H₂O)</label>
+      <input id="uPer" type="text" inputmode="numeric" autocomplete="off" placeholder="ex.: 3">
+    </div>
+    <output id="uOut" class="res" aria-live="polite"></output>
+    <p id="uAtoms" class="atoms"></p>
+    <h3>Como converter (regra de três)</h3>
+    <div id="uRule" class="rule"></div>
+    <button type="button" class="go" id="uCopy">Copiar resultado</button>
+  </section>
+
+  <section class="card" aria-labelledby="uAllT">
+    <h2 id="uAllT">O mesmo valor em todas as unidades</h2>
+    <table class="all"><tbody id="uAll"></tbody></table>
+  </section>
+
+  <section class="card" aria-labelledby="uLearnT">
+    <h2 id="uLearnT">Conheça as unidades</h2>
+    <p id="uIntro"></p>
+    <ul id="uList" class="ulist"></ul>
+    <h3>Relações para converter</h3>
+    <ul id="uRel" class="rel"></ul>
+    <p id="uTip" class="tip"></p>
+    <h3>Exemplos resolvidos</h3>
+    <div id="uEx"></div>
+  </section>
+
+  <p class="note">As unidades-padrão seguem o Sistema Internacional de Unidades (SI). Tudo é calculado no seu aparelho e funciona sem internet.</p>
+</main>
+
+<script src="core.js"></script>
+<script src="units.js"></script>
+<script src="unidades.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# CalcDirect v1.2.1
+# CalcDirect v1.3.0
 
 **Data da versão:** 13 de dezembro de 2026
 
@@ -26,13 +26,18 @@ Relatar problemas 	[Abrir uma *issue*](https://github.com/gerivanc/CalcDirect/is
 
 ## 📋 Visão geral
 
-O **🧮 CalcDirect** v1.2.0 convida você a instalar a calculadora direto da página, e mantém a cor que chegou na v1.1.0. Além do teclado padrão e do modo científico que funcionam até no modo avião, agora são **27 temas de cores**, claros e escuros, que ficam salvos no aparelho e mudam até a cor da barra do celular.
+O **🧮 CalcDirect** v1.3.0 traz a página **Unidades de medida**, para conhecer e converter as unidades de 8 grandezas, e ajusta o modo científico para caber inteiro em celulares como o Galaxy A34 e o A14. Ele continua convidando você a instalar a calculadora direto da página. Além do teclado padrão e do modo científico que funcionam até no modo avião, agora são **27 temas de cores**, claros e escuros, que ficam salvos no aparelho e mudam até a cor da barra do celular.
 
 Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaScript puros no GitHub Pages, com CSP estrita sem `unsafe-inline`, instalável no celular e no computador.
 
 ---
 
 ## ✨ Novidades desta versão
+
+- **Unidades de medida** (☰ → **Unidades de medida**): converta massa, volume, pressão, temperatura, comprimento, energia na forma de calor, tempo e mol, com a regra de três passo a passo, o valor em todas as unidades e uma seção para conhecer cada unidade. Funciona offline.
+- **Modo científico sem cortes** em celulares como o Samsung Galaxy A34 5G e A14 5G: as teclas se ajustam à altura da tela.
+
+### Na v1.2
 
 - **Convite para instalar**: botão **Instalar** no rodapé, que agora aparece também no Android mesmo antes de o Chrome liberar a instalação (abre a janela nativa quando disponível ou o passo a passo do navegador) e mostra o passo a passo no iPhone.
 - **Atualizações na hora**: a página vem da rede primeiro, então cada versão nova aparece já na primeira abertura, sem perder o modo offline. “Agora não” respeita você por 7 dias.
@@ -49,6 +54,7 @@ Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaSc
 - **Teclado padrão** com **C**, **( )** inteligente, **%**, **00**, **±**, vírgula decimal e separador de milhar.
 - **Modo científico**: `sin`, `cos`, `tan` e inversas (DEG/RAD), `ln`, `log`, `√`, `x²`, `xʸ`, `n!`, `1/x`, `|x|`, `π`, `e`, `EXP` e `Ans`.
 - **Resultado ao vivo**, **histórico** das últimas 50 contas e **Copiar resultado**.
+- **Unidades de medida**: 8 grandezas, com conversão, regra de três e explicações.
 - **Offline-first**: funciona sem internet depois da primeira visita.
 - **Teclado físico** no computador e retorno tátil no Android.
 - **PWA instalável**, em tela cheia e modo retrato.

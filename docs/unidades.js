@@ -1,0 +1,183 @@
+/*
+ * CalcDirect — página de unidades de medida: liga a tela aos dados do units.js.
+ * Todos os textos entram com textContent (nunca innerHTML) e todos os eventos são ligados
+ * aqui, sem atributos on* no HTML, por causa da CSP. Nada é guardado: a grandeza aberta
+ * fica só no endereço da página (#massa, #volume…).
+ */
+(function (root) {
+  'use strict';
+  const U = root.CalcUnits;
+  const fmt = root.CalcCore.fmt;
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, txt) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  };
+
+  // Valor inicial e unidades de cada grandeza ao abrir a aba
+  const START = {
+    massa: [1, 'kg', 'g'], volume: [1, 'L', 'mL'], pressao: [1, 'atm', 'kPa'], temperatura: [25, 'C', 'F'],
+    comprimento: [1, 'km', 'm'], energia: [1, 'kcal', 'kJ'], tempo: [1, 'h', 'min'], mol: [1, 'mol', 'ent']
+  };
+
+  let cat = U.CATS[0];
+
+  const label = (c, id) => U.sym(U.unit(c, id));
+  const num = v => fmt(v);
+
+  /** Linhas da "regra de três" (ou da fórmula, na temperatura) para v de → para. */
+  function steps(c, v, de, para) {
+    const r = U.convert(c.id, v, de, para);
+    const a = label(c, de), b = label(c, para);
+    if (c.escala) {
+      const linhas = {
+        'C>F': [`°F = °C × 9 ÷ 5 + 32`, `°F = ${num(v)} × 9 ÷ 5 + 32`],
+        'F>C': [`°C = (°F − 32) × 5 ÷ 9`, `°C = (${num(v)} − 32) × 5 ÷ 9`],
+        'C>K': [`K = °C + 273,15`, `K = ${num(v)} + 273,15`],
+        'K>C': [`°C = K − 273,15`, `°C = ${num(v)} − 273,15`],
+        'F>K': [`K = (°F − 32) × 5 ÷ 9 + 273,15`, `K = (${num(v)} − 32) × 5 ÷ 9 + 273,15`],
+        'K>F': [`°F = (K − 273,15) × 9 ÷ 5 + 32`, `°F = (${num(v)} − 273,15) × 9 ÷ 5 + 32`]
+      }[de + '>' + para];
+      if (!linhas) return [`${num(v)} ${a} = ${num(r)} ${b}`];
+      return [...linhas, `${b === 'K' ? 'K' : b} = ${num(r)}`];
+    }
+    const f = U.convert(c.id, 1, de, para);
+    if (f >= 1) {
+      return [`1 ${a} ——— ${num(f)} ${b}`, `${num(v)} ${a} ——— x`, `x = ${num(v)} × ${num(f)}`, `x = ${num(r)} ${b}`];
+    }
+    const inv = U.convert(c.id, 1, para, de);
+    return [`1 ${b} ——— ${num(inv)} ${a}`, `x ——— ${num(v)} ${a}`, `x = ${num(v)} ÷ ${num(inv)}`, `x = ${num(r)} ${b}`];
+  }
+
+  function fillSelect(sel, chosen) {
+    sel.replaceChildren();
+    cat.unidades.forEach(u => {
+      const o = el('option', null, `${U.sym(u)} — ${u.nome}`);
+      o.value = u.id;
+      if (u.id === chosen) o.selected = true;
+      sel.append(o);
+    });
+  }
+
+  function calc() {
+    const out = $('uOut'), rule = $('uRule'), all = $('uAll');
+    rule.replaceChildren();
+    all.replaceChildren();
+    let v;
+    try {
+      v = U.parse($('uVal').value);
+    } catch (e) {
+      out.textContent = 'Digite um número, como 2,5 ou 1.250';
+      out.classList.add('err');
+      return;
+    }
+    const de = $('uFrom').value, para = $('uTo').value;
+    try {
+      const r = U.convert(cat.id, v, de, para);
+      out.classList.remove('err');
+      out.textContent = `${num(v)} ${label(cat, de)} = ${num(r)} ${label(cat, para)}`;
+      steps(cat, v, de, para).forEach(l => rule.append(el('div', null, l)));
+      cat.unidades.forEach(u => {
+        const tr = el('tr');
+        if (u.id === de) tr.className = 'here';
+        tr.append(el('th', null, u.nome), el('td', null, `${num(U.convert(cat.id, v, de, u.id))} ${U.sym(u)}`));
+        all.append(tr);
+      });
+    } catch (e) {
+      out.textContent = e === 'abaixo do zero absoluto' ? 'Abaixo do zero absoluto (0 K = −273,15 °C): essa temperatura não existe.' : 'Não foi possível converter.';
+      out.classList.add('err');
+      return;
+    }
+    // Mol: átomos de uma molécula, quando a pessoa informa quantos átomos a fórmula tem
+    const extra = $('uAtoms');
+    extra.textContent = '';
+    if (cat.id === 'mol') {
+      let n;
+      try { n = U.parse($('uPer').value); } catch (e) { n = 0; }
+      if (n > 0 && Number.isInteger(n)) {
+        const mol = U.convert('mol', v, de, 'mol');
+        extra.textContent = `Com ${num(n)} átomo${n > 1 ? 's' : ''} por molécula: ${num(mol * U.NA * n)} átomos no total.`;
+      }
+    }
+  }
+
+  function learn() {
+    $('uLearnT').textContent = `Conheça as unidades de ${cat.nome.toLowerCase()}`;
+    $('uIntro').textContent = cat.intro;
+    const list = $('uList');
+    list.replaceChildren();
+    cat.unidades.forEach(u => {
+      const li = el('li');
+      li.append(el('b', null, U.sym(u)), document.createTextNode(` · ${u.nome}`));
+      if (u.si) li.append(el('span', 'si', 'padrão do SI'));
+      list.append(li);
+    });
+    const rel = $('uRel');
+    rel.replaceChildren();
+    cat.relacoes.forEach(t => rel.append(el('li', null, t)));
+    $('uTip').textContent = cat.dica;
+    const ex = $('uEx');
+    ex.replaceChildren();
+    cat.exemplos.forEach(([v, de, para], i) => {
+      const box = el('div', 'ex');
+      box.append(el('p', 'ex-t', `Exemplo ${i + 1}: transformar ${num(v)} ${label(cat, de)} em ${label(cat, para)}`));
+      const pre = el('div', 'rule');
+      steps(cat, v, de, para).forEach(l => pre.append(el('div', null, l)));
+      box.append(pre);
+      ex.append(box);
+    });
+  }
+
+  function openCat(id, keep) {
+    cat = U.byId(id) || U.CATS[0];
+    document.querySelectorAll('.cat').forEach(b => b.setAttribute('aria-selected', String(b.dataset.c === cat.id)));
+    const [v, de, para] = START[cat.id];
+    if (!keep) $('uVal').value = String(v).replace('.', ',');
+    fillSelect($('uFrom'), de);
+    fillSelect($('uTo'), para);
+    $('uConvT').textContent = `Conversão de unidades de ${cat.nome.toLowerCase()}`;
+    $('uMol').hidden = cat.id !== 'mol';
+    learn();
+    calc();
+    if (location.hash !== '#' + cat.id) history.replaceState(null, '', '#' + cat.id);
+    const b = document.querySelector(`.cat[data-c="${cat.id}"]`);
+    if (b && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+
+  // Abas das 8 grandezas, montadas a partir dos dados
+  const tabs = $('uCats');
+  U.CATS.forEach(c => {
+    const b = el('button', 'cat');
+    b.type = 'button';
+    b.dataset.c = c.id;
+    b.setAttribute('role', 'tab');
+    b.append(el('span', 'ic', c.icone), el('span', null, c.curto || c.nome));
+    b.addEventListener('click', () => openCat(c.id));
+    tabs.append(b);
+  });
+
+  $('uVal').addEventListener('input', calc);
+  $('uPer').addEventListener('input', calc);
+  $('uFrom').addEventListener('change', calc);
+  $('uTo').addEventListener('change', calc);
+  $('uSwap').addEventListener('click', () => {
+    const a = $('uFrom').value;
+    $('uFrom').value = $('uTo').value;
+    $('uTo').value = a;
+    calc();
+  });
+  $('uCopy').addEventListener('click', () => {
+    const t = $('uOut').textContent;
+    if (navigator.clipboard && !$('uOut').classList.contains('err')) {
+      navigator.clipboard.writeText(t).then(() => {
+        $('uCopy').textContent = 'Copiado!';
+        setTimeout(() => { $('uCopy').textContent = 'Copiar resultado'; }, 1500);
+      }).catch(() => {});
+    }
+  });
+  window.addEventListener('hashchange', () => openCat(location.hash.slice(1)));
+
+  openCat(location.hash.slice(1));
+})(self);

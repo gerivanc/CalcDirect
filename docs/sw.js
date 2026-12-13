@@ -3,7 +3,7 @@
  * Ao lançar uma versão nova, suba CACHE_VERSION (padrão calc-vX.Y.Z, conferido no CI).
  * O deploy acrescenta o hash do commit, então o cache sempre se renova em produção.
  */
-const CACHE_VERSION = 'calc-v1.2.1';
+const CACHE_VERSION = 'calc-v1.3.0';
 
 // Sem estes o app não funciona: se um falhar, a instalação do SW falha.
 const REQUIRED_ASSETS = [
@@ -15,7 +15,10 @@ const REQUIRED_ASSETS = [
   'core.js',
   'ui.js',
   'app.js',
-  'site.webmanifest'
+  'site.webmanifest',
+  'unidades.html',
+  'units.js',
+  'unidades.js'
 ];
 
 // Desejáveis, mas não bloqueiam a instalação se faltarem.

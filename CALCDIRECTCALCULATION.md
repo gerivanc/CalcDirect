@@ -182,6 +182,38 @@ Erros, mostrados em vermelho abaixo do visor:
 
 ---
 
+# 📏 Unidades de medida
+
+A página **Unidades de medida** (`docs/unidades.html`) usa os dados e as funções de `docs/units.js`, testados em `tests/units.test.js`.
+
+**Grandezas com fator fixo** (massa, volume, pressão, comprimento, energia, tempo e mol). Cada unidade guarda quanto vale 1 dela na unidade-base da grandeza, e a conversão é
+
+```
+resultado = valor × (fator de origem ÷ fator de destino)
+```
+
+arredondada a 15 algarismos significativos para limpar o ruído do ponto flutuante (o visor mostra 12). A tela explica a mesma conta como **regra de três**: se a unidade de destino é menor, multiplica (`1 kg ——— 1.000 g`; `x = 2,5 × 1.000`); se é maior, divide (`1 kg ——— 1.000.000 mg`; `x = 4 ÷ 1.000.000`).
+
+| Grandeza | Unidades | Padrão do SI | Relações usadas |
+|---|---|---|---|
+| Massa | t, kg, g, mg | kg | 1 t = 1.000 kg; 1 kg = 1.000 g; 1 g = 1.000 mg |
+| Volume | m³, L, dm³, mL, cm³ | m³ | 1 m³ = 1.000 L; 1 L = 1 dm³ = 1.000 mL; 1 cm³ = 1 mL |
+| Pressão | atm, mmHg, cmHg, Pa, kPa | Pa | 1 atm = 101.325 Pa = 760 mmHg = 76 cmHg |
+| Comprimento | km, m, dm, cm, mm | m | 1 km = 1.000 m; 1 m = 100 cm; 1 cm = 10 mm |
+| Energia (calor) | J, kJ, cal, kcal | J | 1 cal = 4,184 J (caloria termoquímica) |
+| Tempo | h, min, s | s | 1 h = 60 min; 1 min = 60 s |
+| Mol | mol, entidades | mol | 1 mol = 6,02214076 × 10²³ entidades (Avogadro, valor exato no SI) |
+
+**Temperatura** não tem fator fixo, porque as escalas começam em pontos diferentes. Tudo passa por kelvin: `K = °C + 273,15` e `°F = °C × 9 ÷ 5 + 32`. Valores abaixo do zero absoluto (0 K = −273,15 °C) são recusados.
+
+**Mol e átomos.** Com o campo opcional “Átomos por molécula”, o total de átomos é `mol × 6,02214076 × 10²³ × átomos da fórmula` (ex.: 1 mol de H₂O, com 3 átomos por molécula, tem ≈ 1,81 × 10²⁴ átomos).
+
+**Leitura do número digitado.** Aceita o padrão brasileiro: `2,5`, `1.250,75`, `1.250` (ponto de milhar), `−40` e notação `6,02E23`. Qualquer outro texto é recusado antes do cálculo.
+
+**Arredondamentos.** Livros escolares costumam usar 1 cal = 4,18 J, K = °C + 273 e Avogadro = 6,02 × 10²³. A CalcDirect usa os valores exatos acima, por isso alguns resultados diferem nas últimas casas.
+
+---
+
 # 🚧 Limitações conhecidas
 
 - **Precisão:** inteiros acima de `2⁵³` (≈ 9 × 10¹⁵) perdem exatidão, e o visor mostra 12 algarismos significativos. Para cálculos financeiros de grande valor, confira por outro meio.

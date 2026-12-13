@@ -91,6 +91,12 @@ O CalcDirect corta esse caminho:
 - `ln`, `log`, `√`, `x²`, `xʸ`, `n!`, `1/x`, `|x|`, `π`, `e`, notação **EXP** e **Ans** (último resultado).
 - **Multiplicação implícita**: `2π` e `3(4+1)` funcionam como no papel.
 
+**Unidades de medida** (☰ → **Unidades de medida**)
+
+- **8 grandezas**: massa, volume, pressão, temperatura, comprimento, energia na forma de calor, tempo e mol (quantidade de matéria).
+- **Converte na hora**, mostra a **regra de três passo a passo** (ou a fórmula, na temperatura) e o mesmo valor em todas as unidades.
+- **Para aprender**: unidade-padrão do SI, relações entre as unidades e exemplos resolvidos em cada grandeza. No mol, converte para a quantidade de entidades e calcula o total de átomos de uma molécula.
+
 **Conforto**
 
 - **Histórico** das últimas 50 contas (toque em **^** ou no relógio). Tocar num item reaproveita o resultado.
@@ -105,7 +111,7 @@ O CalcDirect corta esse caminho:
 - **Offline-first**: *cache* versionado automaticamente a cada deploy.
 - **Interpretador próprio**, sem `eval()`: nada do que você digita é executado como código.
 - **CSP estrita** sem `unsafe-inline` e sem `unsafe-eval`, conferida pelo CI a cada *push*.
-- **Testes automáticos** do motor de cálculo e dos temas antes de cada publicação.
+- **Testes automáticos** do motor de cálculo, dos temas e do conversor de unidades antes de cada publicação.
 
 ## 🎨 27 temas de cores
 
@@ -207,11 +213,14 @@ CalcDirect/
 │   ├── CNAME                        # calc.gerivan.me
 │   ├── index.html                   # estrutura da calculadora (sem CSS/JS embutido)
 │   ├── privacidade.html             # Política de Privacidade e Termos (gerada do .md)
+│   ├── unidades.html                # unidades de medida: conhecer e converter (8 grandezas)
 │   ├── style.css                    # visual e os 27 temas
 │   ├── theme.js                     # lista de temas; carregado no <head> para não piscar
 │   ├── config.js                    # configuração pública (sem segredos)
 │   ├── core.js                      # motor de cálculo e formatação pt-BR
 │   ├── ui.js                        # teclas, visor, histórico e menus
+│   ├── units.js                     # unidades de medida: dados e conversões (sem eval)
+│   ├── unidades.js                  # tela da página de unidades
 │   ├── app.js                       # eventos, teclado físico, temas e service worker
 │   ├── sw.js                        # service worker (offline-first)
 │   ├── site.webmanifest             # PWA
@@ -224,7 +233,8 @@ CalcDirect/
 │
 ├── tests/
 │   ├── core.test.js                 # motor de cálculo, formatação e erros
-│   └── themes.test.js               # cada tema tem cor e amostra no CSS
+│   ├── themes.test.js               # cada tema tem cor e amostra no CSS
+│   └── units.test.js                # conversor de unidades: 8 grandezas, regra de três e leitura pt-BR
 │
 ├── tools/
 │   ├── gen_themes.py                # gera theme.js + bloco de temas do style.css
@@ -260,6 +270,7 @@ Rode os mesmos testes do CI (precisa de **Node.js 18+**):
 ```bash
 node tests/core.test.js     # motor de cálculo
 node tests/themes.test.js   # temas
+node tests/units.test.js    # conversor de unidades
 ```
 
 | Workflow | Quando roda | O que faz |

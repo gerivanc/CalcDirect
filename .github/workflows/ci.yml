@@ -38,6 +38,9 @@ jobs:
       - name: Temas de cores (lista do theme.js = regras do style.css)
         run: node tests/themes.test.js
 
+      - name: Conversor de unidades (8 grandezas, regra de três, leitura pt-BR)
+        run: node tests/units.test.js
+
       - name: Sintaxe dos scripts
         run: |
           shopt -s nullglob
@@ -76,7 +79,7 @@ jobs:
 
       - name: CSP sem 'unsafe-inline'/'unsafe-eval' e sem script/estilo inline
         run: |
-          for f in docs/index.html docs/404.html docs/privacidade.html; do
+          for f in docs/index.html docs/404.html docs/privacidade.html docs/unidades.html; do
             [ -f "$f" ] || { echo "::error file=$f::Arquivo ausente"; exit 1; }
             csp=$(grep -o 'http-equiv="Content-Security-Policy" content="[^"]*"' "$f" || true)
             [ -n "$csp" ] || { echo "::error file=$f::Sem CSP"; exit 1; }

@@ -13,6 +13,17 @@ _Nada ainda._
 
 ---
 
+## [1.3.0] - 2026-12-13
+
+### Added
+- **Unidades de medida**: nova página `unidades.html`, aberta pelo menu lateral (☰ → **Unidades de medida**). Em cada uma das 8 grandezas (massa, volume, pressão, temperatura, comprimento, energia na forma de calor, tempo e mol), você **converte** o valor, vê a **regra de três passo a passo** (ou a fórmula, na temperatura), o mesmo valor em todas as unidades e uma seção para **conhecer as unidades**: unidade-padrão do SI, relações e exemplos resolvidos. No mol, há a conversão para a quantidade de entidades (átomos, íons, elétrons, nêutrons, moléculas) e o total de átomos a partir do número de átomos da fórmula (ex.: 3 para H₂O). Funciona offline.
+- `docs/units.js` (dados e conversões, sem `eval`), `docs/unidades.js` (tela) e `tests/units.test.js`, que o CI passa a rodar; a CSP da página nova também é conferida pelo CI.
+
+### Fixed
+- **Modo científico cortado na parte de baixo** em celulares como o Samsung Galaxy A34 5G (e no limite no Galaxy A14 5G): a última linha de teclas (`0`, `00`, `,`, `=`) ficava atrás da barra de navegação. As teclas agora têm uma altura ideal, mas encolhem até um mínimo confortável para caber em qualquer altura de tela, e o visor fica mais compacto com o modo científico aberto. O modo padrão não muda.
+
+---
+
 ## [1.2.1] - 2026-12-13
 
 ### Fixed
