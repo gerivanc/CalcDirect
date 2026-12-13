@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<title>CalcDirect — Calculadora</title>
+<meta name="claude:search" content="Calculadora de tela cheia para celular no estilo Android clássico: barra colorida no topo, visor com cursor piscando e teclado de teclas grandes, com 27 temas de cores claros e escuros. Tem modo padrão e científico, histórico e funciona offline como app instalável (PWA), sem anúncios.">
+<meta name="description" content="CalcDirect: calculadora padrão e científica, offline, instalável, com 27 temas de cores e sem anúncios.">
+<link rel="canonical" href="https://calc.gerivan.me/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gerivan.me">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="CalcDirect — Calculadora sem anúncios">
+<meta property="og:description" content="Padrão e científica, offline, instalável e com 27 temas de cores. Sem anúncios, sem rastreadores.">
+<meta property="og:url" content="https://calc.gerivan.me/">
+<meta property="og:image" content="https://calc.gerivan.me/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcDirect: calculadora sem anúncios, com 27 temas de cores">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3a8e3f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CalcDirect">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<main class="app">
+  <header>
+    <button class="ib" id="bMenu" aria-label="Modos"><svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+    <h1>Calculadora</h1>
+    <button class="ib" id="bHist" aria-label="Histórico"><svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.9 3.9L8.8 12H6a7 7 0 1 1 2.05 4.95l-1.42 1.42A9 9 0 1 0 13 3zm-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8z"/></svg></button>
+    <button class="ib" id="bMore" aria-label="Mais opções"><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></button>
+  </header>
+
+<section class="disp">
+    <div class="hist" id="hist" hidden></div>
+    <div class="mid">
+      <div class="line" id="line"><span class="expr" id="expr"></span><span class="cur"></span></div>
+      <div class="prev" id="prev"></div>
+    </div>
+    <div class="tools">
+      <button class="tb" id="bSci" aria-label="Funções científicas" aria-expanded="false"><svg width="46" height="13" viewBox="0 0 64 18"><circle cx="9" cy="9" r="7"/><circle cx="32" cy="9" r="7"/><circle cx="55" cy="9" r="7"/></svg></button>
+      <button class="tb up" id="bUp" aria-label="Mostrar histórico" aria-expanded="false"><svg width="30" height="26" viewBox="0 0 52 44"><path d="M26 2 4 42h10l12-24 12 24h10z"/></svg></button>
+      <button class="tb" data-k="del" aria-label="Apagar"><svg width="50" height="37" viewBox="0 0 92 68"><path d="M28 2h58a4 4 0 0 1 4 4v56a4 4 0 0 1-4 4H28L2 34z"/><path d="M44 18l28 32M72 18 44 50" class="x" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg></button>
+    </div>
+  </section>
+
+<div class="sci" id="sci">
+    <button data-k="sin(">sin</button><button data-k="cos(">cos</button><button data-k="tan(">tan</button><button data-k="^">xʸ</button><button data-k="^2">x²</button>
+    <button data-k="asin(">sin⁻¹</button><button data-k="acos(">cos⁻¹</button><button data-k="atan(">tan⁻¹</button><button data-k="√(">√</button><button data-k="!">n!</button>
+    <button data-k="ln(">ln</button><button data-k="log(">log</button><button data-k="π">π</button><button data-k="e">e</button><button data-k="inv">1/x</button>
+    <button id="ang">DEG</button><button data-k="abs(">|x|</button><button data-k="E">EXP</button><button data-k="ans">Ans</button><button data-k="neg">±</button>
+  </div>
+  <div class="pad" id="pad">
+    <button class="g cb" data-k="ac">C</button><button class="g" data-k="par">( )</button><button class="g" data-k="%">%</button><button class="g op" data-k="÷">÷</button>
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="g op" data-k="×">×</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="g op" data-k="−">−</button>
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="g op" data-k="+">+</button>
+    <button data-k="0">0</button><button data-k="00">00</button><button data-k=".">,</button><button class="eq" data-k="=">=</button>
+  </div>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="Modos">
+  <h2>Calculadora</h2>
+  <button id="mStd" role="menuitemradio" aria-checked="true">Padrão</button>
+  <button id="mSci" role="menuitemradio" aria-checked="false">Científica</button>
+  <hr>
+  <button id="dTema">Temas de cores <span id="dTemaV"></span></button>
+  <a href="privacidade.html">Privacidade e Termos</a>
+  <a href="https://github.com/gerivanc/CalcDirect" rel="noopener">Código no GitHub</a>
+  <div class="ver" id="ver">CalcDirect · offline · sem anúncios</div>
+</nav>
+<div class="menu" id="menu" role="menu">
+  <button id="oTema">Tema <span id="oTemaV"></span></button>
+  <button id="oAng">Ângulo <span id="oAngV">Graus</span></button>
+  <button id="oClr">Limpar histórico</button>
+  <button id="oCopy">Copiar resultado</button>
+  <small>Offline · sem anúncios</small>
+</div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT">
+  <div class="grip"></div>
+  <h2 id="sheetT">Temas de cores</h2>
+  <p>Escolha uma cor. Ela fica salva neste aparelho.</p>
+  <h3>Claros</h3>
+  <div class="grid" id="thLight"></div>
+  <h3>Escuros</h3>
+  <div class="grid" id="thDark"></div>
+</section>
+
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
