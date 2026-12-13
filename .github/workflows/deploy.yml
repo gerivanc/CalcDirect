@@ -1,0 +1,72 @@
+# Publica a pasta docs/ no GitHub Pages (Settings → Pages → Source: GitHub Actions).
+name: Deploy (GitHub Pages)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "docs/**"
+      - "tests/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Validar e montar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          package-manager-cache: false
+
+      - name: Testes do núcleo (barreira antes de publicar)
+        run: node tests/core.test.js
+
+      - name: Montar _site com versão de cache única
+        run: |
+          set -euo pipefail
+          cp -r docs _site
+          grep -Eq "const CACHE_VERSION = 'calc-v[0-9]+\.[0-9]+\.[0-9]+'" _site/sw.js
+          sed -i -E "s/const CACHE_VERSION = '(calc-v[0-9]+\.[0-9]+\.[0-9]+)'/const CACHE_VERSION = '\1-${GITHUB_SHA::7}'/" _site/sw.js
+          grep -o "const CACHE_VERSION = '[^']*'" _site/sw.js
+          chmod -R a+rX _site
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+
+      - name: Enviar artefato do Pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          include-hidden-files: true   # necessário para publicar .well-known/security.txt
+
+  deploy:
+    name: Publicar
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
