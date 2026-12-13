@@ -35,6 +35,9 @@ jobs:
       - name: Testes do núcleo (parser, formatação pt-BR, erros)
         run: node tests/core.test.js
 
+      - name: Temas de cores (lista do theme.js = regras do style.css)
+        run: node tests/themes.test.js
+
       - name: Sintaxe dos scripts
         run: |
           shopt -s nullglob
@@ -73,10 +76,13 @@ jobs:
 
       - name: CSP sem 'unsafe-inline'/'unsafe-eval' e sem script/estilo inline
         run: |
-          for f in docs/index.html docs/404.html; do
+          for f in docs/index.html docs/404.html docs/privacidade.html; do
             [ -f "$f" ] || { echo "::error file=$f::Arquivo ausente"; exit 1; }
-            grep -q 'http-equiv="Content-Security-Policy"' "$f" || { echo "::error file=$f::Sem CSP"; exit 1; }
-            if grep -Eq "unsafe-inline|unsafe-eval" "$f"; then echo "::error file=$f::Usa unsafe-*"; exit 1; fi
+            csp=$(grep -o 'http-equiv="Content-Security-Policy" content="[^"]*"' "$f" || true)
+            [ -n "$csp" ] || { echo "::error file=$f::Sem CSP"; exit 1; }
+            # Só a política em si é avaliada (o texto da página pode citar essas palavras)
+            if grep -Eq "unsafe-inline|unsafe-eval|'unsafe-hashes'" <<< "$csp"; then echo "::error file=$f::CSP usa unsafe-*"; exit 1; fi
+            grep -q "default-src 'none'" <<< "$csp" || { echo "::error file=$f::CSP sem default-src 'none'"; exit 1; }
             # <script> sem src, qualquer <style>, atributo style= ou handler on*= (aspas simples ou duplas)
             if grep -Pq "<script(?![^>]*\ssrc=)[^>]*>|<style[\s>]|\sstyle=[\"']|\son[a-z]+=[\"']" "$f"; then
               echo "::error file=$f::Código inline encontrado"; exit 1

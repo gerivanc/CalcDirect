@@ -35,12 +35,16 @@ jobs:
           package-manager-cache: false
 
       - name: Testes do núcleo (barreira antes de publicar)
-        run: node tests/core.test.js
+        run: |
+          node tests/core.test.js
+          node tests/themes.test.js
 
       - name: Montar _site com versão de cache única
         run: |
           set -euo pipefail
+          rm -rf _site
           cp -r docs _site
+          rm -f _site/.gitignore
           grep -Eq "const CACHE_VERSION = 'calc-v[0-9]+\.[0-9]+\.[0-9]+'" _site/sw.js
           sed -i -E "s/const CACHE_VERSION = '(calc-v[0-9]+\.[0-9]+\.[0-9]+)'/const CACHE_VERSION = '\1-${GITHUB_SHA::7}'/" _site/sw.js
           grep -o "const CACHE_VERSION = '[^']*'" _site/sw.js
