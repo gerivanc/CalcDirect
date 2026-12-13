@@ -1,0 +1,95 @@
+# Testes e verificações a cada push/PR: lógica do núcleo, sintaxe dos scripts,
+# CSP sem 'unsafe-inline', arquivos do cache offline e JSON do manifest.
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          package-manager-cache: false
+
+      - name: Testes do núcleo (parser, formatação pt-BR, erros)
+        run: node tests/core.test.js
+
+      - name: Sintaxe dos scripts
+        run: |
+          shopt -s nullglob
+          files=(docs/*.js)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::error::Nenhum arquivo .js em docs/"
+            exit 1
+          fi
+          for f in "${files[@]}"; do
+            node --check "$f" || { echo "::error file=$f::Erro de sintaxe"; exit 1; }
+          done
+          echo "${#files[@]} scripts ok"
+
+      - name: Manifest é JSON válido
+        run: node -e "JSON.parse(require('fs').readFileSync('docs/site.webmanifest','utf8')); console.log('manifest ok')"
+
+      - name: Todos os arquivos do cache offline existem
+        run: |
+          node -e "
+            const fs = require('fs');
+            const src = fs.readFileSync('docs/sw.js', 'utf8');
+            const grab = (name, re) => {
+              const m = src.match(re);
+              if (!m) { console.error('Array ' + name + ' não encontrado no sw.js'); process.exit(1); }
+              return (m[1].match(/'([^']+)'/g) || []).map(s => s.slice(1, -1));
+            };
+            const required = grab('REQUIRED_ASSETS', /const REQUIRED_ASSETS = \[([\s\S]*?)\]/);
+            const optional = grab('OPTIONAL_ASSETS', /const OPTIONAL_ASSETS = \[([\s\S]*?)\]/);
+            if (!required.length) { console.error('REQUIRED_ASSETS vazio'); process.exit(1); }
+            const assets = [...new Set([...required, ...optional])];
+            const missing = assets.filter(p => p !== './' && !fs.existsSync('docs/' + p.replace(/^\.\//, '')));
+            if (missing.length) { console.error('Faltando:', missing); process.exit(1); }
+            if (!/const CACHE_VERSION = 'calc-v\d+\.\d+\.\d+'/.test(src)) { console.error('CACHE_VERSION fora do padrão calc-vX.Y.Z'); process.exit(1); }
+            console.log(assets.length, 'arquivos conferidos');
+          "
+
+      - name: CSP sem 'unsafe-inline'/'unsafe-eval' e sem script/estilo inline
+        run: |
+          for f in docs/index.html docs/404.html; do
+            [ -f "$f" ] || { echo "::error file=$f::Arquivo ausente"; exit 1; }
+            grep -q 'http-equiv="Content-Security-Policy"' "$f" || { echo "::error file=$f::Sem CSP"; exit 1; }
+            if grep -Eq "unsafe-inline|unsafe-eval" "$f"; then echo "::error file=$f::Usa unsafe-*"; exit 1; fi
+            # <script> sem src, qualquer <style>, atributo style= ou handler on*= (aspas simples ou duplas)
+            if grep -Pq "<script(?![^>]*\ssrc=)[^>]*>|<style[\s>]|\sstyle=[\"']|\son[a-z]+=[\"']" "$f"; then
+              echo "::error file=$f::Código inline encontrado"; exit 1
+            fi
+          done
+          if grep -Eq "\beval\(|new Function\(" docs/*.js; then echo "::error::eval/new Function nos scripts"; exit 1; fi
+          echo "CSP ok"
+
+      - name: Nenhum segredo no config.js
+        run: |
+          f=docs/config.js
+          [ -f "$f" ] || { echo "::error file=$f::config.js ausente"; exit 1; }
+          if grep -Eqi "client_secret|GOCSPX-|AIza[0-9A-Za-z_-]{20,}|AKIA[0-9A-Z]{16}|gh[pousr]_[0-9a-zA-Z]{36}|github_pat_[0-9a-zA-Z_]{40,}|sk-[0-9a-zA-Z_-]{32,}|-----BEGIN [A-Z ]*PRIVATE KEY" "$f"; then
+            echo "::error file=$f::Possível segredo em config.js"; exit 1
+          fi
+          echo "config.js ok"

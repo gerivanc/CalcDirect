@@ -1,0 +1,79 @@
+# Verificação manual do site publicado (aba Actions → "Verificar site no ar" → Run workflow).
+name: Verificar site no ar
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Endereço do site"
+        default: "https://calc.gerivan.me"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE_INPUT: ${{ inputs.url }}
+    steps:
+      - name: Validar URL
+        run: |
+          # Só aceita https://host (sem caminho, espaços ou caracteres estranhos)
+          SITE="${SITE_INPUT%/}"
+          if ! [[ "$SITE" =~ ^https://[A-Za-z0-9.-]+$ ]]; then
+            echo "::error::URL deve ser no formato https://dominio (sem caminho)"; exit 1
+          fi
+          echo "SITE=$SITE" >> "$GITHUB_ENV"
+          echo "HOST=${SITE#https://}" >> "$GITHUB_ENV"
+          echo "URL válida: $SITE"
+
+      - name: Páginas e arquivos respondem com HTTPS
+        run: |
+          fail=0
+          for p in / /index.html /style.css /config.js /core.js /ui.js /app.js /sw.js /site.webmanifest /favicon.svg /icon-192.png /icon-512.png /404.html /robots.txt /.well-known/security.txt; do
+            size=$(curl -s -o /tmp/body -w "%{http_code} %{size_download}" --max-time 10 "$SITE$p" || echo "000 0")
+            code=${size% *}; bytes=${size#* }
+            printf '%s  %6s bytes  %s\n' "$code" "$bytes" "$p"
+            if [ "$code" != "200" ] || [ "$bytes" -eq 0 ]; then echo "::error::$p → HTTP $code / $bytes bytes"; fail=1; fi
+          done
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 "$SITE/nao-existe-$(date +%s)" || echo 000)
+          echo "$code  /nao-existe (esperado 404)"
+          [ "$code" = "404" ] || { echo "::error::Página inexistente não retornou 404"; fail=1; }
+          exit $fail
+
+      - name: Conteúdo esperado (CSP, manifest, service worker, security.txt)
+        run: |
+          curl -s --max-time 10 "$SITE/" | grep -q 'http-equiv="Content-Security-Policy"' || { echo "::error::index sem CSP"; exit 1; }
+          curl -s --max-time 10 "$SITE/site.webmanifest" | python3 -m json.tool > /dev/null || { echo "::error::manifest inválido"; exit 1; }
+          curl -s --max-time 10 "$SITE/sw.js" | grep -Eq "const CACHE_VERSION = 'calc-v[0-9]+\.[0-9]+\.[0-9]+" || { echo "::error::sw.js sem CACHE_VERSION"; exit 1; }
+          exp=$(curl -s --max-time 10 "$SITE/.well-known/security.txt" | sed -n 's/^Expires: *//p' | tr -d '\r')
+          [ -n "$exp" ] || { echo "::error::security.txt sem Expires"; exit 1; }
+          days=$(( ($(date -d "$exp" +%s) - $(date +%s)) / 86400 ))
+          echo "security.txt expira em $days dias ($exp)"
+          [ "$days" -ge 30 ] || { echo "::error::Renove o Expires do security.txt"; exit 1; }
+
+      - name: HTTP redireciona para HTTPS
+        run: |
+          loc=$(curl -s -o /dev/null -w "%{redirect_url}" --max-time 10 "http://$HOST/" || true)
+          echo "http -> $loc"
+          case "$loc" in https://*) ;; *) echo "::error::Ative 'Enforce HTTPS' em Settings → Pages"; exit 1 ;; esac
+
+      - name: Certificado TLS e validade
+        run: |
+          end_date=$(echo | openssl s_client -servername "$HOST" -connect "$HOST:443" 2>/dev/null \
+            | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2)
+          if [ -z "$end_date" ]; then
+            echo "::error::Falha ao obter certificado TLS"
+            exit 1
+          fi
+          echo "Certificado válido até: $end_date"
+          days_left=$(( ($(date -d "$end_date" +%s) - $(date +%s)) / 86400 ))
+          echo "Dias restantes: $days_left"
+          if [ "$days_left" -lt 15 ]; then
+            echo "::error::Certificado expira em menos de 15 dias"
+            exit 1
+          fi
