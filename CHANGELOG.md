@@ -13,6 +13,13 @@ _Nada ainda._
 
 ---
 
+## [1.3.1] - 2026-12-13
+
+### Changed
+- **Resultado ao vivo maior**: a prévia do resultado embaixo da conta passou de 24 px para até 40 px (até 32 px com o modo científico aberto), para ler o número com facilidade.
+
+---
+
 ## [1.3.0] - 2026-12-13
 
 ### Added

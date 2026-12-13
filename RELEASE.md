@@ -1,4 +1,4 @@
-# CalcDirect v1.3.0
+# CalcDirect v1.3.1
 
 **Data da versão:** 13 de dezembro de 2026
 
@@ -34,6 +34,7 @@ Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaSc
 
 ## ✨ Novidades desta versão
 
+- **Resultado ao vivo maior**: o número que aparece embaixo da conta ficou maior e mais fácil de ler.
 - **Unidades de medida** (☰ → **Unidades de medida**): converta massa, volume, pressão, temperatura, comprimento, energia na forma de calor, tempo e mol, com a regra de três passo a passo, o valor em todas as unidades e uma seção para conhecer cada unidade. Funciona offline.
 - **Modo científico sem cortes** em celulares como o Samsung Galaxy A34 5G e A14 5G: as teclas se ajustam à altura da tela.
 
