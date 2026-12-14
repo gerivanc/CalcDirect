@@ -9,7 +9,9 @@ Todas as mudanças relevantes do 🧮 **CalcDirect** ficam registradas neste arq
 
 ## [Unreleased]
 
-_Nada ainda._
+### CI
+- **Reserva mensal das cotações:** novo job `reserva` no `deploy.yml`. Nas execuções agendadas, quando o `docs/rates.json` do repositório tem 28 dias ou mais, ele baixa a cotação do dia, confere com `tests/money.test.js` e grava um commit (`chore(cotações): …`). Isso renova a cópia de reserva e mantém o repositório ativo: o GitHub desliga agendamentos de repositórios públicos após 60 dias sem atividade, e as execuções agendadas sozinhas não contam. Só esse job tem permissão de escrita, e só grava `docs/rates.json`; commits feitos pelo `GITHUB_TOKEN` não disparam outros workflows.
+- `workflow_dispatch` do deploy ganhou a opção **forcar_reserva**, para gravar a reserva na hora.
 
 ---
 

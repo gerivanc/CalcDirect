@@ -328,7 +328,7 @@ node tests/money.test.js    # Moeda
 | Workflow | Quando roda | O que faz |
 | --- | --- | --- |
 | [`ci.yml`](.github/workflows/ci.yml) | *push* e *pull request* na `main` | Testes do núcleo e dos temas, sintaxe dos `.js`, manifest, arquivos do cache offline, CSP sem `unsafe-*` e sem código inline, ausência de `eval` e de segredos no `config.js` |
-| [`deploy.yml`](.github/workflows/deploy.yml) | *push* em `docs/` ou `tests/` | Roda os testes de novo, versiona o *cache* com o hash do commit e publica no GitHub Pages |
+| [`deploy.yml`](.github/workflows/deploy.yml) | *push* em `docs/` ou `tests/` e todo dia às 01:17 UTC (21:17 em Cuiabá) | Roda os testes de novo, versiona o *cache* com o hash do commit e publica no GitHub Pages · todo dia publica as cotações da Moeda e, a cada 28 dias, grava a reserva `rates.json` no repositório (o que também evita que o GitHub desligue o agendamento por inatividade) |
 | [`manual.yml`](.github/workflows/manual.yml) | Manual (aba **Actions → Verificar site no ar**) | Confere HTTP 200 em todos os arquivos, 404 próprio, CSP no ar, redirecionamento HTTP→HTTPS, validade do certificado TLS e do `security.txt` |
 
 ## ☁️ Publicação no GitHub Pages

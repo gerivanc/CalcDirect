@@ -1,6 +1,12 @@
 # Publica a pasta docs/ no GitHub Pages (Settings → Pages → Source: GitHub Actions).
 # Também roda uma vez por dia para publicar as cotações do dia na Moeda (rates.json):
 # quem baixa as cotações é este workflow; o aparelho do usuário só fala com calc.gerivan.me.
+#
+# Uma vez por mês, o job "reserva" grava o rates.json do dia no repositório. Isso:
+#   1. renova a cópia de reserva (usada se a consulta do dia falhar);
+#   2. é um commit de verdade, que mantém o repositório "ativo": o GitHub desliga
+#      agendamentos de repositórios públicos após 60 dias sem atividade, e as
+#      execuções agendadas sozinhas não contam como atividade.
 name: Deploy (GitHub Pages)
 
 on:
@@ -15,6 +21,11 @@ on:
     # Todo dia às 01:17 UTC (21:17 em Cuiabá/MT), depois da atualização diária das cotações (~00:30 UTC)
     - cron: "17 1 * * *"
   workflow_dispatch:
+    inputs:
+      forcar_reserva:
+        description: "Gravar agora o rates.json do dia no repositório (sem esperar 28 dias)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -96,3 +107,50 @@ jobs:
       - name: Deploy no GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  reserva:
+    name: Cotações de reserva no repositório (mensal)
+    # Só nas execuções agendadas ou manuais; nunca num push (evita commits em cascata)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write   # único job com escrita: grava só docs/rates.json
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 20
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          package-manager-cache: false
+
+      - name: Gravar o rates.json do dia se a reserva tiver 28 dias ou mais
+        env:
+          FORCAR: ${{ inputs.forcar_reserva == true }}
+        run: |
+          set -euo pipefail
+          idade=$(node -e "const r=JSON.parse(require('fs').readFileSync('docs/rates.json','utf8'));console.log(Math.floor((Date.now()-Date.parse(r.atualizado))/864e5))")
+          echo "A reserva do repositório tem $idade dia(s)."
+          if [ "$idade" -lt 28 ] && [ "$FORCAR" != "true" ]; then
+            echo "Ainda não é hora: a reserva é renovada a cada 28 dias."
+            exit 0
+          fi
+          node tools/update_rates.mjs docs/rates.json
+          node tests/money.test.js > /dev/null   # só grava se o arquivo passar nos testes
+          if git diff --quiet -- docs/rates.json; then
+            echo "::warning::A consulta não trouxe cotação nova; nada a gravar hoje (tenta de novo amanhã)."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/rates.json
+          git commit -m "chore(cotações): rates.json de reserva de $(date -u +%F)"
+          # Se alguém publicou no meio do caminho, junta e tenta de novo uma vez
+          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
+          echo "Reserva gravada: $(node -e "const r=require('./docs/rates.json');console.log(Object.keys(r.taxas).length+' moedas, '+r.atualizado)")"

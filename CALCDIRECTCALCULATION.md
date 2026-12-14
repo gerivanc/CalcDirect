@@ -278,7 +278,7 @@ Motor em [`docs/money.js`](docs/money.js):
 - As taxas do `rates.json` dizem quanto vale **1 dólar** em cada moeda. A conversão entre duas moedas passa pelo dólar: `valor ÷ taxa(origem) × taxa(destino)`.
 - Valores com 2 casas (ou 4 algarismos significativos, se menores que 0,01); a taxa “1 USD = 5,7705 BRL” com até 4 casas.
 - Nomes e símbolos em português vêm do próprio navegador (`Intl.DisplayNames` e `Intl.NumberFormat`), sem tabela externa.
-- **Origem das cotações:** o `deploy.yml` roda `tools/update_rates.mjs` uma vez por dia; ele consulta a ExchangeRate-API (acesso aberto), confere o formato (pelo menos 100 moedas, USD = 1, real entre 1 e 50) e grava o `rates.json`. Se algo falhar, mantém o arquivo anterior. O aparelho do usuário só lê o `rates.json` do próprio site.
+- **Origem das cotações:** o `deploy.yml` roda `tools/update_rates.mjs` uma vez por dia; ele consulta a ExchangeRate-API (acesso aberto), confere o formato (pelo menos 100 moedas, USD = 1, real entre 1 e 50) e grava o `rates.json`. Se algo falhar, mantém o arquivo anterior. A cada 28 dias, o job `reserva` grava a cotação do dia no repositório, para a cópia de reserva nunca ficar velha. O aparelho do usuário só lê o `rates.json` do próprio site.
 
 # 🚧 Limitações conhecidas
 
