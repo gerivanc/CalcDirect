@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#26a69a">
+<title>Programador · CalcDirect</title>
+<meta name="description" content="Calculadora de programador: HEX, DEC, OCT e BIN, QWORD a BYTE, AND, OR, XOR, NOT, NAND, NOR e deslocamentos de bit, até sem internet.">
+<link rel="canonical" href="https://calc.gerivan.me/programador.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gerivan.me">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Programador · CalcDirect">
+<meta property="og:description" content="Converta entre hexadecimal, decimal, octal e binário e faça contas bit a bit, como na Calculadora do Windows.">
+<meta property="og:url" content="https://calc.gerivan.me/programador.html">
+<meta property="og:image" content="https://calc.gerivan.me/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=1.6.0">
+<script src="fresh.js?v=1.6.0"></script>
+<script src="theme.js?v=1.6.0"></script>
+</head>
+<body class="apppage progpage">
+<header>
+  <a class="ib" href="./" aria-label="Voltar à calculadora"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg></a>
+  <h1>Programador</h1>
+</header>
+<main class="pg">
+  <section class="pdisp" aria-label="Visor">
+    <div class="pexpr" id="pExpr" aria-live="polite"></div>
+    <div class="pval" id="pVal">0</div>
+    <div class="pbases" role="radiogroup" aria-label="Base de entrada">
+      <button type="button" class="pb" data-base="16" role="radio"><span class="pbn">HEX</span><span class="pbv" id="vHEX">0</span></button>
+      <button type="button" class="pb" data-base="10" role="radio"><span class="pbn">DEC</span><span class="pbv" id="vDEC">0</span></button>
+      <button type="button" class="pb" data-base="8" role="radio"><span class="pbn">OCT</span><span class="pbv" id="vOCT">0</span></button>
+      <button type="button" class="pb" data-base="2" role="radio"><span class="pbn">BIN</span><span class="pbv" id="vBIN">0</span></button>
+    </div>
+  </section>
+  <div class="ptools">
+    <button type="button" class="pt" id="pKeys" aria-pressed="true" aria-label="Teclado"><svg viewBox="0 0 24 24"><path d="M4 5h2v2H4zm5 0h2v2H9zm5 0h2v2h-2zm5 0h2v2h-2zM4 10h2v2H4zm5 0h2v2H9zm5 0h2v2h-2zm5 0h2v2h-2zM4 15h2v2H4zm5 0h2v2H9zm5 0h2v2h-2zm5 0h2v2h-2zM9 20h2v2H9zm5 0h2v2h-2z"/></svg></button>
+    <button type="button" class="pt" id="pBitsBtn" aria-pressed="false" aria-label="Alternar bits"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.6"/><circle cx="13" cy="6" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="13" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="13" cy="13" r="2.6"/><circle cx="9.5" cy="19.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <button type="button" class="pt word" id="pWord" aria-label="Tamanho da palavra">QWORD</button>
+    <button type="button" class="pt dd" id="pBitwise" aria-expanded="false">Bit a bit ▾</button>
+    <button type="button" class="pt dd" id="pShift" aria-expanded="false" aria-label="Tipo de deslocamento de bit">Deslocar ▾</button>
+  </div>
+  <div class="pmenu" id="mBitwise" hidden>
+    <button type="button" class="op" data-k="AND">AND</button><button type="button" class="op" data-k="OR">OR</button><button type="button" class="fn" data-k="NOT" aria-label="NOT: inverte todos os bits">NOT</button>
+    <button type="button" class="op" data-k="NAND">NAND</button><button type="button" class="op" data-k="NOR">NOR</button><button type="button" class="op" data-k="XOR">XOR</button>
+  </div>
+  <div class="pmenu one" id="mShift" hidden role="radiogroup" aria-label="Tipo de deslocamento">
+    <button type="button" role="radio" data-shift="aritmetico">Deslocamento aritmético</button>
+    <button type="button" role="radio" data-shift="logico">Deslocamento lógico</button>
+    <button type="button" role="radio" data-shift="rotacao">Rotação circular</button>
+  </div>
+  <div class="ppad" id="pPad">
+    <button type="button" class="hx" data-k="A">A</button>
+    <button type="button" class="op" data-k="<<" aria-label="Deslocar para a esquerda">«</button>
+    <button type="button" class="op" data-k=">>" aria-label="Deslocar para a direita">»</button>
+    <button type="button" class="fn" data-k="ac" aria-label="Limpar">C</button>
+    <button type="button" class="fn" data-k="del" aria-label="Apagar">⌫</button>
+    <button type="button" class="hx" data-k="B">B</button>
+    <button type="button" data-k="(">(</button>
+    <button type="button" data-k=")">)</button>
+    <button type="button" class="op" data-k="%" aria-label="Resto da divisão">%</button>
+    <button type="button" class="op" data-k="÷">÷</button>
+    <button type="button" class="hx" data-k="C" aria-label="Dígito C">C</button>
+    <button type="button" data-k="7">7</button>
+    <button type="button" data-k="8">8</button>
+    <button type="button" data-k="9">9</button>
+    <button type="button" class="op" data-k="×">×</button>
+    <button type="button" class="hx" data-k="D">D</button>
+    <button type="button" data-k="4">4</button>
+    <button type="button" data-k="5">5</button>
+    <button type="button" data-k="6">6</button>
+    <button type="button" class="op" data-k="−">−</button>
+    <button type="button" class="hx" data-k="E">E</button>
+    <button type="button" data-k="1">1</button>
+    <button type="button" data-k="2">2</button>
+    <button type="button" data-k="3">3</button>
+    <button type="button" class="op" data-k="+">+</button>
+    <button type="button" class="hx" data-k="F">F</button>
+    <button type="button" class="fn" data-k="neg" aria-label="Trocar o sinal">±</button>
+    <button type="button" data-k="0">0</button>
+    <button type="button" class="dis" data-k="dot" aria-label="Vírgula (não usada em inteiros)">,</button>
+    <button type="button" class="eq" data-k="=">=</button>
+  </div>
+  <div class="pbits" id="pBitGrid" hidden aria-label="Bits: toque para ligar ou desligar"></div>
+</main>
+<script src="prog.js?v=1.6.0"></script>
+<script src="programador.js?v=1.6.0"></script>
+</body>
+</html>

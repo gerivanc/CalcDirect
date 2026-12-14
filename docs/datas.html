@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#26a69a">
+<title>Cálculo de data · CalcDirect</title>
+<meta name="description" content="Diferença entre datas em anos, meses e dias, total de dias, semanas e dias úteis (com feriados nacionais), e soma ou subtração de dias, até sem internet.">
+<link rel="canonical" href="https://calc.gerivan.me/datas.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gerivan.me">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Cálculo de data · CalcDirect">
+<meta property="og:description" content="Quantos dias faltam? Qual a data daqui a 90 dias? Diferença entre datas, dias úteis e feriados nacionais.">
+<meta property="og:url" content="https://calc.gerivan.me/datas.html">
+<meta property="og:image" content="https://calc.gerivan.me/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=1.6.0">
+<script src="fresh.js?v=1.6.0"></script>
+<script src="theme.js?v=1.6.0"></script>
+</head>
+<body class="unitpage datepage">
+<header>
+  <a class="ib" href="./" aria-label="Voltar à calculadora"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg></a>
+  <h1>Cálculo de data</h1>
+</header>
+<main class="units">
+  <section class="card" aria-labelledby="dT">
+    <label class="fld" for="dMode">Cálculo</label>
+    <select id="dMode">
+      <option value="diff">Diferença entre datas</option>
+      <option value="add">Adicionar ou subtrair dias</option>
+    </select>
+
+    <div id="dDiff">
+      <div class="dpair">
+        <div><label class="fld" for="dFrom">De</label><input id="dFrom" type="date" required></div>
+        <div><label class="fld" for="dTo">Até</label><input id="dTo" type="date" required></div>
+      </div>
+      <div class="acts small">
+        <button type="button" class="go alt" id="dTodayFrom">De: hoje</button>
+        <button type="button" class="go alt" id="dTodayTo">Até: hoje</button>
+        <button type="button" class="go alt" id="dSwap">⇅ Inverter</button>
+      </div>
+      <h2 id="dT" class="dlabel">Diferença</h2>
+      <output class="res" id="dOut" aria-live="polite"></output>
+      <p class="dsub" id="dSub"></p>
+      <div class="dbox">
+        <p class="dline"><b id="dUteis"></b> <span id="dUteisTxt"></span></p>
+        <label class="chk"><input type="checkbox" id="dHol"> Descontar os feriados nacionais</label>
+        <ul class="dhol" id="dHolList"></ul>
+        <p class="hint">Dias úteis: segunda a sexta, sem contar o dia inicial e contando o final, como nos prazos. Feriados estaduais e municipais não entram.</p>
+      </div>
+    </div>
+
+    <div id="dAdd" hidden>
+      <label class="fld" for="dBase">Data</label>
+      <input id="dBase" type="date" required>
+      <div class="segtxt wide" role="radiogroup" aria-label="Operação">
+        <button type="button" role="radio" data-sign="1" aria-checked="true">Adicionar</button>
+        <button type="button" role="radio" data-sign="-1" aria-checked="false">Subtrair</button>
+      </div>
+      <div class="coef">
+        <div><label class="fld" for="dY">Anos</label><input id="dY" type="text" inputmode="numeric" value="0" autocomplete="off"></div>
+        <div><label class="fld" for="dM">Meses</label><input id="dM" type="text" inputmode="numeric" value="0" autocomplete="off"></div>
+        <div><label class="fld" for="dD">Dias</label><input id="dD" type="text" inputmode="numeric" value="30" autocomplete="off"></div>
+      </div>
+      <div class="acts small">
+        <button type="button" class="go alt" data-quick="30">+30 dias</button>
+        <button type="button" class="go alt" data-quick="60">+60 dias</button>
+        <button type="button" class="go alt" data-quick="90">+90 dias</button>
+      </div>
+      <h2 class="dlabel">Data</h2>
+      <output class="res" id="aOut" aria-live="polite"></output>
+      <p class="dsub" id="aSub"></p>
+    </div>
+    <button type="button" class="go" id="dCopy">Copiar resultado</button>
+  </section>
+  <p class="note">Calendário gregoriano. Somar meses mantém o dia; quando ele não existe, usa o último dia do mês (31/01 + 1 mês = 28/02). Tudo é calculado no seu aparelho.</p>
+</main>
+<script src="dates.js?v=1.6.0"></script>
+<script src="datas.js?v=1.6.0"></script>
+</body>
+</html>

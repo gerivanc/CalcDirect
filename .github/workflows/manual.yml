@@ -34,7 +34,7 @@ jobs:
       - name: Páginas e arquivos respondem com HTTPS
         run: |
           fail=0
-          for p in / /index.html /privacidade.html /unidades.html /bhaskara.html /style.css /fresh.js /theme.js /config.js /core.js /ui.js /app.js /units.js /unidades.js /quad.js /bhaskara.js /sw.js /site.webmanifest /favicon.svg /favicon.ico /favicon-96x96.png /apple-touch-icon.png /icon-192.png /icon-512.png /og-image.png /screenshot-padrao.png /screenshot-cientifica.png /screenshot-temas.png /404.html /robots.txt /sitemap.xml /.well-known/security.txt; do
+          for p in / /index.html /privacidade.html /unidades.html /bhaskara.html /programador.html /grafico.html /datas.html /moeda.html /style.css /fresh.js /theme.js /config.js /core.js /ui.js /app.js /units.js /unidades.js /quad.js /bhaskara.js /prog.js /programador.js /graphcore.js /grafico.js /dates.js /datas.js /money.js /moeda.js /rates.json /sw.js /site.webmanifest /favicon.svg /favicon.ico /favicon-96x96.png /apple-touch-icon.png /icon-192.png /icon-512.png /og-image.png /screenshot-padrao.png /screenshot-cientifica.png /screenshot-temas.png /404.html /robots.txt /sitemap.xml /.well-known/security.txt; do
             size=$(curl -s -o /tmp/body -w "%{http_code} %{size_download}" --max-time 10 "$SITE$p" || echo "000 0")
             code=${size% *}; bytes=${size#* }
             printf '%s  %6s bytes  %s\n' "$code" "$bytes" "$p"
@@ -55,6 +55,18 @@ jobs:
           days=$(( ($(date -d "$exp" +%s) - $(date +%s)) / 86400 ))
           echo "security.txt expira em $days dias ($exp)"
           [ "$days" -ge 30 ] || { echo "::error::Renove o Expires do security.txt"; exit 1; }
+
+      - name: Cotações da Moeda em dia (rates.json)
+        run: |
+          curl -s --max-time 10 "$SITE/rates.json" > /tmp/rates.json
+          node -e "
+            const r = JSON.parse(require('fs').readFileSync('/tmp/rates.json','utf8'));
+            const n = Object.keys(r.taxas || {}).length, h = (Date.now() - Date.parse(r.atualizado)) / 36e5;
+            console.log(n + ' moedas · 1 USD = ' + r.taxas.BRL + ' BRL · atualizado há ' + h.toFixed(1) + ' h (' + r.atualizado + ')');
+            if (!r.taxas.BRL || r.base !== 'USD') { console.log('::error::rates.json inválido'); process.exit(1); }
+            if (h > 72) console.log('::warning::Cotações com mais de 3 dias: confira o agendamento diário do deploy.yml');
+            if (n < 100) console.log('::warning::Lista de moedas reduzida (' + n + '): o deploy ainda não baixou a lista completa');
+          "
 
       - name: HTTP redireciona para HTTPS
         run: |

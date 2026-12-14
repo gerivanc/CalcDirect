@@ -13,6 +13,39 @@ _Nada ainda._
 
 ---
 
+## [1.6.0] - 2026-12-14
+
+### Added
+- **Programador** (`programador.html`, ☰ → **Programador**), no padrão da Calculadora do Windows:
+  - HEX, DEC, OCT e BIN lado a lado; toque numa base para digitar nela (as teclas A–F e os dígitos fora da base ficam desativados);
+  - palavras de **QWORD (64), DWORD (32), WORD (16) e BYTE (8)** bits em complemento de dois, com estouro que “dá a volta”;
+  - **Bit a bit**: AND, OR, XOR, NAND, NOR e NOT; **Deslocamento**: aritmético, lógico e rotação circular (« e »); `%` é o resto da divisão;
+  - teclado de **bits**: os 64 bits agrupados de 4 em 4, para ligar e desligar com um toque;
+  - teclado físico (0–9, A–F, `& | ^ ~ < >`, Enter, Backspace, Esc).
+- **Representação gráfica** (`grafico.html`, ☰ → **Representação gráfica**), com os dois modos do Windows:
+  - **gráfico**: grade 1-2-5, várias funções coloridas, arrastar, pinça e roda do mouse para zoom, enquadrar, valores ponto a ponto e salvar/compartilhar como PNG;
+  - **funções (f(x))**: até 8 funções, cada uma com o corte no eixo y e as raízes visíveis; teclado com 2ⁿᵈ, Trigonometria (sin a cot, inversas e hiperbólicas) e Função (|x|, piso, teto, arredondar, sinal, n!, ∛, log₂, x³); radianos ou graus.
+  - Motor `graphcore.js` com analisador próprio: o texto digitado nunca é executado como código.
+- **Cálculo de data** (`datas.html`, ☰ → **Cálculo de data**):
+  - **Diferença entre datas** em anos, meses e dias (como no Windows), total de dias, semanas, horas e **dias úteis**, com opção de **descontar os feriados nacionais** (inclusive Sexta-feira Santa, pela data da Páscoa, e o 20 de novembro, desde 2024);
+  - **Adicionar ou subtrair** anos, meses e dias, com atalhos +30, +60 e +90 dias e a data por extenso.
+- **Moeda** (`moeda.html`, ☰ → Conversor → **Moeda**): mais de 160 moedas (real, dólar, euro, peso argentino, guarani, boliviano…), dois valores editáveis como no Windows, taxa “1 USD = 5,77 BRL”, data da cotação, **Atualizar taxas** e funcionamento offline com a última cotação.
+  - **As cotações não saem do aparelho do usuário para outro site**: o `deploy.yml` baixa as cotações do dia (ExchangeRate-API, acesso aberto) **uma vez por dia** com `tools/update_rates.mjs` e publica `rates.json` no próprio site; a página só lê `calc.gerivan.me` (`connect-src 'self'`). Se a consulta falhar, fica o `rates.json` do repositório.
+  - Atribuição “Rates By Exchange Rate API” na página, como exigem os termos do serviço.
+- `deploy.yml` passa a rodar também **todo dia às 01:17 UTC**, para publicar as cotações.
+- Testes: `prog.test.js`, `graph.test.js`, `dates.test.js` e `money.test.js` no CI e no deploy; `manual.yml` confere as novas páginas e se as cotações no ar têm menos de 3 dias.
+
+### Changed
+- Menu ☰ no padrão do Windows: **Calculadora** (Padrão, Científica, Representação gráfica, Programador, Cálculo de data, Bhaskara) e **Conversor** (Moeda + 13 grandezas), todos com ícone.
+- **Política de Privacidade e Termos** (versão 1.1): explica como as cotações chegam sem que o aparelho fale com o serviço de cotações, os novos itens guardados no aparelho e os limites de Moeda, Cálculo de data e Programador.
+- `tools/build_privacidade.py` lê a versão do `config.js` (antes ficava fixa no código e saía desatualizada).
+- Service worker: `rates.json` vem da rede primeiro (cotação do dia) e da cópia guardada quando não há internet.
+
+### Fixed
+- Raízes da Representação gráfica: assíntotas (como as de `tan x` em ±π/2) não aparecem mais como raízes.
+
+---
+
 ## [1.5.0] - 2026-12-14
 
 ### Added

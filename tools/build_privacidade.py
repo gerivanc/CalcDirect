@@ -21,6 +21,11 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "PRIVACIDADE-E-TERMOS.md"
 OUT = ROOT / "docs" / "privacidade.html"
+# Versão única do app (a mesma do config.js): os endereços ?v= precisam bater (tests/version.test.js)
+_m = re.search(r"version: '(\d+\.\d+\.\d+)'", (ROOT / "docs" / "config.js").read_text(encoding="utf-8"))
+if not _m:
+    sys.exit("Não achei version: 'X.Y.Z' em docs/config.js")
+V = _m.group(1)
 
 
 def gh_slug(value, separator="-"):
@@ -66,15 +71,15 @@ html = f"""<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="style.css?v=1.4.0">
-<script src="fresh.js?v=1.4.0"></script>
-<script src="theme.js?v=1.4.0"></script>
+<link rel="stylesheet" href="style.css?v={V}">
+<script src="fresh.js?v={V}"></script>
+<script src="theme.js?v={V}"></script>
 </head>
 <body class="docpage">
 <main class="doc">
 <header><a href="./">← CalcDirect</a></header>
 <h1>Política de Privacidade e Termos de Uso</h1>
-<p class="meta">CalcDirect · Versão 1.0 · Última atualização: 13 de dezembro de 2026</p>
+<p class="meta">CalcDirect · Versão 1.1 · Última atualização: 14 de dezembro de 2026</p>
 {body}
 <p><a class="btn" href="./">Voltar para a calculadora</a></p>
 <footer>Copyright © 2026 Gerivan Costa dos Santos · <a href="https://github.com/gerivanc/CalcDirect">Código-fonte (MIT)</a></footer>

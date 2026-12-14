@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#26a69a">
+<title>Moeda · CalcDirect</title>
+<meta name="description" content="Conversor de moedas com 160+ moedas: real, dólar, euro, peso argentino, guarani e mais. Cotação de referência atualizada todo dia; funciona offline com a última cotação.">
+<link rel="canonical" href="https://calc.gerivan.me/moeda.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gerivan.me">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Moeda · CalcDirect">
+<meta property="og:description" content="Converta real, dólar, euro, peso, guarani e mais de 160 moedas, com a cotação de referência do dia.">
+<meta property="og:url" content="https://calc.gerivan.me/moeda.html">
+<meta property="og:image" content="https://calc.gerivan.me/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=1.6.0">
+<script src="fresh.js?v=1.6.0"></script>
+<script src="theme.js?v=1.6.0"></script>
+</head>
+<body class="unitpage moneypage">
+<header>
+  <a class="ib" href="./" aria-label="Voltar à calculadora"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg></a>
+  <h1>Moeda</h1>
+</header>
+<main class="units">
+  <section class="card mcard" aria-label="Conversão">
+    <button type="button" class="mamt" id="mFromBox" aria-pressed="true" aria-label="Valor de origem"><span class="msym" id="mFromSym">US$</span><span class="mval" id="mFromVal">1</span></button>
+    <label class="fld sr" for="mFrom">Moeda de origem</label>
+    <select id="mFrom" class="msel"></select>
+    <button type="button" class="swap mswap" id="mSwap" aria-label="Inverter as moedas">⇅</button>
+    <button type="button" class="mamt" id="mToBox" aria-pressed="false" aria-label="Valor convertido"><span class="msym" id="mToSym">R$</span><span class="mval" id="mToVal">0</span></button>
+    <label class="fld sr" for="mTo">Moeda de destino</label>
+    <select id="mTo" class="msel"></select>
+    <p class="mrate" id="mRate"></p>
+    <p class="mupd" id="mUpd"></p>
+    <button type="button" class="mlink" id="mRefresh">Atualizar taxas</button>
+    <div class="mpad" id="mPad">
+      <span></span><button type="button" class="fn" data-k="ce" aria-label="Limpar">CE</button><button type="button" class="fn" data-k="del" aria-label="Apagar">⌫</button>
+      <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+      <button type="button" data-k="00">00</button><button type="button" data-k="0">0</button><button type="button" data-k=",">,</button>
+    </div>
+  </section>
+  <p class="note">Cotação de referência (média de mercado), atualizada uma vez por dia. Bancos, cartões e casas de câmbio cobram <i>spread</i> e IOF: confira o valor final com eles. Sem internet, a calculadora usa a última cotação baixada.<br>
+  Cotações: <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>, baixadas pelo servidor do CalcDirect; seu aparelho só fala com calc.gerivan.me.</p>
+</main>
+<script src="money.js?v=1.6.0"></script>
+<script src="moeda.js?v=1.6.0"></script>
+</body>
+</html>

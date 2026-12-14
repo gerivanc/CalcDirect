@@ -3,11 +3,11 @@
  * Ao lançar uma versão nova, suba CACHE_VERSION (padrão calc-vX.Y.Z, conferido no CI).
  * O deploy acrescenta o hash do commit, então o cache sempre se renova em produção.
  *
- * As páginas pedem CSS e JS como nome?v=versão (ex.: style.css?v=1.5.0). Cada versão
+ * As páginas pedem CSS e JS como nome?v=versão (ex.: style.css?v=1.6.0). Cada versão
  * tem endereços próprios: uma página nova nunca recebe o estilo de uma versão antiga.
  * O deploy troca ?v=X.Y.Z por ?v=X.Y.Z-hash nas páginas, igual ao CACHE_VERSION.
  */
-const CACHE_VERSION = 'calc-v1.5.0';
+const CACHE_VERSION = 'calc-v1.6.0';
 const V = CACHE_VERSION.slice('calc-v'.length);
 const versioned = u => /\.(css|js)$/.test(u) ? u + '?v=' + V : u;
 
@@ -28,7 +28,20 @@ const REQUIRED_ASSETS = [
   'fresh.js',
   'bhaskara.html',
   'quad.js',
-  'bhaskara.js'
+  'bhaskara.js',
+  'programador.html',
+  'prog.js',
+  'programador.js',
+  'grafico.html',
+  'graphcore.js',
+  'grafico.js',
+  'datas.html',
+  'dates.js',
+  'datas.js',
+  'moeda.html',
+  'money.js',
+  'moeda.js',
+  'rates.json'
 ];
 
 // Desejáveis, mas não bloqueiam a instalação se faltarem.
@@ -88,6 +101,22 @@ self.addEventListener('fetch', event => {
       } catch (e) {
         return (await caches.match(req, { ignoreSearch: true })) ||
                (await caches.match('index.html')) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  // Cotações (rates.json): rede primeiro, para a Moeda pegar a do dia; sem rede, a última guardada.
+  if (new URL(req.url).pathname.endsWith('/rates.json')) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_VERSION);
+      const key = new Request(new URL('rates.json', self.registration.scope).href);
+      try {
+        const res = await fetch(req, { cache: 'no-store' });
+        if (res.ok && res.type === 'basic') cache.put(key, res.clone());
+        return res;
+      } catch (e) {
+        return (await cache.match(key)) || (await caches.match(key)) || Response.error();
       }
     })());
     return;

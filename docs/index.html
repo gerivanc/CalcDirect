@@ -30,9 +30,9 @@
 <link rel="icon" href="favicon-96x96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=1.5.0">
-<script src="fresh.js?v=1.5.0"></script>
-<script src="theme.js?v=1.5.0"></script>
+<link rel="stylesheet" href="style.css?v=1.6.0">
+<script src="fresh.js?v=1.6.0"></script>
+<script src="theme.js?v=1.6.0"></script>
 </head>
 <body>
 <main class="app">
@@ -74,10 +74,14 @@
 <div class="scrim" id="scrim"></div>
 <nav class="drawer" id="drawer" aria-label="Modos">
   <h2>Calculadora</h2>
-  <button id="mStd" role="menuitemradio" aria-checked="true">Padrão</button>
-  <button id="mSci" role="menuitemradio" aria-checked="false">Científica</button>
-  <a href="bhaskara.html">Bhaskara (2º grau)</a>
+  <button id="mStd" class="dcalc" role="menuitemradio" aria-checked="true"><span class="dic" aria-hidden="true">🧮</span>Padrão</button>
+  <button id="mSci" class="dcalc" role="menuitemradio" aria-checked="false"><span class="dic" aria-hidden="true">🔬</span>Científica</button>
+  <a class="dcalc" href="grafico.html"><span class="dic" aria-hidden="true">📈</span>Representação gráfica</a>
+  <a class="dcalc" href="programador.html"><span class="dic" aria-hidden="true">&lt;/&gt;</span>Programador</a>
+  <a class="dcalc" href="datas.html"><span class="dic" aria-hidden="true">📅</span>Cálculo de data</a>
+  <a class="dcalc" href="bhaskara.html"><span class="dic" aria-hidden="true">𝑥²</span>Bhaskara (2º grau)</a>
   <div class="dsec">Conversor</div>
+  <a class="dconv" href="moeda.html"><span class="dic" aria-hidden="true">💱</span>Moeda</a>
   <a class="dconv" href="unidades.html#massa"><span class="dic" aria-hidden="true">⚖️</span>Massa</a>
   <a class="dconv" href="unidades.html#volume"><span class="dic" aria-hidden="true">🧪</span>Volume</a>
   <a class="dconv" href="unidades.html#pressao"><span class="dic" aria-hidden="true">💨</span>Pressão</a>
@@ -149,9 +153,9 @@
   <button class="go wide" id="manOk">Entendi</button>
 </section>
 
-<script src="config.js?v=1.5.0"></script>
-<script src="core.js?v=1.5.0"></script>
-<script src="ui.js?v=1.5.0"></script>
-<script src="app.js?v=1.5.0"></script>
+<script src="config.js?v=1.6.0"></script>
+<script src="core.js?v=1.6.0"></script>
+<script src="ui.js?v=1.6.0"></script>
+<script src="app.js?v=1.6.0"></script>
 </body>
 </html>

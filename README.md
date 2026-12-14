@@ -98,6 +98,23 @@ O CalcDirect corta esse caminho:
 - **Converte na hora**, mostra a **regra de três passo a passo** (ou a fórmula, na temperatura) e o mesmo valor em todas as unidades.
 - **Para aprender**: unidade-padrão do SI, relações entre as unidades e exemplos resolvidos em cada grandeza. No mol, converte para a quantidade de entidades e calcula o total de átomos de uma molécula.
 
+**Programador** (☰ → **Programador**)
+
+- **HEX, DEC, OCT e BIN** ao mesmo tempo; toque numa base para digitar nela.
+- **QWORD, DWORD, WORD e BYTE** (64 a 8 bits, complemento de dois), **AND, OR, XOR, NAND, NOR, NOT**, deslocamento aritmético, lógico e rotação, `%` como resto e um **teclado de bits** para ligar e desligar cada bit.
+
+**Representação gráfica** (☰ → **Representação gráfica**)
+
+- Até **8 funções** coloridas (`x² − 4`, `2sin(x)`, `|x| − 3`…), com **arrastar, pinça e zoom**, **valores ponto a ponto**, **raízes** e **corte no eixo y**, radianos ou graus e **salvar como imagem**.
+
+**Cálculo de data** (☰ → **Cálculo de data**)
+
+- **Diferença entre datas** em anos, meses e dias, total de dias, semanas e **dias úteis com os feriados nacionais**; **adicionar ou subtrair** anos, meses e dias.
+
+**Moeda** (☰ → Conversor → **Moeda**)
+
+- **Mais de 160 moedas** com a cotação de referência do dia, os dois valores editáveis e **funcionamento offline** com a última cotação. As cotações são baixadas uma vez por dia pelo GitHub Actions e publicadas no próprio site: **o seu aparelho nunca fala com o serviço de cotações**. Cotações: [Rates By Exchange Rate API](https://www.exchangerate-api.com).
+
 **Fórmula de Bhaskara** (☰ → **Bhaskara (2º grau)**)
 
 - Três campos (**a**, **b**, **c**) com teclado numérico no celular e a equação montada enquanto você digita.
@@ -224,6 +241,15 @@ CalcDirect/
 │   ├── privacidade.html             # Política de Privacidade e Termos (gerada do .md)
 │   ├── unidades.html                # conversor de unidades: 13 grandezas, 160 unidades
 │   ├── bhaskara.html                # fórmula de Bhaskara: equação do 2º grau
+│   ├── programador.html             # Programador: bases, palavras, bit a bit e deslocamentos
+│   ├── prog.js / programador.js     # motor (BigInt, 64 bits) e tela do Programador
+│   ├── grafico.html                 # Representação gráfica: gráfico + lista de funções
+│   ├── graphcore.js / grafico.js    # analisador de f(x) sem eval e tela com canvas
+│   ├── datas.html                   # Cálculo de data: diferença, dias úteis e soma de dias
+│   ├── dates.js / datas.js          # motor (feriados nacionais, Páscoa) e tela
+│   ├── moeda.html                   # Moeda: 160+ moedas, offline com a última cotação
+│   ├── money.js / moeda.js          # motor (Intl pt-BR) e tela
+│   ├── rates.json                   # cotações do dia (o deploy atualiza; esta é a cópia de reserva)
 │   ├── style.css                    # visual e os 27 temas
 │   ├── theme.js                     # lista de temas; carregado no <head> para não piscar
 │   ├── config.js                    # configuração pública (sem segredos)
@@ -249,11 +275,16 @@ CalcDirect/
 │   ├── themes.test.js               # cada tema tem cor e amostra no CSS
 │   ├── bhaskara.test.js             # fórmula de Bhaskara: Δ, raízes, complexas, 1º grau e precisão
 │   ├── version.test.js              # versão igual em config, sw, fresh, CSS e páginas
-│   └── units.test.js                # conversor: 13 grandezas, conversões de referência e leitura pt-BR
+│   ├── units.test.js                # conversor: 13 grandezas, conversões de referência e leitura pt-BR
+│   ├── prog.test.js                 # Programador: bases, estouro, bit a bit e deslocamentos
+│   ├── graph.test.js                # gráfico: funções de x, domínio, raízes e grade
+│   ├── dates.test.js                # datas: diferença, soma, Páscoa, feriados e dias úteis
+│   └── money.test.js                # moeda: rates.json, conversão e formatação pt-BR
 │
 ├── tools/
 │   ├── gen_themes.py                # gera theme.js + bloco de temas do style.css
-│   └── build_privacidade.py         # gera docs/privacidade.html a partir do .md
+│   ├── build_privacidade.py         # gera docs/privacidade.html a partir do .md
+│   └── update_rates.mjs             # baixa as cotações do dia no deploy (nunca no aparelho)
 │
 ├── .gitignore
 ├── CALCDIRECTCALCULATION.md         # metodologia de cálculo
@@ -288,6 +319,10 @@ node tests/themes.test.js   # temas
 node tests/units.test.js    # conversor de unidades
 node tests/bhaskara.test.js # fórmula de Bhaskara
 node tests/version.test.js  # versão única
+node tests/prog.test.js     # Programador
+node tests/graph.test.js    # Representação gráfica
+node tests/dates.test.js    # Cálculo de data
+node tests/money.test.js    # Moeda
 ```
 
 | Workflow | Quando roda | O que faz |

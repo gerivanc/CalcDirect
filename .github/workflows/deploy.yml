@@ -1,4 +1,6 @@
 # Publica a pasta docs/ no GitHub Pages (Settings → Pages → Source: GitHub Actions).
+# Também roda uma vez por dia para publicar as cotações do dia na Moeda (rates.json):
+# quem baixa as cotações é este workflow; o aparelho do usuário só fala com calc.gerivan.me.
 name: Deploy (GitHub Pages)
 
 on:
@@ -8,6 +10,10 @@ on:
       - "docs/**"
       - "tests/**"
       - ".github/workflows/deploy.yml"
+      - "tools/update_rates.mjs"
+  schedule:
+    # Todo dia às 01:17 UTC (21:17 em Cuiabá/MT), depois da atualização diária das cotações (~00:30 UTC)
+    - cron: "17 1 * * *"
   workflow_dispatch:
 
 permissions:
@@ -41,6 +47,15 @@ jobs:
           node tests/units.test.js
           node tests/bhaskara.test.js
           node tests/version.test.js
+          node tests/prog.test.js
+          node tests/graph.test.js
+          node tests/dates.test.js
+          node tests/money.test.js
+
+      - name: Cotações do dia para a Moeda (se falhar, mantém o rates.json do repositório)
+        run: |
+          node tools/update_rates.mjs docs/rates.json
+          node -e "const M=require('./docs/money.js');M.validate(JSON.parse(require('fs').readFileSync('docs/rates.json','utf8')));console.log('rates.json válido')"
 
       - name: Montar _site com versão de cache única
         run: |

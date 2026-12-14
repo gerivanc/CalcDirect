@@ -1,4 +1,4 @@
-# CalcDirect v1.5.0
+# CalcDirect v1.6.0
 
 **Data da versão:** 14 de dezembro de 2026
 
@@ -26,13 +26,20 @@ Relatar problemas 	[Abrir uma *issue*](https://github.com/gerivanc/CalcDirect/is
 
 ## 📋 Visão geral
 
-O **🧮 CalcDirect** v1.5.0 transforma a página de unidades num **conversor completo, no padrão da Calculadora do Windows: 13 grandezas e 160 unidades**, reúne as **27 cores num card só** e passa a abrir com o tema **Menta**. A v1.4 trouxe a **fórmula de Bhaskara**; a v1.3, a página **Unidades de medida**, e ajusta o modo científico para caber inteiro em celulares como o Galaxy A34 e o A14. Ele continua convidando você a instalar a calculadora direto da página. Além do teclado padrão e do modo científico que funcionam até no modo avião, agora são **27 temas de cores**, claros e escuros, que ficam salvos no aparelho e mudam até a cor da barra do celular.
+O **🧮 CalcDirect** v1.6.0 completa o menu da Calculadora do Windows: chegam o **Programador**, a **Representação gráfica**, o **Cálculo de data** e a **Moeda**. A v1.5 transformou a página de unidades num **conversor completo: 13 grandezas e 160 unidades**, reuniu as **27 cores num card só** e passou a abrir com o tema **Menta**. A v1.4 trouxe a **fórmula de Bhaskara**; a v1.3, a página **Unidades de medida**, e ajusta o modo científico para caber inteiro em celulares como o Galaxy A34 e o A14. Ele continua convidando você a instalar a calculadora direto da página. Além do teclado padrão e do modo científico que funcionam até no modo avião, agora são **27 temas de cores**, claros e escuros, que ficam salvos no aparelho e mudam até a cor da barra do celular.
 
 Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaScript puros no GitHub Pages, com CSP estrita sem `unsafe-inline`, instalável no celular e no computador.
 
 ---
 
 ## ✨ Novidades desta versão
+
+- **Programador**: HEX, DEC, OCT e BIN ao mesmo tempo, de BYTE a QWORD, AND/OR/XOR/NAND/NOR/NOT, deslocamentos e um teclado de bits para ligar e desligar com um toque.
+- **Representação gráfica**: desenhe várias funções, arraste, dê zoom com dois dedos, veja raízes e valores ponto a ponto e salve o gráfico como imagem.
+- **Cálculo de data**: diferença em anos, meses e dias, dias úteis com os feriados nacionais e soma/subtração de dias.
+- **Moeda**: mais de 160 moedas com a cotação de referência do dia, funcionando offline com a última cotação. O seu aparelho só fala com calc.gerivan.me: quem busca as cotações, uma vez por dia, é o servidor de publicação.
+
+### Na v1.5
 
 - **Conversor no padrão do Windows** (☰ → seção **Conversor**): Massa, Volume, Pressão, Temperatura, Comprimento, Energia, Tempo, Mol, **Área**, **Velocidade**, **Potência**, **Dados** e **Ângulo**, com 160 unidades. Tem até o que o Windows não tem: alqueire paulista e goiano, xícara e colheres no padrão brasileiro, cavalo-vapor e BTU/h de ar-condicionado.
 - **Todas as cores num card só**: os 27 temas aparecem de uma vez, sem rolar a tela.
@@ -67,6 +74,7 @@ Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaSc
 - **Modo científico**: `sin`, `cos`, `tan` e inversas (DEG/RAD), `ln`, `log`, `√`, `x²`, `xʸ`, `n!`, `1/x`, `|x|`, `π`, `e`, `EXP` e `Ans`.
 - **Resultado ao vivo**, **histórico** das últimas 50 contas e **Copiar resultado**.
 - **Conversor de unidades**: 13 grandezas e 160 unidades, com regra de três, o valor em todas as unidades e explicações.
+- **Programador**, **Representação gráfica**, **Cálculo de data** e **Moeda**, como na Calculadora do Windows.
 - **Fórmula de Bhaskara**: Δ, raízes reais e complexas, passo a passo, gráfico, vértice e histórico.
 - **Offline-first**: funciona sem internet depois da primeira visita.
 - **Teclado físico** no computador e retorno tátil no Android.

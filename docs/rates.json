@@ -1,0 +1,22 @@
+{
+  "fonte": "ExchangeRate-API (open.er-api.com)",
+  "atribuicao": "Rates By Exchange Rate API",
+  "link": "https://www.exchangerate-api.com",
+  "base": "USD",
+  "atualizado": "2026-12-14T00:02:31Z",
+  "proxima": "2026-12-15T00:33:01Z",
+  "parcial": true,
+  "taxas": {
+    "USD": 1,
+    "BRL": 5.743835,
+    "EUR": 0.926923,
+    "ARS": 1629.1393,
+    "PYG": 6306.515091,
+    "BOB": 12.082225,
+    "UYU": 41.632524,
+    "CLP": 1035.031029,
+    "JPY": 161.400256,
+    "GBP": 0.77397,
+    "CNY": 6.687954
+  }
+}

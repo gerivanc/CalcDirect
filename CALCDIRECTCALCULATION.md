@@ -245,6 +245,41 @@ Exemplo: `x² − 10x + 9 = 0` → Δ = (−10)² − 4·1·9 = 100 − 36 = **6
 
 ---
 
+# 💻 Programador
+
+Motor em [`docs/prog.js`](docs/prog.js), com inteiros `BigInt`:
+
+- **Palavras:** QWORD 64, DWORD 32, WORD 16 e BYTE 8 bits, em **complemento de dois**. Toda operação é ajustada ao tamanho da palavra (`BigInt.asIntN`): em BYTE, `127 + 1 = −128` e `200` aparece como `−56`.
+- **Bases:** DEC mostra o valor com sinal; HEX, OCT e BIN mostram o padrão de bits sem sinal (`−1` em BYTE = `FF` = `1111 1111`).
+- **Precedência (como em C):** `× ÷ %` → `+ −` → `<< >>` → `AND NAND` → `XOR` → `OR NOR`. A divisão é inteira e trunca para zero (`−7 ÷ 2 = −3`); `%` é o resto.
+- **NOT** e **±** agem na hora sobre o valor mostrado, como no Windows.
+- **Deslocamentos:** aritmético (`>>` repete o bit de sinal), lógico (`>>` entra zero) e rotação circular (o bit que sai por um lado entra pelo outro, dentro da palavra).
+
+# 📈 Representação gráfica
+
+Motor em [`docs/graphcore.js`](docs/graphcore.js): o texto (`x² − 4`, `y = 2sin(x)`, `f(x) = |x| − 3`) vira uma árvore de funções JavaScript montada por um analisador próprio, **sem `eval`**.
+
+- Aceita vírgula decimal, `× ÷ −`, potências `^ ² ³`, multiplicação implícita (`2x`, `3sin(x)`, `x(x+1)`), `|x|`, `n!` e as funções `sin cos tan sec csc cot asin acos atan sinh cosh tanh ln log log2 exp √ ∛ abs floor ceil round sgn`.
+- Fora do domínio (`√(−1)`, `1/0`, `ln 0`) o valor vira “indefinido” e a linha do gráfico é interrompida; saltos enormes (assíntotas de `1/x` e `tan x`) também interrompem a linha.
+- **Raízes:** procura troca de sinal em 1.500 pontos da área visível e refina por bissecção (60 passos); só aceita o ponto se `|f(x)| < 10⁻⁶`, para assíntotas não virarem raiz.
+- **Grade:** passos de 1, 2 ou 5 × 10ⁿ, escolhidos para ficarem a uns 90 pixels um do outro em qualquer zoom.
+
+# 📅 Cálculo de data
+
+Motor em [`docs/dates.js`](docs/dates.js), com datas em UTC (sem horário de verão):
+
+- **Diferença em anos, meses e dias:** conta os meses inteiros a partir da data inicial e depois os dias que sobram. Ao somar meses, quando o dia não existe usa-se o último dia do mês: `31/01 + 1 mês = 28/02`, então de `31/01/2026` a `01/03/2026` são **1 mês e 1 dia**. Exemplo do Windows: `08/02/1995 → 14/12/2026` = **31 anos; 10 meses; 6 dias** (11.632 dias).
+- **Dias úteis:** segunda a sexta, **sem contar o dia inicial e contando o final**, como nos prazos. Com a opção marcada, desconta os **feriados nacionais** que caem em dia de semana: 1º/1, Sexta-feira Santa (2 dias antes da Páscoa, calculada pelo algoritmo de Meeus/Jones/Butcher), 21/4, 1º/5, 7/9, 12/10, 2/11, 15/11, 20/11 (desde 2024) e 25/12. Carnaval e Corpus Christi são ponto facultativo e não entram, assim como feriados estaduais e municipais.
+
+# 💱 Moeda
+
+Motor em [`docs/money.js`](docs/money.js):
+
+- As taxas do `rates.json` dizem quanto vale **1 dólar** em cada moeda. A conversão entre duas moedas passa pelo dólar: `valor ÷ taxa(origem) × taxa(destino)`.
+- Valores com 2 casas (ou 4 algarismos significativos, se menores que 0,01); a taxa “1 USD = 5,7705 BRL” com até 4 casas.
+- Nomes e símbolos em português vêm do próprio navegador (`Intl.DisplayNames` e `Intl.NumberFormat`), sem tabela externa.
+- **Origem das cotações:** o `deploy.yml` roda `tools/update_rates.mjs` uma vez por dia; ele consulta a ExchangeRate-API (acesso aberto), confere o formato (pelo menos 100 moedas, USD = 1, real entre 1 e 50) e grava o `rates.json`. Se algo falhar, mantém o arquivo anterior. O aparelho do usuário só lê o `rates.json` do próprio site.
+
 # 🚧 Limitações conhecidas
 
 - **Precisão:** inteiros acima de `2⁵³` (≈ 9 × 10¹⁵) perdem exatidão, e o visor mostra 12 algarismos significativos. Para cálculos financeiros de grande valor, confira por outro meio.

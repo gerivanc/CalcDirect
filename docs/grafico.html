@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#26a69a">
+<title>Representação gráfica · CalcDirect</title>
+<meta name="description" content="Desenhe gráficos de funções no celular: várias funções, zoom, arrastar, raízes e valores ponto a ponto, até sem internet.">
+<link rel="canonical" href="https://calc.gerivan.me/grafico.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gerivan.me">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Representação gráfica · CalcDirect">
+<meta property="og:description" content="Digite funções como x² − 4 ou 2sin(x) e veja o gráfico, as raízes e o ponto em que a curva corta o eixo y.">
+<meta property="og:url" content="https://calc.gerivan.me/grafico.html">
+<meta property="og:image" content="https://calc.gerivan.me/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=1.6.0">
+<script src="fresh.js?v=1.6.0"></script>
+<script src="theme.js?v=1.6.0"></script>
+</head>
+<body class="apppage graphpage">
+<header>
+  <a class="ib" href="./" aria-label="Voltar à calculadora"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg></a>
+  <h1>Representação gráfica</h1>
+  <div class="seg" role="tablist" aria-label="Visão">
+    <button type="button" role="tab" id="vGraph" aria-selected="true" aria-label="Gráfico"><svg viewBox="0 0 24 24"><path d="M3 3h2v16h16v2H3zm4 12 4-5 3 3 5-7 1.6 1.2-6.4 9-3-3-2.6 3.3z"/></svg></button>
+    <button type="button" role="tab" id="vFx" aria-selected="false" aria-label="Funções"><i>f</i><sub>x</sub></button>
+  </div>
+</header>
+<main class="gmain">
+  <section class="gview" id="gView" aria-label="Gráfico">
+    <canvas id="gCanvas" role="img" aria-label="Gráfico das funções"></canvas>
+    <div class="gtools">
+      <button type="button" id="gTrace" aria-pressed="false" aria-label="Ver valores ponto a ponto"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+      <button type="button" id="gShare" aria-label="Salvar o gráfico como imagem"><svg viewBox="0 0 24 24"><path d="M14 4h6v6h-2V7.4l-7.3 7.3-1.4-1.4L16.6 6H14zM5 6h6v2H6v10h10v-5h2v7H4V6z"/></svg></button>
+      <button type="button" id="gSet" aria-expanded="false" aria-label="Opções do gráfico"><svg viewBox="0 0 24 24"><path d="M3 3h2v16h16v2H3zm4 12 4-5 3 3 3-4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="17" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    </div>
+    <div class="gpop" id="gSetMenu" hidden>
+      <p>Ângulos</p>
+      <div class="segtxt" role="radiogroup" aria-label="Unidade dos ângulos">
+        <button type="button" role="radio" data-ang="rad">Radianos</button>
+        <button type="button" role="radio" data-ang="deg">Graus</button>
+      </div>
+      <button type="button" class="go alt" id="gCenter">Centralizar (−10 a 10)</button>
+    </div>
+    <output class="gread" id="gRead" hidden></output>
+    <div class="gzoom">
+      <button type="button" id="gIn" aria-label="Aproximar">+</button>
+      <button type="button" id="gOut" aria-label="Afastar">−</button>
+      <button type="button" id="gFit" aria-label="Enquadrar as funções"><svg viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3zm11-5h5v5h-2V6h-3zM4 15h2v3h3v2H4zm14 0h2v5h-5v-2h3z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    </div>
+  </section>
+  <section class="gfx" id="gFx" aria-label="Funções">
+    <ol class="glist" id="gList"></ol>
+    <div class="gbar">
+      <button type="button" class="pt dd" id="gTrigBtn" aria-expanded="false">◺ Trigonometria ▾</button>
+      <button type="button" class="pt dd" id="gFnBtn" aria-expanded="false"><i>f</i>&nbsp;Função ▾</button>
+    </div>
+    <div class="pmenu" id="gTrig" hidden><button type="button" class="fx" data-k="sin(">sin</button><button type="button" class="fx" data-k="cos(">cos</button><button type="button" class="fx" data-k="tan(">tan</button><button type="button" class="fx" data-k="asin(">asin</button><button type="button" class="fx" data-k="acos(">acos</button><button type="button" class="fx" data-k="atan(">atan</button><button type="button" class="fx" data-k="sinh(">sinh</button><button type="button" class="fx" data-k="cosh(">cosh</button><button type="button" class="fx" data-k="tanh(">tanh</button><button type="button" class="fx" data-k="sec(">sec</button><button type="button" class="fx" data-k="csc(">csc</button><button type="button" class="fx" data-k="cot(">cot</button></div>
+    <div class="pmenu" id="gFns" hidden><button type="button" class="fx" data-k="abs(" aria-label="Valor absoluto">|x|</button><button type="button" class="fx" data-k="floor(" aria-label="Piso">⌊x⌋</button><button type="button" class="fx" data-k="ceil(" aria-label="Teto">⌈x⌉</button><button type="button" class="fx" data-k="round(" aria-label="Arredondar">arred.</button><button type="button" class="fx" data-k="sgn(" aria-label="Sinal">sinal</button><button type="button" class="fx" data-k="!" aria-label="Fatorial">n!</button><button type="button" class="fx" data-k="∛(" aria-label="Raiz cúbica">∛x</button><button type="button" class="fx" data-k="log2(" aria-label="Logaritmo na base 2">log₂</button><button type="button" class="fx" data-k="^3" aria-label="x ao cubo">x³</button></div>
+    <div class="gpad" id="gPad">
+    <button type="button" class="fn sec2" data-k="2nd" aria-label="Segunda função">2ⁿᵈ</button>
+    <button type="button" data-k="π">π</button>
+    <button type="button" data-k="e">e</button>
+    <button type="button" class="fn" data-k="ac" aria-label="Limpar a função">C</button>
+    <button type="button" class="fn" data-k="del" aria-label="Apagar">⌫</button>
+    <button type="button" class="fx" data-k="^2" aria-label="x ao quadrado">x²</button>
+    <button type="button" class="fx" data-k="1/(" aria-label="Um sobre">¹⁄ₓ</button>
+    <button type="button" class="fx" data-k="abs(" aria-label="Valor absoluto">|x|</button>
+    <button type="button" class="var" data-k="x">x</button>
+    <button type="button" class="fx" data-k="e^(" aria-label="e elevado a">eˣ</button>
+    <button type="button" class="fx" data-k="√(" aria-label="Raiz quadrada">√x</button>
+    <button type="button" data-k="(">(</button>
+    <button type="button" data-k=")">)</button>
+    <button type="button" class="op" data-k="^" aria-label="Potência">^</button>
+    <button type="button" class="op" data-k="÷">÷</button>
+    <button type="button" class="fx" data-k="10^(" aria-label="10 elevado a">10ˣ</button>
+    <button type="button" data-k="7">7</button>
+    <button type="button" data-k="8">8</button>
+    <button type="button" data-k="9">9</button>
+    <button type="button" class="op" data-k="×">×</button>
+    <button type="button" class="fx" data-k="sin(">sin</button>
+    <button type="button" data-k="4">4</button>
+    <button type="button" data-k="5">5</button>
+    <button type="button" data-k="6">6</button>
+    <button type="button" class="op" data-k="−">−</button>
+    <button type="button" class="fx" data-k="log(" aria-label="Logaritmo na base 10">log</button>
+    <button type="button" data-k="1">1</button>
+    <button type="button" data-k="2">2</button>
+    <button type="button" data-k="3">3</button>
+    <button type="button" class="op" data-k="+">+</button>
+    <button type="button" class="fx" data-k="ln(" aria-label="Logaritmo natural">ln</button>
+    <button type="button" class="fn" data-k="-" aria-label="Negativo">(−)</button>
+    <button type="button" data-k="0">0</button>
+    <button type="button" data-k=",">,</button>
+    <button type="button" class="eq" data-k="enter" aria-label="Confirmar a função">↵</button>
+    </div>
+  </section>
+</main>
+<script src="graphcore.js?v=1.6.0"></script>
+<script src="grafico.js?v=1.6.0"></script>
+</body>
+</html>

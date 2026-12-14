@@ -47,6 +47,18 @@ jobs:
       - name: Versão única (config, sw, fresh, style.css e ?v= das páginas)
         run: node tests/version.test.js
 
+      - name: Programador (HEX/DEC/OCT/BIN, 8 a 64 bits, bit a bit e deslocamentos)
+        run: node tests/prog.test.js
+
+      - name: Representação gráfica (funções de x, raízes, grade)
+        run: node tests/graph.test.js
+
+      - name: Cálculo de data (diferença, soma, dias úteis e feriados nacionais)
+        run: node tests/dates.test.js
+
+      - name: Moeda (rates.json válido, conversão e formatação pt-BR)
+        run: node tests/money.test.js
+
       - name: Sintaxe dos scripts
         run: |
           shopt -s nullglob
@@ -85,7 +97,7 @@ jobs:
 
       - name: CSP sem 'unsafe-inline'/'unsafe-eval' e sem script/estilo inline
         run: |
-          for f in docs/index.html docs/404.html docs/privacidade.html docs/unidades.html docs/bhaskara.html; do
+          for f in docs/*.html; do  # todas as páginas, inclusive as novas
             [ -f "$f" ] || { echo "::error file=$f::Arquivo ausente"; exit 1; }
             csp=$(grep -o 'http-equiv="Content-Security-Policy" content="[^"]*"' "$f" || true)
             [ -n "$csp" ] || { echo "::error file=$f::Sem CSP"; exit 1; }

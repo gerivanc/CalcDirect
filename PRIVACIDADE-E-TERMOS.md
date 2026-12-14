@@ -4,7 +4,7 @@
 
 # Política de Privacidade e Termos de Uso
 
-**CalcDirect** · Versão 1.0 · Última atualização: 13 de dezembro de 2026
+**CalcDirect** · Versão 1.1 · Última atualização: 14 de dezembro de 2026
 
 [![Página no site](https://img.shields.io/badge/ler%20no%20site-calc.gerivan.me%2Fprivacidade-6FDC74?style=for-the-badge&labelColor=0C1410)](https://calc.gerivan.me/privacidade.html)
 
@@ -19,6 +19,7 @@
 - As contas que você faz **são calculadas só no seu aparelho**. Nada é enviado para o autor nem para ninguém.
 - O histórico, o último resultado (Ans), o modo, a unidade de ângulo, o tema e a sua resposta ao convite de instalação ficam **salvos só no seu navegador**, para você não perdê-los ao fechar o app. Você apaga tudo quando quiser.
 - **Não há cadastro, cookies, anúncios nem estatísticas de acesso.**
+- As **cotações da Moeda** são baixadas uma vez por dia pelo servidor de publicação do CalcDirect e entregues pelo próprio site. **Seu aparelho nunca fala com o serviço de cotações** (veja a seção 6).
 - O CalcDirect é uma ferramenta de apoio: confira resultados importantes antes de usá-los em decisões financeiras, médicas, de engenharia ou legais.
 
 ## 📑 Nesta página
@@ -83,6 +84,10 @@ Para a calculadora lembrar de você entre uma visita e outra, o CalcDirect guard
 | Unidade de ângulo (graus ou radianos) | Manter a sua escolha nas funções trigonométricas |
 | Tema de cores | Abrir com a cor que você escolheu |
 | Data em que você tocou em “Agora não” no convite de instalação | Não repetir o convite por 7 dias |
+| Funções digitadas na Representação gráfica e a unidade de ângulo dela | Reabrir o gráfico como você deixou |
+| Base, tamanho da palavra e tipo de deslocamento do Programador | Abrir o Programador com as suas preferências |
+| Par de moedas escolhido na Moeda (por exemplo, dólar → real) | Abrir a Moeda com as suas moedas |
+| Cópia das cotações do dia (arquivo `rates.json`, guardado pelo modo offline) | Converter moedas mesmo sem internet |
 
 Esses dados **não saem do aparelho**, não são lidos pelo autor e não são compartilhados. Para apagá-los:
 
@@ -101,7 +106,7 @@ Se você usa o navegador em modo anônimo, nada disso sobrevive ao fechamento da
 - ❌ O conteúdo que já estava na sua área de transferência
 - ❌ Dados de pagamento: o CalcDirect é gratuito
 
-Essa promessa é reforçada por uma regra técnica: a política de segurança da página (CSP) **só permite conexões com o próprio site**. Não há script, fonte ou serviço de terceiros carregado, e o navegador bloquearia qualquer tentativa de enviar dados para outro endereço.
+Essa promessa é reforçada por uma regra técnica: a política de segurança da página (CSP) **só permite conexões com o próprio site**. Não há script, fonte ou serviço de terceiros carregado, e o navegador bloquearia qualquer tentativa de enviar dados para outro endereço. Isso vale também para a Moeda: as cotações chegam pelo próprio `calc.gerivan.me` (seção 6).
 
 ## 06. Hospedagem e serviços de terceiros
 
@@ -110,6 +115,16 @@ Essa promessa é reforçada por uma regra técnica: a política de segurança da
 O site é hospedado gratuitamente pelo **GitHub Pages**, da GitHub, Inc. Como acontece com qualquer site na internet, ao abrir a página seu navegador se comunica com os servidores do GitHub, que podem registrar dados técnicos de acesso, como o endereço IP, por motivos de segurança e funcionamento. Esses registros ficam com o GitHub, seguem a [declaração de privacidade do GitHub](https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement) e podem ser processados fora do Brasil. O mantenedor do CalcDirect não tem acesso a eles.
 
 Depois que o app está guardado para uso offline, a calculadora funciona sem precisar falar com o GitHub; o navegador só volta a consultar o site para buscar atualizações.
+
+### Cotações de moedas (ExchangeRate-API)
+
+A **Moeda** precisa das cotações do dia, que vêm da internet, enquanto o CalcDirect proíbe o seu aparelho de se conectar a outros sites. A solução foi separar as duas coisas:
+
+1. **Uma vez por dia**, o processo de publicação do CalcDirect (GitHub Actions, no servidor do GitHub, não no seu aparelho) consulta o serviço de acesso aberto **ExchangeRate-API** (`open.er-api.com`) e grava as cotações de referência num arquivo do próprio site, o [`rates.json`](https://calc.gerivan.me/rates.json).
+2. A página **Moeda** lê só esse arquivo, em `calc.gerivan.me`. **Seu aparelho nunca se conecta ao serviço de cotações**: ele não recebe o seu endereço IP, os valores que você converte nem as moedas que você escolhe. A conversão é feita no seu aparelho.
+3. Sem internet, a Moeda usa a última cópia do `rates.json` guardada pelo modo offline e avisa que a cotação pode não ser a do dia.
+
+As cotações são de **referência** (média de mercado), atualizadas uma vez por dia, e servem para estimativas. Bancos, operadoras de cartão e casas de câmbio aplicam *spread*, IOF e tarifas: confira o valor final com eles antes de fechar uma operação. Conforme os termos do serviço, a página Moeda mostra a atribuição [Rates By Exchange Rate API](https://www.exchangerate-api.com), e o arquivo `rates.json` existe só para as conversões do próprio CalcDirect, não como serviço de dados para terceiros.
 
 ### Links externos
 
@@ -122,7 +137,7 @@ A LGPD, no artigo 18, garante a você, entre outros, os direitos de confirmar se
 - **Acesso e confirmação:** o mantenedor não recebe nenhum dado seu. O que existe está no seu aparelho, e você vê o histórico tocando em **^** ou no ícone de relógio.
 - **Correção:** apague e refaça a conta a qualquer momento.
 - **Eliminação:** use **⋮ → Limpar histórico**, apague os dados do site no navegador ou desinstale o app.
-- **Compartilhamento:** nenhum. A única empresa envolvida é a da seção 6 (GitHub, na hospedagem).
+- **Compartilhamento:** nenhum. A única empresa que pode ver dados técnicos de acesso é a da hospedagem (GitHub, seção 6). O serviço de cotações não recebe nada do seu aparelho.
 
 Para dados técnicos guardados pelo GitHub, o pedido deve ser feito diretamente a ele. Para qualquer dúvida sobre o CalcDirect, use o contato da seção 14.
 
@@ -160,6 +175,8 @@ O CalcDirect é oferecido de graça, **no estado em que se encontra** e conforme
 - resultados muito grandes ou muito pequenos aparecem em notação científica (ex.: `1E20`);
 - contas com muitas casas decimais podem ter pequenos arredondamentos na última casa;
 - fatoriais acima de 170! aparecem como `∞`, e divisões por zero são recusadas.
+
+Na **Moeda**, as cotações são de referência e podem estar defasadas (atualização diária, ou a última cópia guardada quando você está sem internet); não incluem *spread*, IOF nem tarifas. No **Cálculo de data**, os dias úteis descontam só os feriados nacionais: feriados estaduais, municipais e pontos facultativos (como o Carnaval) não entram. No **Programador**, os números são inteiros de até 64 bits e estouram “dando a volta”, como nas linguagens de programação.
 
 Os detalhes estão no [CALCDIRECTCALCULATION.md](https://github.com/gerivanc/CalcDirect/blob/main/CALCDIRECTCALCULATION.md). **Confira resultados importantes** por outro meio antes de usá-los em decisões financeiras, fiscais, médicas, de engenharia ou jurídicas.
 
