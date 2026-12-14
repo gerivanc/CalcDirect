@@ -19,13 +19,15 @@
   // Valor inicial e unidades de cada grandeza ao abrir a aba
   const START = {
     massa: [1, 'kg', 'g'], volume: [1, 'L', 'mL'], pressao: [1, 'atm', 'kPa'], temperatura: [25, 'C', 'F'],
-    comprimento: [1, 'km', 'm'], energia: [1, 'kcal', 'kJ'], tempo: [1, 'h', 'min'], mol: [1, 'mol', 'ent']
+    comprimento: [1, 'km', 'm'], energia: [1, 'kcal', 'kJ'], tempo: [1, 'h', 'min'], mol: [1, 'mol', 'ent'],
+    area: [1, 'ha', 'm2'], velocidade: [100, 'kmh', 'ms'], potencia: [1, 'cv', 'W'], dados: [1, 'GB', 'MB'], angulo: [180, 'deg', 'rad']
   };
 
   let cat = U.CATS[0];
 
   const label = (c, id) => U.sym(U.unit(c, id));
-  const num = v => fmt(v);
+  const num = v => fmt(v, { exato: true }); // conversor: nunca zera valores minúsculos
+  const tidy = t => t.replace(/(\d) ([°′″])(?![CF])/g, '$1$2'); // 180°, 30′, 15″ (mas 25 °C)
 
   /** Linhas da "regra de três" (ou da fórmula, na temperatura) para v de → para. */
   function steps(c, v, de, para) {
@@ -77,12 +79,12 @@
     try {
       const r = U.convert(cat.id, v, de, para);
       out.classList.remove('err');
-      out.textContent = `${num(v)} ${label(cat, de)} = ${num(r)} ${label(cat, para)}`;
-      steps(cat, v, de, para).forEach(l => rule.append(el('div', null, l)));
+      out.textContent = tidy(`${num(v)} ${label(cat, de)} = ${num(r)} ${label(cat, para)}`);
+      steps(cat, v, de, para).forEach(l => rule.append(el('div', null, tidy(l))));
       cat.unidades.forEach(u => {
         const tr = el('tr');
         if (u.id === de) tr.className = 'here';
-        tr.append(el('th', null, u.nome), el('td', null, `${num(U.convert(cat.id, v, de, u.id))} ${U.sym(u)}`));
+        tr.append(el('th', null, u.nome), el('td', null, tidy(`${num(U.convert(cat.id, v, de, u.id))} ${U.sym(u)}`)));
         all.append(tr);
       });
     } catch (e) {
@@ -122,9 +124,9 @@
     ex.replaceChildren();
     cat.exemplos.forEach(([v, de, para], i) => {
       const box = el('div', 'ex');
-      box.append(el('p', 'ex-t', `Exemplo ${i + 1}: transformar ${num(v)} ${label(cat, de)} em ${label(cat, para)}`));
+      box.append(el('p', 'ex-t', tidy(`Exemplo ${i + 1}: transformar ${num(v)} ${label(cat, de)} em ${label(cat, para)}`)));
       const pre = el('div', 'rule');
-      steps(cat, v, de, para).forEach(l => pre.append(el('div', null, l)));
+      steps(cat, v, de, para).forEach(l => pre.append(el('div', null, tidy(l))));
       box.append(pre);
       ex.append(box);
     });
@@ -146,7 +148,7 @@
     if (b && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
 
-  // Abas das 8 grandezas, montadas a partir dos dados
+  // Abas das 13 grandezas, montadas a partir dos dados
   const tabs = $('uCats');
   U.CATS.forEach(c => {
     const b = el('button', 'cat');

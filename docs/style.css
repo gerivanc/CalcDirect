@@ -1,7 +1,7 @@
 /* CalcDirect — estilos (sem CSS inline, compatível com CSP style-src 'self') */
 /* Versão deste CSS: o fresh.js compara com a da página e troca o estilo se um cache antigo misturar versões */
-:root{--cd-ver:"1.4.0"}
-:root{color-scheme:light;--g:#3a8e3f;--gd:#2f7834;--on:#fff;--gt:var(--g);
+:root{--cd-ver:"1.5.0"}
+:root{color-scheme:light;--g:#26a69a;--gd:#1d8178;--on:#fff;--gt:#1d8178;
   --bg:color-mix(in srgb,var(--g) 7%,#ebebeb);--key:#fff;--line:#dcdcdc;--ink:#111;--dim:#7a7a7a;
   --disp:#fff;--surf:#fff;--press:#e3e3e3;--soft:color-mix(in srgb,var(--g) 12%,#fff);--err:#c62828}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -77,6 +77,9 @@ header h1{flex:1;margin:0 0 0 10px;font-size:26px;font-weight:500;letter-spacing
 .drawer hr{border:0;border-top:1px solid var(--line);margin:6px 0;width:100%}
 .drawer a{display:flex;align-items:center;min-height:52px;padding:0 20px;color:var(--ink);text-decoration:none;font-size:16px}
 .drawer a:active{background:var(--press)}
+.drawer .dsec{padding:14px 20px 4px;font-size:13px;font-weight:600;color:var(--dim);letter-spacing:.2px}
+.drawer .dconv{min-height:46px;gap:14px}
+.drawer .dic{width:24px;text-align:center;font-size:19px;flex:none}
 .drawer .ver{margin-top:auto;padding:16px 20px calc(16px + env(safe-area-inset-bottom));color:var(--dim);font-size:13px}
 .menu{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:8px;background:var(--surf);color:var(--ink);border-radius:4px;z-index:6;min-width:230px;box-shadow:0 4px 16px rgba(0,0,0,.3);display:none;padding:6px 0}
 .menu.on{display:block}
@@ -87,7 +90,7 @@ header h1{flex:1;margin:0 0 0 10px;font-size:26px;font-weight:500;letter-spacing
 .menu small{color:var(--dim);font-size:13px;padding:8px 20px 4px;display:block}
 
 /* Seletor de temas */
-.sheet{position:fixed;left:0;right:0;bottom:0;max-width:600px;margin:auto;max-height:78dvh;overflow-y:auto;background:var(--surf);color:var(--ink);z-index:6;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.3);padding:8px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:600px;margin:auto;max-height:92dvh;overflow-y:auto;background:var(--surf);color:var(--ink);z-index:6;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.3);padding:8px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s}
 .sheet.on{transform:none}
 .sheet .grip{width:40px;height:4px;border-radius:2px;background:var(--line);margin:4px auto 10px}
 .sheet h2{margin:0 0 4px;font-size:20px;font-weight:600}
@@ -97,6 +100,16 @@ header h1{flex:1;margin:0 0 0 10px;font-size:26px;font-weight:500;letter-spacing
 .th{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border:2px solid transparent;border-radius:12px;font-size:13px;line-height:1.2;text-align:center;min-height:44px}
 .th:active{background:var(--press)}
 .th[aria-pressed=true]{border-color:var(--gt);background:var(--soft);font-weight:600}
+/* Card único de cores: grade compacta que mostra os 27 temas de uma vez */
+.swatches{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px}
+.swatches .th{padding:6px 2px 5px;gap:4px;font-size:11.5px;border-radius:10px}
+.swatches .sw{width:36px;height:36px}
+.thn{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em;max-width:100%}
+.sheet .legend{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:12px}
+.sheet .legend .sw-mini{width:16px;height:16px;flex:none;box-shadow:none}
+@media (max-width:420px){.swatches{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}.swatches .th{padding:5px 1px 4px;font-size:10.5px}.swatches .sw{width:32px;height:32px}}
+@media (max-height:700px){.sheet{padding-top:4px}.sheet h2{font-size:18px}.sheet p{margin-bottom:8px;font-size:13px}.swatches .sw{width:28px;height:28px}.swatches .th{gap:3px}.sheet .legend{margin-top:6px}}
+@media (max-height:600px){.thn{-webkit-line-clamp:1;min-height:1.2em}}
 .sw{width:40px;height:40px;border-radius:50%;border:1px solid rgba(127,127,127,.35);box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}
 
 /* Convite para instalar (PWA) */

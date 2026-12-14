@@ -13,6 +13,31 @@ _Nada ainda._
 
 ---
 
+## [1.5.0] - 2026-12-14
+
+### Added
+- **Conversor completo, no padrão da Calculadora do Windows**: a página **Unidades de medida** passa de 8 para **13 grandezas** e de 31 para **160 unidades**, todas offline.
+  - **Novas grandezas:** **Área** (mm² a milha quadrada, hectare, acre e os alqueires paulista e goiano/mineiro), **Velocidade** (cm/s, m/s, km/h, ft/s, mph, nó e Mach), **Potência** (W, kW, MW, cavalo-vapor, horsepower, BTU/h do ar-condicionado, BTU/min e pé-libra/min), **Dados** (bit, nibble, byte e todos os prefixos decimais e binários até yotta/yobi: KB, KiB, MB, MiB…) e **Ângulo** (volta, grau, minuto e segundo de arco, radiano e grado).
+  - **Massa:** hectograma, decagrama, decigrama, centigrama, quilate, libra, onça, stone e toneladas curta (EUA) e longa (RU).
+  - **Volume:** medidas de cozinha do Brasil (xícara 240 mL, colher de sopa e de chá), medidas americanas e inglesas (colheres, onça fluida, xícara, pint, quart e galão), polegada, pé e jarda cúbicos e barril de petróleo.
+  - **Pressão:** bar, milibar, hectopascal, megapascal, psi (a “libra” do calibrador), kgf/cm² e metro de coluna d’água.
+  - **Comprimento:** hectômetro, decâmetro, micrômetro (mícron), nanômetro, polegada, pé, jarda, milha e milha náutica.
+  - **Energia (calor):** watt-hora, quilowatt-hora (conta de luz), BTU, pé-libra e elétron-volt.
+  - **Tempo:** microssegundo, milissegundo, dia, semana e ano (365 dias).
+  - **Mol:** quilomol, milimol, micromol e nanomol.
+- **Menu Conversor** no ☰, como na Calculadora do Windows: as 13 grandezas listadas com ícone, cada uma abrindo direto na sua aba (`unidades.html#potencia`, `#dados`…).
+- `tools/gen_themes.py` no repositório (o README já apontava para ele), agora com o tema padrão Menta.
+- Testes: mais de 70 conversões de referência (fatores exatos de polegada, libra, galão, BTU, cv, hp…), checagem de unidades repetidas e fatores positivos, sincronia entre o menu ☰ e as grandezas, e tema padrão Menta.
+
+### Changed
+- **Temas num card só:** as 27 cores aparecem juntas numa grade compacta, sem rolagem (testado de 320×568 a 1280×800), com o nome do tema atual no topo e a legenda dos temas escuros. Antes, as cores ficavam divididas entre “Claros” e “Escuros” e parte delas só aparecia rolando.
+- **Cor padrão: Menta.** Quem abre a CalcDirect pela primeira vez vê o tema Menta; a barra do celular, o manifesto do app e todas as páginas usam a cor `#26a69a`. Quem já escolheu um tema continua com a sua escolha.
+- `fmt(v, { exato: true })` em `core.js`: o conversor mostra valores minúsculos (1 eV = 1,602176634E−19 J) em vez de zerá-los; a calculadora continua escondendo o ruído abaixo de 10⁻¹².
+- Ângulos aparecem colados ao número (`180°`, `30′`), e temperaturas mantêm o espaço (`25 °C`).
+- `manual.yml` passa a conferir no ar também as páginas e scripts de Unidades e Bhaskara.
+
+---
+
 ## [1.4.0] - 2026-12-13
 
 ### Added

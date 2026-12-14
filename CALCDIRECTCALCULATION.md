@@ -115,7 +115,7 @@ Em **DEG**, os ângulos são convertidos com `x × π ÷ 180` antes de chamar `M
 
 O resultado passa por `fmt()`:
 
-1. **Ruído do zero:** valores com módulo menor que `10⁻¹²` viram `0` (assim, `cos(90)` mostra `0` em vez de `6,1E−17`).
+1. **Ruído do zero:** valores com módulo menor que `10⁻¹²` viram `0` (assim, `cos(90)` mostra `0` em vez de `6,1E−17`). No conversor de unidades isso é desligado com `fmt(v, { exato: true })`, porque valores minúsculos são legítimos (1 eV = `1,602176634E−19` J).
 2. **Notação científica** quando o módulo é `≥ 10¹⁵` ou `< 10⁻⁹`: até 10 algarismos, sem zeros sobrando (`10^20` → `1E20`, `1÷10^10` → `1E−10`).
 3. **Caso contrário**, até **12 algarismos significativos** (`1÷3` → `0,333333333333`), o que esconde o erro de representação binária (`0,1+0,2` → `0,3`).
 4. **Padrão brasileiro:** vírgula decimal, ponto como separador de milhar e o sinal de menos tipográfico `−` (`−1.234.567,89`).

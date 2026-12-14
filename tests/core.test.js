@@ -34,5 +34,8 @@ for (const e of ['1÷0', '2+', '3!!x', '(−1)!', '1..2', 'alert(1)', ')', 'sin'
 ok(core.show('1234.5×1000') === '1.234,5×1.000', 'show() formata pt-BR');
 ok(Object.isFrozen(core), 'API do núcleo é imutável');
 
+ok(core.fmt(1.602176634e-19) === '0', 'fmt() zera ruído abaixo de 10⁻¹² na calculadora');
+ok(core.fmt(1.602176634e-19, { exato: true }) === '1,602176634E−19', 'fmt(v, { exato: true }) preserva valores minúsculos no conversor');
+
 if (fail) { console.error(`\n${fail} teste(s) falharam`); process.exit(1); }
 console.log('\nTodos os testes passaram.');

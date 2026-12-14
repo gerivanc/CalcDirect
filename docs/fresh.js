@@ -13,7 +13,7 @@
  */
 (function (root) {
   'use strict';
-  const V = '1.4.0'; // igual a --cd-ver no style.css e a version no config.js (conferido no CI)
+  const V = '1.5.0'; // igual a --cd-ver no style.css e a version no config.js (conferido no CI)
   const doc = root.document;
   const cssVer = () => getComputedStyle(doc.documentElement).getPropertyValue('--cd-ver').replace(/["'\s]/g, '');
   try {

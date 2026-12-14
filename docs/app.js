@@ -36,22 +36,27 @@
     document.querySelectorAll('.th').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tid === cur.id)));
     $('oTemaV').textContent = cur.nome;
     $('dTemaV').textContent = cur.nome;
+    $('thNow').textContent = cur.nome;
   }
+  // Todas as cores num card só (claras primeiro, escuras no fim), sem precisar rolar
   function buildThemes() {
-    $('thLight').replaceChildren();
-    $('thDark').replaceChildren();
+    const grid = $('thAll');
+    grid.replaceChildren();
     TH.list.forEach(t => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'th';
       b.dataset.tid = t.id;
+      b.title = t.nome + (t.escuro ? ' (escuro)' : '');
       const sw = document.createElement('span');
       sw.className = 'sw sw-' + t.id;
       const label = document.createElement('span');
+      label.className = 'thn';
       label.textContent = t.nome;
       b.append(sw, label);
-      $(t.escuro ? 'thDark' : 'thLight').append(b);
+      grid.append(b);
     });
+    $('thCount').textContent = TH.list.length + ' cores';
     paintThemes();
   }
   function openThemes() {

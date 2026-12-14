@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="CalcDirect: calculadora sem anúncios, com 27 temas de cores">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#3a8e3f">
+<meta name="theme-color" content="#26a69a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -30,9 +30,9 @@
 <link rel="icon" href="favicon-96x96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=1.4.0">
-<script src="fresh.js?v=1.4.0"></script>
-<script src="theme.js?v=1.4.0"></script>
+<link rel="stylesheet" href="style.css?v=1.5.0">
+<script src="fresh.js?v=1.5.0"></script>
+<script src="theme.js?v=1.5.0"></script>
 </head>
 <body>
 <main class="app">
@@ -76,8 +76,21 @@
   <h2>Calculadora</h2>
   <button id="mStd" role="menuitemradio" aria-checked="true">Padrão</button>
   <button id="mSci" role="menuitemradio" aria-checked="false">Científica</button>
-  <a href="unidades.html">Unidades de medida</a>
   <a href="bhaskara.html">Bhaskara (2º grau)</a>
+  <div class="dsec">Conversor</div>
+  <a class="dconv" href="unidades.html#massa"><span class="dic" aria-hidden="true">⚖️</span>Massa</a>
+  <a class="dconv" href="unidades.html#volume"><span class="dic" aria-hidden="true">🧪</span>Volume</a>
+  <a class="dconv" href="unidades.html#pressao"><span class="dic" aria-hidden="true">💨</span>Pressão</a>
+  <a class="dconv" href="unidades.html#temperatura"><span class="dic" aria-hidden="true">🌡️</span>Temperatura</a>
+  <a class="dconv" href="unidades.html#comprimento"><span class="dic" aria-hidden="true">📏</span>Comprimento</a>
+  <a class="dconv" href="unidades.html#energia"><span class="dic" aria-hidden="true">🔥</span>Energia (calor)</a>
+  <a class="dconv" href="unidades.html#tempo"><span class="dic" aria-hidden="true">⏱️</span>Tempo</a>
+  <a class="dconv" href="unidades.html#mol"><span class="dic" aria-hidden="true">⚛️</span>Mol</a>
+  <a class="dconv" href="unidades.html#area"><span class="dic" aria-hidden="true">📐</span>Área</a>
+  <a class="dconv" href="unidades.html#velocidade"><span class="dic" aria-hidden="true">🚗</span>Velocidade</a>
+  <a class="dconv" href="unidades.html#potencia"><span class="dic" aria-hidden="true">⚡</span>Potência</a>
+  <a class="dconv" href="unidades.html#dados"><span class="dic" aria-hidden="true">💾</span>Dados</a>
+  <a class="dconv" href="unidades.html#angulo"><span class="dic" aria-hidden="true">🧭</span>Ângulo</a>
   <hr>
   <button id="dTema">Temas de cores <span id="dTemaV"></span></button>
   <button id="dInst" hidden>Instalar app <span>📲</span></button>
@@ -96,11 +109,9 @@
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT">
   <div class="grip"></div>
   <h2 id="sheetT">Temas de cores</h2>
-  <p>Escolha uma cor. Ela fica salva neste aparelho.</p>
-  <h3>Claros</h3>
-  <div class="grid" id="thLight"></div>
-  <h3>Escuros</h3>
-  <div class="grid" id="thDark"></div>
+  <p><span id="thCount">27 cores</span> num só lugar · atual: <b id="thNow"></b></p>
+  <div class="grid swatches" id="thAll"></div>
+  <p class="legend"><span class="sw sw-mini sw-noite"></span> meia-lua escura = tema escuro · a escolha fica salva neste aparelho</p>
 </section>
 <aside class="inst" id="inst" hidden aria-labelledby="instT">
   <img src="icon-192.png" alt="" width="44" height="44">
@@ -138,9 +149,9 @@
   <button class="go wide" id="manOk">Entendi</button>
 </section>
 
-<script src="config.js?v=1.4.0"></script>
-<script src="core.js?v=1.4.0"></script>
-<script src="ui.js?v=1.4.0"></script>
-<script src="app.js?v=1.4.0"></script>
+<script src="config.js?v=1.5.0"></script>
+<script src="core.js?v=1.5.0"></script>
+<script src="ui.js?v=1.5.0"></script>
+<script src="app.js?v=1.5.0"></script>
 </body>
 </html>

@@ -18,11 +18,35 @@ const cases = [
   ['comprimento', 5, 'km', 'dm', '50.000'], ['comprimento', 500, 'mm', 'cm', '50'], ['comprimento', 1, 'm', 'cm', '100'],
   ['energia', 2600, 'kcal', 'kJ', '10.878,4'], ['energia', 1, 'cal', 'J', '4,184'],
   ['tempo', 6, 'h', 's', '21.600'], ['tempo', 600, 's', 'min', '10'],
-  ['mol', 1, 'mol', 'ent', '6,02214076E23'], ['mol', 6.02214076e23, 'ent', 'mol', '1']
+  ['mol', 1, 'mol', 'ent', '6,02214076E23'], ['mol', 6.02214076e23, 'ent', 'mol', '1'],
+  // Unidades da Calculadora do Windows (valores de referência exatos ou oficiais)
+  ['massa', 1, 'lb', 'g', '453,59237'], ['massa', 1, 'lb', 'oz', '16'], ['massa', 1, 'st', 'lb', '14'], ['massa', 1, 'ct', 'mg', '200'],
+  ['massa', 1, 'tUS', 'lb', '2.000'], ['massa', 1, 'tUK', 'kg', '1.016,0469088'], ['massa', 1, 'hg', 'dag', '10'],
+  ['volume', 1, 'galUS', 'L', '3,785411784'], ['volume', 1, 'galUK', 'L', '4,54609'], ['volume', 1, 'galUS', 'flozUS', '128'],
+  ['volume', 1, 'xicUS', 'csUS', '16'], ['volume', 1, 'csUS', 'ccUS', '3'], ['volume', 1, 'ft3', 'L', '28,316846592'],
+  ['volume', 1, 'in3', 'cm3', '16,387064'], ['volume', 1, 'ptUK', 'flozUK', '20'], ['volume', 1, 'bbl', 'galUS', '42'], ['volume', 1, 'xicBR', 'mL', '240'],
+  ['pressao', 1, 'bar', 'kPa', '100'], ['pressao', 1, 'psi', 'Pa', '6.894,75729317'], ['pressao', 1, 'kgfcm2', 'kPa', '98,0665'],
+  ['pressao', 10, 'mca', 'kgfcm2', '1'], ['pressao', 1013.25, 'hPa', 'atm', '1'], ['pressao', 1, 'MPa', 'bar', '10'],
+  ['comprimento', 1, 'in', 'cm', '2,54'], ['comprimento', 1, 'ft', 'in', '12'], ['comprimento', 1, 'yd', 'ft', '3'],
+  ['comprimento', 1, 'mi', 'km', '1,609344'], ['comprimento', 1, 'nmi', 'm', '1.852'], ['comprimento', 1, 'um', 'nm', '1.000'], ['comprimento', 1, 'dam', 'dm', '100'],
+  ['energia', 1, 'kWh', 'kJ', '3.600'], ['energia', 1, 'BTU', 'J', '1.055,05585262'], ['energia', 1, 'eV', 'J', '1,602176634E−19'], ['energia', 1, 'ftlbf', 'J', '1,35581794833'],
+  ['tempo', 1, 'dia', 'h', '24'], ['tempo', 1, 'sem', 'dia', '7'], ['tempo', 1, 'ano', 'dia', '365'], ['tempo', 1, 's', 'us', '1.000.000'], ['tempo', 1, 'ms', 'us', '1.000'],
+  ['mol', 1, 'kmol', 'mol', '1.000'], ['mol', 1, 'mol', 'mmol', '1.000'], ['mol', 1, 'umol', 'nmol', '1.000'],
+  ['area', 1, 'ha', 'm2', '10.000'], ['area', 1, 'km2', 'ha', '100'], ['area', 1, 'ac', 'm2', '4.046,8564224'], ['area', 1, 'ft2', 'in2', '144'],
+  ['area', 1, 'alqSP', 'ha', '2,42'], ['area', 1, 'alqGO', 'ha', '4,84'], ['area', 1, 'mi2', 'ac', '640'], ['area', 1, 'a', 'm2', '100'],
+  ['velocidade', 36, 'kmh', 'ms', '10'], ['velocidade', 1, 'mph', 'kmh', '1,609344'], ['velocidade', 1, 'kn', 'kmh', '1,852'],
+  ['velocidade', 1, 'mach', 'ms', '340,3'], ['velocidade', 1, 'ms', 'cms', '100'], ['velocidade', 1, 'fts', 'ms', '0,3048'],
+  ['potencia', 1, 'cv', 'W', '735,49875'], ['potencia', 1, 'hp', 'W', '745,699871582'], ['potencia', 1, 'kW', 'W', '1.000'],
+  ['potencia', 12000, 'BTUh', 'kW', '3,51685284207'], ['potencia', 1, 'BTUmin', 'BTUh', '60'], ['potencia', 1, 'MW', 'kW', '1.000'],
+  ['dados', 1, 'B', 'bit', '8'], ['dados', 1, 'nib', 'bit', '4'], ['dados', 1, 'KB', 'B', '1.000'], ['dados', 1, 'KiB', 'B', '1.024'],
+  ['dados', 1, 'GiB', 'MiB', '1.024'], ['dados', 300, 'Mbit', 'MB', '37,5'], ['dados', 1, 'TB', 'GB', '1.000'], ['dados', 1, 'YB', 'ZB', '1.000'],
+  ['dados', 1, 'Kibit', 'bit', '1.024'], ['dados', 1, 'PiB', 'TiB', '1.024'],
+  ['angulo', 180, 'deg', 'rad', '3,14159265359'], ['angulo', 1, 'volta', 'deg', '360'], ['angulo', 1, 'deg', 'arcmin', '60'],
+  ['angulo', 1, 'arcmin', 'arcsec', '60'], ['angulo', 100, 'grad', 'deg', '90'], ['angulo', 1, 'volta', 'grad', '400']
 ];
 for (const [c, v, de, para, want] of cases) {
   let got;
-  try { got = fmt(U.convert(c, v, de, para)); } catch (e) { got = 'ERRO: ' + e; }
+  try { got = fmt(U.convert(c, v, de, para), { exato: true }); } catch (e) { got = 'ERRO: ' + e; }
   ok(got === want, `${c}: ${v} ${de} → ${para} = ${got}${got === want ? '' : ` (esperado ${want})`}`);
 }
 
@@ -33,8 +57,19 @@ for (const cat of U.CATS) for (const a of cat.unidades) for (const b of cat.unid
   if (Math.abs(back - 123.456) > 1e-9) { roundTrip = false; console.log(`  ida e volta falhou: ${cat.id} ${a.id}↔${b.id}`); }
 }
 ok(roundTrip, 'ida e volta preserva o valor em todas as combinações');
-ok(U.CATS.length === 8, '8 grandezas');
-ok(U.CATS.every(c => c.unidades.filter(u => u.si).length === 1), 'cada grandeza tem exatamente uma unidade-padrão do SI');
+ok(U.CATS.length === 13, '13 grandezas (as 8 do roteiro + área, velocidade, potência, dados e ângulo)');
+ok(U.CATS.slice(0, 8).map(c => c.id).join() === 'massa,volume,pressao,temperatura,comprimento,energia,tempo,mol', 'as 8 grandezas do roteiro vêm primeiro, na ordem original');
+ok(U.CATS.every(c => c.unidades.filter(u => u.si).length === (c.semSI ? 0 : 1)), 'cada grandeza tem exatamente uma unidade-padrão do SI (dados não têm)');
+ok(U.CATS.every(c => new Set(c.unidades.map(u => u.id)).size === c.unidades.length), 'nenhuma unidade repetida dentro da grandeza');
+ok(U.CATS.every(c => c.escala || c.unidades.every(u => u.f > 0 && isFinite(u.f))), 'todo fator de conversão é um número positivo');
+ok(U.CATS.every(c => c.exemplos.every(([v, de, para]) => { try { U.convert(c.id, v, de, para); return true; } catch (e) { return false; } })), 'todos os exemplos resolvidos convertem');
+ok(U.CATS.reduce((n, c) => n + c.unidades.length, 0) >= 150, U.CATS.reduce((n, c) => n + c.unidades.length, 0) + ' unidades no total');
+
+// O menu ≡ da calculadora lista todas as grandezas (seção Conversor)
+const idx = require('node:fs').readFileSync(path.join(__dirname, '..', 'docs', 'index.html'), 'utf8');
+for (const c of U.CATS) ok(idx.includes(`href="unidades.html#${c.id}"`), `menu Conversor tem ${c.curto || c.nome}`);
+const js = require('node:fs').readFileSync(path.join(__dirname, '..', 'docs', 'unidades.js'), 'utf8');
+for (const c of U.CATS) ok(new RegExp('\\b' + c.id + ': \\[').test(js), `unidades.js tem valor inicial para ${c.id}`);
 
 // Leitura de números no padrão brasileiro
 const parses = [['2,5', 2.5], ['1.250,75', 1250.75], ['1.250', 1250], ['-40', -40], ['−3,5', -3.5], ['0,000004', 0.000004], ['6,02E23', 6.02e23], ['2.5', 2.5]];

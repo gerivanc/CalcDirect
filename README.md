@@ -91,9 +91,10 @@ O CalcDirect corta esse caminho:
 - `ln`, `log`, `√`, `x²`, `xʸ`, `n!`, `1/x`, `|x|`, `π`, `e`, notação **EXP** e **Ans** (último resultado).
 - **Multiplicação implícita**: `2π` e `3(4+1)` funcionam como no papel.
 
-**Unidades de medida** (☰ → **Unidades de medida**)
+**Conversor de unidades** (☰ → seção **Conversor**, no padrão da Calculadora do Windows)
 
-- **8 grandezas**: massa, volume, pressão, temperatura, comprimento, energia na forma de calor, tempo e mol (quantidade de matéria).
+- **13 grandezas e 160 unidades**: massa, volume, pressão, temperatura, comprimento, energia na forma de calor, tempo, mol (quantidade de matéria), área, velocidade, potência, dados e ângulo.
+- **Do Brasil e do mundo**: alqueire paulista e goiano, xícara e colheres no padrão brasileiro, cavalo-vapor, BTU/h do ar-condicionado, psi do calibrador, kWh da conta de luz, polegada da TV, KB × KiB, galão americano × inglês.
 - **Converte na hora**, mostra a **regra de três passo a passo** (ou a fórmula, na temperatura) e o mesmo valor em todas as unidades.
 - **Para aprender**: unidade-padrão do SI, relações entre as unidades e exemplos resolvidos em cada grandeza. No mol, converte para a quantidade de entidades e calcula o total de átomos de uma molécula.
 
@@ -127,11 +128,11 @@ O CalcDirect corta esse caminho:
 <img src="assets/temas.png" alt="Oito celulares lado a lado com a CalcDirect nos temas Verde clássico, Meia-noite, Rosa, Matrix, Laranja, Âmbar, Violeta e Escuro laranja" width="100%">
 </div>
 
-Toque em **⋮ → Tema** (ou **≡ → Temas de cores**) e escolha. A cor fica salva no aparelho e já aparece ao abrir o app, sem piscar.
+Toque em **⋮ → Tema** (ou **≡ → Temas de cores**): as 27 cores aparecem juntas num card só, sem precisar rolar. A cor fica salva no aparelho e já aparece ao abrir o app, sem piscar. Na primeira visita, a CalcDirect abre com o tema **Menta**.
 
 | Claros (22) | | | |
 | --- | --- | --- | --- |
-| 🟩 Verde clássico | 🟩 Esmeralda | 🟩 Menta | 🟩 Oliva |
+| 🟩 Verde clássico | 🟩 Esmeralda | 🟩 **Menta (padrão)** | 🟩 Oliva |
 | 🟦 Azul | 🟦 Azul-marinho | 🟦 Céu | 🟦 Petróleo |
 | 🟪 Roxo | 🟪 Violeta | 🟪 Lavanda | 🩷 Rosa |
 | 🩷 Chiclete | 🟥 Vermelho | 🟧 Coral | 🟧 Laranja |
@@ -221,7 +222,7 @@ CalcDirect/
 │   ├── CNAME                        # calc.gerivan.me
 │   ├── index.html                   # estrutura da calculadora (sem CSS/JS embutido)
 │   ├── privacidade.html             # Política de Privacidade e Termos (gerada do .md)
-│   ├── unidades.html                # unidades de medida: conhecer e converter (8 grandezas)
+│   ├── unidades.html                # conversor de unidades: 13 grandezas, 160 unidades
 │   ├── bhaskara.html                # fórmula de Bhaskara: equação do 2º grau
 │   ├── style.css                    # visual e os 27 temas
 │   ├── theme.js                     # lista de temas; carregado no <head> para não piscar
@@ -248,7 +249,7 @@ CalcDirect/
 │   ├── themes.test.js               # cada tema tem cor e amostra no CSS
 │   ├── bhaskara.test.js             # fórmula de Bhaskara: Δ, raízes, complexas, 1º grau e precisão
 │   ├── version.test.js              # versão igual em config, sw, fresh, CSS e páginas
-│   └── units.test.js                # conversor de unidades: 8 grandezas, regra de três e leitura pt-BR
+│   └── units.test.js                # conversor: 13 grandezas, conversões de referência e leitura pt-BR
 │
 ├── tools/
 │   ├── gen_themes.py                # gera theme.js + bloco de temas do style.css

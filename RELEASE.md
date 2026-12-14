@@ -1,10 +1,10 @@
-# CalcDirect v1.4.0
+# CalcDirect v1.5.0
 
-**Data da versão:** 13 de dezembro de 2026
+**Data da versão:** 14 de dezembro de 2026
 
 Publicado em 	2026/12/13
 
-Última atualização 	2026/12/13
+Última atualização 	2026/12/14
 
 App web 	[CalcDirect](https://calc.gerivan.me/)
 
@@ -26,13 +26,19 @@ Relatar problemas 	[Abrir uma *issue*](https://github.com/gerivanc/CalcDirect/is
 
 ## 📋 Visão geral
 
-O **🧮 CalcDirect** v1.4.0 traz a **fórmula de Bhaskara** e garante que as páginas abram arrumadas já na primeira vez. A v1.3 trouxe a página **Unidades de medida**, para conhecer e converter as unidades de 8 grandezas, e ajusta o modo científico para caber inteiro em celulares como o Galaxy A34 e o A14. Ele continua convidando você a instalar a calculadora direto da página. Além do teclado padrão e do modo científico que funcionam até no modo avião, agora são **27 temas de cores**, claros e escuros, que ficam salvos no aparelho e mudam até a cor da barra do celular.
+O **🧮 CalcDirect** v1.5.0 transforma a página de unidades num **conversor completo, no padrão da Calculadora do Windows: 13 grandezas e 160 unidades**, reúne as **27 cores num card só** e passa a abrir com o tema **Menta**. A v1.4 trouxe a **fórmula de Bhaskara**; a v1.3, a página **Unidades de medida**, e ajusta o modo científico para caber inteiro em celulares como o Galaxy A34 e o A14. Ele continua convidando você a instalar a calculadora direto da página. Além do teclado padrão e do modo científico que funcionam até no modo avião, agora são **27 temas de cores**, claros e escuros, que ficam salvos no aparelho e mudam até a cor da barra do celular.
 
 Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaScript puros no GitHub Pages, com CSP estrita sem `unsafe-inline`, instalável no celular e no computador.
 
 ---
 
 ## ✨ Novidades desta versão
+
+- **Conversor no padrão do Windows** (☰ → seção **Conversor**): Massa, Volume, Pressão, Temperatura, Comprimento, Energia, Tempo, Mol, **Área**, **Velocidade**, **Potência**, **Dados** e **Ângulo**, com 160 unidades. Tem até o que o Windows não tem: alqueire paulista e goiano, xícara e colheres no padrão brasileiro, cavalo-vapor e BTU/h de ar-condicionado.
+- **Todas as cores num card só**: os 27 temas aparecem de uma vez, sem rolar a tela.
+- **Menta é a cor padrão** de quem abre a CalcDirect pela primeira vez.
+
+### Na v1.4
 
 - **Fórmula de Bhaskara** (☰ → **Bhaskara (2º grau)**): digite a, b e c e veja Δ, x₁ e x₂ com o passo a passo, raízes complexas quando Δ < 0, gráfico da parábola, vértice, soma e produto, forma fatorada, exemplos prontos e histórico próprio. Resolve também o 1º grau quando a = 0.
 - **Páginas sempre arrumadas**: abrir Unidades de medida (ou qualquer página nova) logo depois de uma atualização não mostra mais a tela desordenada, sem precisar de CTRL+F5 ou de puxar para atualizar.
@@ -60,7 +66,7 @@ Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaSc
 - **Teclado padrão** com **C**, **( )** inteligente, **%**, **00**, **±**, vírgula decimal e separador de milhar.
 - **Modo científico**: `sin`, `cos`, `tan` e inversas (DEG/RAD), `ln`, `log`, `√`, `x²`, `xʸ`, `n!`, `1/x`, `|x|`, `π`, `e`, `EXP` e `Ans`.
 - **Resultado ao vivo**, **histórico** das últimas 50 contas e **Copiar resultado**.
-- **Unidades de medida**: 8 grandezas, com conversão, regra de três e explicações.
+- **Conversor de unidades**: 13 grandezas e 160 unidades, com regra de três, o valor em todas as unidades e explicações.
 - **Fórmula de Bhaskara**: Δ, raízes reais e complexas, passo a passo, gráfico, vértice e histórico.
 - **Offline-first**: funciona sem internet depois da primeira visita.
 - **Teclado físico** no computador e retorno tátil no Android.

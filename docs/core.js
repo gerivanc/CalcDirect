@@ -143,9 +143,11 @@
   }
 
   /** Formata no padrão pt-BR: 1.234,5 — notação E para valores extremos. */
-  function fmt(v) {
+  // opt.exato: não zera valores minúsculos (o conversor precisa mostrar 1 eV = 1,6E−19 J);
+  // sem ele, |v| < 10⁻¹² vira 0 para esconder o ruído de contas como cos(90°).
+  function fmt(v, opt) {
     if (!Number.isFinite(v)) return v > 0 ? '∞' : '−∞';
-    if (Math.abs(v) < 1e-12) v = 0;
+    if (!(opt && opt.exato) && Math.abs(v) < 1e-12) v = 0;
     const s = Math.abs(v) >= 1e15 || (Math.abs(v) < 1e-9 && v !== 0)
       ? v.toExponential(9).replace(/\.?0+e/, 'e').replace('e+', 'e').replace('e-', 'e−')
       : String(parseFloat(v.toPrecision(12)));

@@ -6,6 +6,7 @@
 (function (root) {
   'use strict';
   var KEY = 'calc.theme';
+  var DEFAULT = 'menta'; // cor ao abrir pela primeira vez (quem já escolheu um tema mantém a escolha)
   var THEMES = [
     {
       "id": "verde",
@@ -173,7 +174,7 @@
 
   function find(id) {
     for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i];
-    return THEMES[0];
+    return id === DEFAULT ? THEMES[0] : find(DEFAULT);
   }
   function saved() {
     try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; }
@@ -200,6 +201,6 @@
     root.dispatchEvent(new Event('calc:installable'));
   });
 
-  root.CalcThemes = Object.freeze({ list: Object.freeze(THEMES.map(Object.freeze)), apply: apply, set: set, current: current });
+  root.CalcThemes = Object.freeze({ padrao: DEFAULT, list: Object.freeze(THEMES.map(Object.freeze)), apply: apply, set: set, current: current });
   apply(saved());
 })(self);
