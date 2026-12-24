@@ -3,7 +3,8 @@
 # quem baixa as cotações é este workflow; o aparelho do usuário só fala com calc.gerivan.me.
 #
 # Em cada uma dessas execuções, o job "reserva" grava o rates.json no repositório se a
-# fonte tiver publicado cotação nova (ela publica uma vez por dia, ~00:02 UTC). Isso:
+# fonte tiver publicado cotação nova: ExchangeRate-API uma vez por dia (~00:02 UTC) e
+# boletins do Banco Central em dias úteis, até o começo da tarde. Isso:
 #   1. renova a cópia de reserva (usada se a consulta do dia falhar);
 #   2. é um commit de verdade, que mantém o repositório "ativo": o GitHub desliga
 #      agendamentos de repositórios públicos após 60 dias sem atividade, e as
@@ -66,6 +67,7 @@ jobs:
           node tests/graph.test.js
           node tests/dates.test.js
           node tests/money.test.js
+          node tests/bcb.test.mjs
 
       - name: Cotações do dia para a Moeda (se falhar, mantém o rates.json do repositório)
         run: |
@@ -139,7 +141,7 @@ jobs:
           FORCAR: ${{ inputs.forcar_reserva == true }}
         run: |
           set -euo pipefail
-          data_da_reserva() { node -e "console.log(JSON.parse(require('fs').readFileSync('docs/rates.json','utf8')).atualizado)"; }
+          data_da_reserva() { node -e "const r=JSON.parse(require('fs').readFileSync('docs/rates.json','utf8'));console.log(r.atualizado+' '+(r.bcb?r.bcb.atualizado:'-'))"; }
           antes=$(data_da_reserva)
           node tools/update_rates.mjs docs/rates.json
           node tests/money.test.js > /dev/null   # só grava se o arquivo passar nos testes
@@ -148,7 +150,7 @@ jobs:
           if git diff --quiet -- docs/rates.json || { [ "$antes" = "$depois" ] && [ "$FORCAR" != "true" ]; }; then
             echo "Sem cotação nova na fonte: nada a gravar."
             # A fonte publica todo dia; reserva com mais de 3 dias indica consulta falhando
-            node -e "if (Date.now() - Date.parse(process.argv[1]) > 3 * 864e5) console.log('::warning::Reserva com mais de 3 dias: confira a consulta das cotações')" "$depois"
+            node -e "if (Date.now() - Date.parse(process.argv[1]) > 3 * 864e5) console.log('::warning::Reserva com mais de 3 dias: confira a consulta das cotações')" "${depois%% *}"
             exit 0
           fi
           git config user.name "github-actions[bot]"

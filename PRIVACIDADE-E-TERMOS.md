@@ -19,7 +19,7 @@
 - As contas que você faz **são calculadas só no seu aparelho**. Nada é enviado para o autor nem para ninguém.
 - O histórico, o último resultado (Ans), o modo, a unidade de ângulo, o tema e a sua resposta ao convite de instalação ficam **salvos só no seu navegador**, para você não perdê-los ao fechar o app. Você apaga tudo quando quiser.
 - **Não há cadastro, cookies, anúncios nem estatísticas de acesso.**
-- As **cotações da Moeda** são baixadas três vezes por dia pelo servidor de publicação do CalcDirect e entregues pelo próprio site. **Seu aparelho nunca fala com o serviço de cotações** (veja a seção 6).
+- As **cotações da Moeda** são baixadas três vezes por dia pelo servidor de publicação do CalcDirect e entregues pelo próprio site. **Seu aparelho nunca fala com os serviços de cotações** (veja a seção 6).
 - O CalcDirect é uma ferramenta de apoio: confira resultados importantes antes de usá-los em decisões financeiras, médicas, de engenharia ou legais.
 
 ## 📑 Nesta página
@@ -120,11 +120,11 @@ Depois que o app está guardado para uso offline, a calculadora funciona sem pre
 
 A **Moeda** precisa das cotações do dia, que vêm da internet, enquanto o CalcDirect proíbe o seu aparelho de se conectar a outros sites. A solução foi separar as duas coisas:
 
-1. **Três vezes por dia** (às 12h, às 17h e à noite, horário de Brasília), o processo de publicação do CalcDirect (GitHub Actions, no servidor do GitHub, não no seu aparelho) consulta o serviço de acesso aberto **ExchangeRate-API** (`open.er-api.com`) e grava as cotações de referência num arquivo do próprio site, o [`rates.json`](https://calc.gerivan.me/rates.json).
-2. A página **Moeda** lê só esse arquivo, em `calc.gerivan.me`. **Seu aparelho nunca se conecta ao serviço de cotações**: ele não recebe o seu endereço IP, os valores que você converte nem as moedas que você escolhe. A conversão é feita no seu aparelho.
+1. **Três vezes por dia** (às 12h, às 17h e à noite, horário de Brasília), o processo de publicação do CalcDirect (GitHub Actions, no servidor do GitHub, não no seu aparelho) consulta o serviço de acesso aberto **ExchangeRate-API** (`open.er-api.com`) e os dados abertos do **Banco Central do Brasil** (boletins PTAX, `olinda.bcb.gov.br`) e grava as cotações de referência num arquivo do próprio site, o [`rates.json`](https://calc.gerivan.me/rates.json).
+2. A página **Moeda** lê só esse arquivo, em `calc.gerivan.me`. **Seu aparelho nunca se conecta aos serviços de cotações**: eles não recebem o seu endereço IP, os valores que você converte nem as moedas que você escolhe. A conversão é feita no seu aparelho.
 3. Sem internet, a Moeda usa a última cópia do `rates.json` guardada pelo modo offline e avisa que a cotação pode não ser a do dia.
 
-As cotações são de **referência** (média de mercado), publicadas pela fonte uma vez por dia, e servem para estimativas. Bancos, operadoras de cartão e casas de câmbio aplicam *spread*, IOF e tarifas: confira o valor final com eles antes de fechar uma operação. Conforme os termos do serviço, a página Moeda mostra a atribuição [Rates By Exchange Rate API](https://www.exchangerate-api.com), e o arquivo `rates.json` existe só para as conversões do próprio CalcDirect, não como serviço de dados para terceiros.
+As cotações são de **referência** (média de mercado), publicadas uma vez por dia pela ExchangeRate-API e, nos dias úteis, até o começo da tarde pelo Banco Central (real e 10 moedas; vale a mais recente), e servem para estimativas. Bancos, operadoras de cartão e casas de câmbio aplicam *spread*, IOF e tarifas: confira o valor final com eles antes de fechar uma operação. Conforme os termos do serviço, a página Moeda mostra a atribuição [Rates By Exchange Rate API](https://www.exchangerate-api.com), e o arquivo `rates.json` existe só para as conversões do próprio CalcDirect, não como serviço de dados para terceiros.
 
 ### Links externos
 
@@ -137,7 +137,7 @@ A LGPD, no artigo 18, garante a você, entre outros, os direitos de confirmar se
 - **Acesso e confirmação:** o mantenedor não recebe nenhum dado seu. O que existe está no seu aparelho, e você vê o histórico tocando em **^** ou no ícone de relógio.
 - **Correção:** apague e refaça a conta a qualquer momento.
 - **Eliminação:** use **⋮ → Limpar histórico**, apague os dados do site no navegador ou desinstale o app.
-- **Compartilhamento:** nenhum. A única empresa que pode ver dados técnicos de acesso é a da hospedagem (GitHub, seção 6). O serviço de cotações não recebe nada do seu aparelho.
+- **Compartilhamento:** nenhum. A única empresa que pode ver dados técnicos de acesso é a da hospedagem (GitHub, seção 6). Os serviços de cotações não recebem nada do seu aparelho.
 
 Para dados técnicos guardados pelo GitHub, o pedido deve ser feito diretamente a ele. Para qualquer dúvida sobre o CalcDirect, use o contato da seção 14.
 

@@ -33,7 +33,11 @@
     return (symbols[code] = s);
   }
 
-  /** Confere o formato do rates.json e devolve só as taxas válidas. */
+  /**
+   * Confere o formato do rates.json e devolve só as taxas válidas. Se o boletim do Banco
+   * Central (campo "bcb") for mais recente que a cotação diária, as moedas dele valem no
+   * lugar das diárias, e `oficial` diz quais são e de quando.
+   */
   function validate(data) {
     if (!data || data.base !== 'USD' || typeof data.taxas !== 'object') throw 'arquivo de cotações inválido';
     const taxas = {};
@@ -41,7 +45,23 @@
       if (/^[A-Z]{3}$/.test(k) && typeof v === 'number' && isFinite(v) && v > 0) taxas[k] = v;
     }
     if (taxas.USD !== 1 || !taxas.BRL) throw 'cotações sem USD ou BRL';
-    return { ...data, taxas };
+    let oficial = null;
+    const b = data.bcb;
+    if (b && b.taxas && typeof b.taxas === 'object' && Date.parse(b.atualizado) > Date.parse(data.atualizado)) {
+      const moedas = Object.keys(b.taxas).filter(k => k !== 'USD' && k in taxas && typeof b.taxas[k] === 'number' && isFinite(b.taxas[k]) && b.taxas[k] > 0);
+      if (moedas.includes('BRL')) {
+        moedas.forEach(k => { taxas[k] = b.taxas[k]; });
+        oficial = { atualizado: b.atualizado, moedas };
+      }
+    }
+    return { ...data, taxas, oficial };
+  }
+
+  /** Data e fonte do par: Banco Central só quando as duas moedas vêm dele (o dólar é a base). */
+  function origem(data, de, para) {
+    const o = data.oficial;
+    const doBC = !!o && [de, para].every(c => c === 'USD' || o.moedas.includes(c));
+    return { atualizado: doBC ? o.atualizado : data.atualizado, bancoCentral: doBC };
   }
 
   /** Converte `v` de `de` para `para` (as taxas são “quanto vale 1 USD” em cada moeda). */
@@ -73,7 +93,7 @@
     return { top, rest };
   }
 
-  const api = Object.freeze({ FEATURED, nameOf, symbolOf, validate, convert, amount, rate, list });
+  const api = Object.freeze({ FEATURED, nameOf, symbolOf, validate, origem, convert, amount, rate, list });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.CalcMoney = api;
 })(typeof self !== 'undefined' ? self : this);

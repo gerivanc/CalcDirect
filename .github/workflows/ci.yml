@@ -59,6 +59,15 @@ jobs:
       - name: Moeda (rates.json válido, conversão e formatação pt-BR)
         run: node tests/money.test.js
 
+      - name: Banco Central (leitura dos boletins PTAX)
+        run: node tests/bcb.test.mjs
+
+      - name: Consulta real das duas fontes (só avisa se falhar; não altera o repositório)
+        run: |
+          cp docs/rates.json /tmp/rates.json
+          node tools/update_rates.mjs /tmp/rates.json
+          node tools/bcb.mjs
+
       - name: Sintaxe dos scripts
         run: |
           shopt -s nullglob
