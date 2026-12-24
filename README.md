@@ -114,6 +114,7 @@ O CalcDirect corta esse caminho:
 **Moeda** (☰ → Conversor → **Moeda**)
 
 - **Mais de 160 moedas** com a cotação de referência do dia, os dois valores editáveis e **funcionamento offline** com a última cotação. As cotações são conferidas três vezes por dia (12h, 17h e à noite, horário de Brasília) pelo GitHub Actions e publicadas no próprio site: **o seu aparelho nunca fala com o serviço de cotações**. Cotações: [Rates By Exchange Rate API](https://www.exchangerate-api.com) e, para o real e 10 moedas, os boletins PTAX do Banco Central do Brasil (dados abertos, ODbL) quando são mais recentes.
+- **Quatro operações no teclado** (÷ × − + =): digite `100 + 50 × 2` e veja o total já convertido, nos dois sentidos.
 
 **Fórmula de Bhaskara** (☰ → **Bhaskara (2º grau)**)
 

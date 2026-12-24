@@ -10,6 +10,7 @@ Todas as mudanças relevantes do 🧮 **CalcDirect** ficam registradas neste arq
 ## [Unreleased]
 
 ### Added
+- **Quatro operações na Moeda:** teclas ÷, ×, −, + e = no teclado da tela. A conta aparece no visor com o total embaixo, e o valor convertido acompanha a cada tecla; × e ÷ vêm antes de + e −, como na calculadora. Funciona nos dois valores e no teclado físico (`+ - * /`, Enter).
 - **Banco Central na Moeda:** real, dólar, euro, libra, iene, franco suíço, dólares canadense e australiano e coroas dinamarquesa, norueguesa e sueca usam o último boletim PTAX quando ele é mais recente que a cotação diária. A tela mostra a data do boletim e “Banco Central”. As demais moedas continuam na ExchangeRate-API, e cada fonte cobre a falha da outra.
 
 ### CI

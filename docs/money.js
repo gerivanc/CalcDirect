@@ -93,7 +93,50 @@
     return { top, rest };
   }
 
-  const api = Object.freeze({ FEATURED, nameOf, symbolOf, validate, origem, convert, amount, rate, list });
+  // Conta no visor: guardada como se lê ("1250,5×3"), com vírgula decimal e sem ponto de milhar.
+  const OPS = '+−×÷';
+  const isOp = c => c !== undefined && c !== '' && OPS.includes(c);
+  // O sinal de menos no começo é do número (−5), não uma operação
+  const hasOp = s => /[+−×÷]/.test(s.slice(1));
+
+  /** Nova conta depois da tecla `k` (algarismo, "00", ",", "del", "ce" ou uma das quatro operações). */
+  function key(s, k) {
+    const last = s.slice(-1);
+    if (k === 'ce') return '0';
+    if (k === 'del') return s.length > 1 && !/^−.$/.test(s) ? s.slice(0, -1) : '0';
+    if (s.length + k.length > 80) return s;
+    if (isOp(k)) return (isOp(last) || last === ',' ? s.slice(0, -1) : s) + k;
+    const n = s.match(/[\d,]*$/)[0];                                  // número que está sendo digitado
+    const head = s.slice(0, s.length - n.length);
+    if (k === ',') return n.includes(',') ? s : head + (n || '0') + ',';
+    if (!/^\d+$/.test(k)) return s;
+    const dec = n.split(',')[1];
+    if (dec !== undefined && dec.length + k.length > 4) return s;     // até 4 casas decimais
+    if (n.replace(',', '').length + k.length > 15) return s;          // até 15 algarismos
+    return head + (n === '0' || n === '' ? (k === '00' ? '0' : k) : n + k);
+  }
+
+  /** Valor da conta (× e ÷ antes de + e −); a operação ainda sem o segundo número é ignorada. */
+  function total(s, evaluate) {
+    const v = evaluate(s.replace(/[+−×÷]$/, '').replace(/,/g, '.'));
+    if (!isFinite(v)) throw 'valor grande demais';
+    return Math.abs(v) < 1e-12 ? 0 : v;
+  }
+
+  /** Número calculado → texto que o teclado continua editando: até 4 casas, sem ponto de milhar. */
+  function toInput(v) {
+    const abs = Math.abs(v);
+    const opts = abs !== 0 && abs < 0.01 ? { maximumSignificantDigits: 4 } : { maximumFractionDigits: 4 };
+    return v.toLocaleString('pt-BR', { ...opts, useGrouping: false }).replace('-', '−');
+  }
+
+  /** Conta como aparece no visor: "1.250,5 × 3". */
+  function showInput(s) {
+    return s.replace(/(\d+)(,\d*)?/g, (m, i, d) => i.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (d || ''))
+      .replace(/(?!^)[+−×÷]/g, ' $& ').trimEnd();
+  }
+
+  const api = Object.freeze({ FEATURED, nameOf, symbolOf, validate, origem, convert, amount, rate, list, isOp, hasOp, key, total, toInput, showInput });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.CalcMoney = api;
 })(typeof self !== 'undefined' ? self : this);
