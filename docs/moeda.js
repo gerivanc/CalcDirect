@@ -1,5 +1,5 @@
 /*
- * CalcDirect — tela de Moeda (liga o visor e o teclado ao motor money.js).
+ * CalcDirect — tela de Moeda (liga o visor e o teclado aos motores money.js e core.js).
  * As cotações vêm de rates.json, no PRÓPRIO site (connect-src 'self'): o aparelho não
  * fala com o serviço de cotações. Sem internet, o service worker entrega a última cópia.
  * Guarda só o par de moedas escolhido (localStorage, calc.moeda). Textos com textContent.
@@ -7,19 +7,13 @@
 (function (root) {
   'use strict';
   const M = root.CalcMoney;
+  const C = root.CalcCore;
   const $ = id => document.getElementById(id);
   const KEY = 'calc.moeda';
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { saved = {}; }
-  const st = { data: null, from: saved.from || 'USD', to: saved.to || 'BRL', input: '1', side: 'from' };
+  const st = { data: null, from: saved.from || 'USD', to: saved.to || 'BRL', input: '1', done: false, side: 'from' };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ from: st.from, to: st.to })); } catch (e) { /* sem storage */ } };
-
-  const parse = s => Number(String(s || '0').replace(/\./g, '').replace(',', '.')) || 0;
-  const show = s => {
-    const [i, d] = String(s || '0').split(',');
-    const int = i.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-    return d !== undefined ? int + ',' + d : int;
-  };
 
   function fillSelect(sel, chosen) {
     const { top, rest } = M.list(st.data.taxas);
@@ -45,10 +39,17 @@
     const T = st.data.taxas;
     if (!(st.from in T)) st.from = 'USD';
     if (!(st.to in T)) st.to = 'BRL';
-    const typed = parse(st.input);
-    const other = st.side === 'from' ? M.convert(typed, st.from, st.to, T) : M.convert(typed, st.to, st.from, T);
-    $('mFromVal').textContent = st.side === 'from' ? show(st.input) : M.amount(other);
-    $('mToVal').textContent = st.side === 'to' ? show(st.input) : M.amount(other);
+    const conta = M.hasOp(st.input);
+    let typed = null, aviso = '';
+    try { typed = M.total(st.input, C.evaluate); } catch (e) { aviso = String(e); }
+    const other = typed === null ? '—' : M.amount(st.side === 'from' ? M.convert(typed, st.from, st.to, T) : M.convert(typed, st.to, st.from, T));
+    for (const side of ['from', 'to']) {
+      const id = side === 'from' ? 'mFrom' : 'mTo', on = st.side === side;
+      $(id + 'Val').textContent = on ? M.showInput(st.input) : other;
+      $(id + 'Box').classList.toggle('calc', on && conta);
+      $(id + 'Tot').textContent = on && conta ? (aviso || '= ' + M.amount(typed)) : '';
+      $(id + 'Val').scrollLeft = on && conta ? $(id + 'Val').scrollWidth : 0; // mostra o fim da conta
+    }
     $('mFromSym').textContent = M.symbolOf(st.from);
     $('mToSym').textContent = M.symbolOf(st.to);
     $('mFromBox').setAttribute('aria-pressed', String(st.side === 'from'));
@@ -80,27 +81,32 @@
   }
 
   function press(k) {
-    let s = st.input;
-    if (k === 'ce') s = '0';
-    else if (k === 'del') s = s.length > 1 ? s.slice(0, -1) : '0';
-    else if (k === ',') { if (!s.includes(',')) s += ','; }
-    else if (/^\d+$/.test(k)) {
-      const [, dec] = s.split(',');
-      if (dec !== undefined && dec.length + k.length > 4) return;   // até 4 casas decimais
-      if (s.replace(/\D/g, '').length + k.length > 15) return;     // até 15 algarismos
-      s = s === '0' ? (k === '00' ? '0' : k) : s + k;
+    if (k === '=') {
+      if (!M.hasOp(st.input)) return;
+      try { st.input = M.toInput(M.total(st.input, C.evaluate)); } catch (e) { return; } // o aviso já está no visor
+      st.done = true;
+    } else {
+      // depois do "=", um número começa outra conta; uma operação continua do resultado
+      const base = st.done && /^(\d+|,)$/.test(k) ? '0' : st.input;
+      st.input = M.key(base, k);
+      st.done = false;
     }
-    st.input = s;
     render();
   }
 
-  $('mPad').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) press(b.dataset.k); });
+  $('mPad').addEventListener('click', e => {
+    const b = e.target.closest('[data-k]');
+    if (!b) return;
+    press(b.dataset.k);
+    if (e.detail) b.blur(); // clique de mouse ou toque: o Enter seguinte vale "=", não repete a tecla
+  });
   const pick = side => {
     if (st.side === side) return;
     // o valor que estava calculado vira o ponto de partida do lado escolhido
     const shown = (side === 'from' ? $('mFromVal') : $('mToVal')).textContent;
     st.side = side;
-    st.input = shown.replace(/\./g, '') || '0'; // tira o separador de milhar; fica só a vírgula
+    st.input = /\d/.test(shown) ? shown.replace(/\./g, '').replace('-', '−') : '0'; // sem separador de milhar; "—" (conta inválida) vira 0
+    st.done = false;
     render();
   };
   $('mFromBox').addEventListener('click', () => pick('from'));
@@ -116,7 +122,9 @@
   $('mRefresh').addEventListener('click', () => load(true));
   document.addEventListener('keydown', e => {
     if (e.target.tagName === 'SELECT' || e.ctrlKey || e.metaKey || e.altKey) return;
-    const k = /^\d$/.test(e.key) ? e.key : (e.key === ',' || e.key === '.') ? ',' : e.key === 'Backspace' ? 'del' : (e.key === 'Escape' || e.key === 'Delete') ? 'ce' : null;
+    if (e.key === 'Enter' && e.target.closest('button, a')) return; // Enter aciona o botão em foco
+    const op = { '+': '+', '-': '−', '*': '×', x: '×', X: '×', '/': '÷', '=': '=', Enter: '=' }[e.key];
+    const k = op || (/^\d$/.test(e.key) ? e.key : (e.key === ',' || e.key === '.') ? ',' : e.key === 'Backspace' ? 'del' : (e.key === 'Escape' || e.key === 'Delete') ? 'ce' : null);
     if (k) { e.preventDefault(); press(k); }
   });
 

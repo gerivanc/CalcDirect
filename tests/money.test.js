@@ -47,6 +47,21 @@ ok(!M.origem(novo, 'BRL', 'ARS').bancoCentral && M.origem(novo, 'BRL', 'ARS').at
 const velho = M.validate({ ...dia, bcb: { atualizado: '2026-12-23T16:05:00Z', taxas: { BRL: 5.7 } } });
 ok(velho.taxas.BRL === 5.65 && velho.oficial === null, 'boletim mais antigo que a cotação diária é ignorado');
 ok(M.validate({ ...dia, bcb: { atualizado: 'x', taxas: null } }).taxas.BRL === 5.65, 'boletim inválido não derruba a Moeda');
+// Conta com as quatro operações no teclado
+const { evaluate } = require(path.join(__dirname, '..', 'docs', 'core.js'));
+const type = (s, from = '0') => (s.match(/00|./g) || []).reduce((a, k) => M.key(a, k), from);
+const conta = s => M.total(type(s), evaluate);
+ok(conta('100+50') === 150 && conta('100−30') === 70 && conta('12×3') === 36 && conta('100÷8') === 12.5, 'soma, subtração, multiplicação e divisão');
+ok(conta('10+5×2') === 20 && conta('1,5+2,25') === 3.75, '× antes de +; números com vírgula');
+ok(near(conta('0,1+0,2'), 0.3) && conta('0,3−0,1−0,2') === 0, 'sem ruído de ponto flutuante perto de zero');
+ok(type('5+×') === '5×' && type('5,+2') === '5+2' && type('5+,5') === '5+0,5', 'operação trocada, vírgula solta e vírgula sem zero');
+ok(conta('100+') === 100 && M.hasOp('100+') && !M.hasOp('−5'), 'conta incompleta usa o que já foi digitado');
+ok(type('1,23456') === '1,2345' && type('5+1,23456') === '5+1,2345' && type('5+007') === '5+7', 'limite de casas e zeros à esquerda valem em cada número');
+ok(M.key('5+2', 'del') === '5+' && M.key('5', 'del') === '0' && M.key('−5', 'del') === '0' && M.key('5+2', 'ce') === '0', 'apagar e limpar');
+let zero = ''; try { conta('5÷0'); } catch (e) { zero = e; } ok(zero === 'divisão por zero', 'divisão por zero é avisada');
+ok(M.toInput(10 / 3) === '3,3333' && M.toInput(1250.5) === '1250,5' && M.toInput(-5) === '−5', 'resultado volta ao teclado');
+ok(M.total(M.key(M.toInput(-5), '+') + '8', evaluate) === 3, 'conta continua de um resultado negativo');
+ok(M.showInput('1250,5×3') === '1.250,5 × 3' && M.showInput('−1000+') === '−1.000 +', 'visor com milhar e espaços');
 ok(Object.isFrozen(M), 'API imutável');
 
 if (fail) { console.error(`\n${fail} teste(s) falharam`); process.exit(1); }
