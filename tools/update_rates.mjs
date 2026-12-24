@@ -2,12 +2,12 @@
 /*
  * CalcDirect — atualiza docs/rates.json com as cotações do dia (base: dólar americano).
  *
- * Roda no GitHub Actions, no deploy (diário). O aparelho de quem usa a calculadora
+ * Roda no GitHub Actions, no deploy (três vezes por dia). O aparelho de quem usa a calculadora
  * NUNCA fala com o serviço de cotações: só baixa o rates.json do próprio calc.gerivan.me.
  *
  * Fonte: ExchangeRate-API, acesso aberto (https://www.exchangerate-api.com/docs/free).
  * Termos: atribuição obrigatória na página que usa as cotações (feito na moeda.html),
- * uma consulta por dia, cache permitido, redistribuição dos dados não permitida
+ * dados novos uma vez por dia, consulta limitada (até uma por hora é aceita), cache permitido, redistribuição dos dados não permitida
  * (o arquivo serve só às conversões da própria CalcDirect).
  *
  * Se a consulta falhar ou vier estranha, o arquivo atual é mantido e o deploy segue.
