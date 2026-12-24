@@ -1,10 +1,10 @@
-# CalcDirect v1.6.0
+# CalcDirect v1.7.0
 
-**Data da versão:** 14 de dezembro de 2026
+**Data da versão:** 23 de dezembro de 2026
 
 Publicado em 	2026/12/13
 
-Última atualização 	2026/12/14
+Última atualização 	2026/12/23
 
 App web 	[CalcDirect](https://calc.gerivan.me/)
 
@@ -26,7 +26,7 @@ Relatar problemas 	[Abrir uma *issue*](https://github.com/gerivanc/CalcDirect/is
 
 ## 📋 Visão geral
 
-O **🧮 CalcDirect** v1.6.0 completa o menu da Calculadora do Windows: chegam o **Programador**, a **Representação gráfica**, o **Cálculo de data** e a **Moeda**. A v1.5 transformou a página de unidades num **conversor completo: 13 grandezas e 160 unidades**, reuniu as **27 cores num card só** e passou a abrir com o tema **Menta**. A v1.4 trouxe a **fórmula de Bhaskara**; a v1.3, a página **Unidades de medida**, e ajusta o modo científico para caber inteiro em celulares como o Galaxy A34 e o A14. Ele continua convidando você a instalar a calculadora direto da página. Além do teclado padrão e do modo científico que funcionam até no modo avião, agora são **27 temas de cores**, claros e escuros, que ficam salvos no aparelho e mudam até a cor da barra do celular.
+O **🧮 CalcDirect** v1.7.0 deixa a **Moeda** mais completa: o teclado ganha as **quatro operações**, e o real e outras 10 moedas passam a seguir também o **Banco Central**. A v1.6 completou o menu da Calculadora do Windows, com o **Programador**, a **Representação gráfica**, o **Cálculo de data** e a **Moeda**. A v1.5 transformou a página de unidades num **conversor completo: 13 grandezas e 160 unidades**, reuniu as **27 cores num card só** e passou a abrir com o tema **Menta**. A v1.4 trouxe a **fórmula de Bhaskara**; a v1.3, a página **Unidades de medida**, e ajusta o modo científico para caber inteiro em celulares como o Galaxy A34 e o A14. Ele continua convidando você a instalar a calculadora direto da página. Além do teclado padrão e do modo científico que funcionam até no modo avião, agora são **27 temas de cores**, claros e escuros, que ficam salvos no aparelho e mudam até a cor da barra do celular.
 
 Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaScript puros no GitHub Pages, com CSP estrita sem `unsafe-inline`, instalável no celular e no computador.
 
@@ -34,10 +34,16 @@ Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaSc
 
 ## ✨ Novidades desta versão
 
+- **Quatro operações na Moeda**: teclas **÷**, **×**, **−**, **+** e **=** no teclado da tela. Digite `100 + 50 × 2` e veja o total (`200,00`) já convertido, a cada tecla. Funciona nos dois valores e no teclado físico; × e ÷ vêm antes de + e −, como na calculadora.
+- **Banco Central na Moeda**: real, dólar, euro, libra, iene, franco suíço, dólares canadense e australiano e coroas dinamarquesa, norueguesa e sueca usam o boletim PTAX quando ele é mais recente que a cotação diária. A tela mostra a data e a fonte.
+- **Cotações conferidas três vezes por dia**: às 12h, às 17h e à noite (horário de Brasília).
+
+### Na v1.6
+
 - **Programador**: HEX, DEC, OCT e BIN ao mesmo tempo, de BYTE a QWORD, AND/OR/XOR/NAND/NOR/NOT, deslocamentos e um teclado de bits para ligar e desligar com um toque.
 - **Representação gráfica**: desenhe várias funções, arraste, dê zoom com dois dedos, veja raízes e valores ponto a ponto e salve o gráfico como imagem.
 - **Cálculo de data**: diferença em anos, meses e dias, dias úteis com os feriados nacionais e soma/subtração de dias.
-- **Moeda**: mais de 160 moedas com a cotação de referência do dia, funcionando offline com a última cotação. O seu aparelho só fala com calc.gerivan.me: quem busca as cotações, uma vez por dia, é o servidor de publicação.
+- **Moeda**: mais de 160 moedas com a cotação de referência do dia, funcionando offline com a última cotação. O seu aparelho só fala com calc.gerivan.me: quem busca as cotações é o servidor de publicação.
 
 ### Na v1.5
 
@@ -74,7 +80,7 @@ Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaSc
 - **Modo científico**: `sin`, `cos`, `tan` e inversas (DEG/RAD), `ln`, `log`, `√`, `x²`, `xʸ`, `n!`, `1/x`, `|x|`, `π`, `e`, `EXP` e `Ans`.
 - **Resultado ao vivo**, **histórico** das últimas 50 contas e **Copiar resultado**.
 - **Conversor de unidades**: 13 grandezas e 160 unidades, com regra de três, o valor em todas as unidades e explicações.
-- **Programador**, **Representação gráfica**, **Cálculo de data** e **Moeda**, como na Calculadora do Windows.
+- **Programador**, **Representação gráfica**, **Cálculo de data** e **Moeda**, como na Calculadora do Windows. Na Moeda, o teclado faz as quatro operações.
 - **Fórmula de Bhaskara**: Δ, raízes reais e complexas, passo a passo, gráfico, vértice e histórico.
 - **Offline-first**: funciona sem internet depois da primeira visita.
 - **Teclado físico** no computador e retorno tátil no Android.
@@ -158,7 +164,7 @@ Abra <http://localhost:8000/>. Prefira o servidor local a abrir o arquivo direto
 # 🚀 Publicando uma nova versão
 
 1. Registre as mudanças no [CHANGELOG.md](https://github.com/gerivanc/CalcDirect/blob/main/CHANGELOG.md), movendo o bloco `[Unreleased]` para a nova versão com a data.
-2. Suba a versão em `docs/config.js` (`version`) e em `docs/sw.js` (`CACHE_VERSION = 'calc-vX.Y.Z'`; o CI exige esse formato).
+2. Suba a versão em `docs/config.js` (`version`), `docs/sw.js` (`CACHE_VERSION = 'calc-vX.Y.Z'`), `docs/fresh.js` (`V`), `docs/style.css` (`--cd-ver`) e nos endereços `?v=` das páginas; o CI confere se todos batem (`node tests/version.test.js`).
 3. Mudou temas? Rode `python3 tools/gen_themes.py`. Mudou a política? Rode `python3 tools/build_privacidade.py`.
 4. Rode `node tests/core.test.js` e `node tests/themes.test.js`, e teste com `python3 -m http.server 8000 -d docs` (console sem violação de CSP).
 5. Atualize este `RELEASE.md` e, se mudar alguma regra de cálculo, o [CALCDIRECTCALCULATION.md](https://github.com/gerivanc/CalcDirect/blob/main/CALCDIRECTCALCULATION.md).
