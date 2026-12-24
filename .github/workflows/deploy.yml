@@ -1,8 +1,9 @@
 # Publica a pasta docs/ no GitHub Pages (Settings → Pages → Source: GitHub Actions).
-# Também roda uma vez por dia para publicar as cotações do dia na Moeda (rates.json):
+# Também roda três vezes por dia para publicar as cotações da Moeda (rates.json):
 # quem baixa as cotações é este workflow; o aparelho do usuário só fala com calc.gerivan.me.
 #
-# Uma vez por mês, o job "reserva" grava o rates.json do dia no repositório. Isso:
+# Em cada uma dessas execuções, o job "reserva" grava o rates.json no repositório se a
+# fonte tiver publicado cotação nova (ela publica uma vez por dia, ~00:02 UTC). Isso:
 #   1. renova a cópia de reserva (usada se a consulta do dia falhar);
 #   2. é um commit de verdade, que mantém o repositório "ativo": o GitHub desliga
 #      agendamentos de repositórios públicos após 60 dias sem atividade, e as
@@ -18,12 +19,15 @@ on:
       - ".github/workflows/deploy.yml"
       - "tools/update_rates.mjs"
   schedule:
-    # Todo dia às 01:17 UTC (21:17 em Cuiabá/MT), depois da atualização diária das cotações (~00:30 UTC)
-    - cron: "17 1 * * *"
+    # Horários em UTC; Brasília = UTC-3, sem horário de verão. Os minutos fogem da hora cheia,
+    # quando o GitHub mais atrasa ou descarta agendamentos (mesmo assim, pode haver atraso).
+    - cron: "7 15 * * *"   # 12:07 em Brasília
+    - cron: "7 20 * * *"   # 17:07 em Brasília
+    - cron: "17 1 * * *"   # 22:17 em Brasília: pega a cotação nova logo depois que a fonte publica
   workflow_dispatch:
     inputs:
       forcar_reserva:
-        description: "Gravar agora o rates.json do dia no repositório (sem esperar 28 dias)"
+        description: "Gravar o rates.json no repositório mesmo sem cotação nova"
         type: boolean
         default: false
 
@@ -109,7 +113,7 @@ jobs:
         uses: actions/deploy-pages@v5
 
   reserva:
-    name: Cotações de reserva no repositório (mensal)
+    name: Cotações de reserva no repositório (diária)
     # Só nas execuções agendadas ou manuais; nunca num push (evita commits em cascata)
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     needs: deploy
@@ -130,21 +134,21 @@ jobs:
           node-version: "26"
           package-manager-cache: false
 
-      - name: Gravar o rates.json do dia se a reserva tiver 28 dias ou mais
+      - name: Gravar o rates.json se a fonte tiver cotação nova
         env:
           FORCAR: ${{ inputs.forcar_reserva == true }}
         run: |
           set -euo pipefail
-          idade=$(node -e "const r=JSON.parse(require('fs').readFileSync('docs/rates.json','utf8'));console.log(Math.floor((Date.now()-Date.parse(r.atualizado))/864e5))")
-          echo "A reserva do repositório tem $idade dia(s)."
-          if [ "$idade" -lt 28 ] && [ "$FORCAR" != "true" ]; then
-            echo "Ainda não é hora: a reserva é renovada a cada 28 dias."
-            exit 0
-          fi
+          data_da_reserva() { node -e "console.log(JSON.parse(require('fs').readFileSync('docs/rates.json','utf8')).atualizado)"; }
+          antes=$(data_da_reserva)
           node tools/update_rates.mjs docs/rates.json
           node tests/money.test.js > /dev/null   # só grava se o arquivo passar nos testes
-          if git diff --quiet -- docs/rates.json; then
-            echo "::warning::A consulta não trouxe cotação nova; nada a gravar hoje (tenta de novo amanhã)."
+          depois=$(data_da_reserva)
+          echo "Reserva: $antes. Fonte: $depois."
+          if git diff --quiet -- docs/rates.json || { [ "$antes" = "$depois" ] && [ "$FORCAR" != "true" ]; }; then
+            echo "Sem cotação nova na fonte: nada a gravar."
+            # A fonte publica todo dia; reserva com mais de 3 dias indica consulta falhando
+            node -e "if (Date.now() - Date.parse(process.argv[1]) > 3 * 864e5) console.log('::warning::Reserva com mais de 3 dias: confira a consulta das cotações')" "$depois"
             exit 0
           fi
           git config user.name "github-actions[bot]"

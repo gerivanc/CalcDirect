@@ -113,7 +113,7 @@ O CalcDirect corta esse caminho:
 
 **Moeda** (☰ → Conversor → **Moeda**)
 
-- **Mais de 160 moedas** com a cotação de referência do dia, os dois valores editáveis e **funcionamento offline** com a última cotação. As cotações são baixadas uma vez por dia pelo GitHub Actions e publicadas no próprio site: **o seu aparelho nunca fala com o serviço de cotações**. Cotações: [Rates By Exchange Rate API](https://www.exchangerate-api.com).
+- **Mais de 160 moedas** com a cotação de referência do dia, os dois valores editáveis e **funcionamento offline** com a última cotação. As cotações são conferidas três vezes por dia (12h, 17h e à noite, horário de Brasília) pelo GitHub Actions e publicadas no próprio site: **o seu aparelho nunca fala com o serviço de cotações**. Cotações: [Rates By Exchange Rate API](https://www.exchangerate-api.com).
 
 **Fórmula de Bhaskara** (☰ → **Bhaskara (2º grau)**)
 
@@ -328,7 +328,7 @@ node tests/money.test.js    # Moeda
 | Workflow | Quando roda | O que faz |
 | --- | --- | --- |
 | [`ci.yml`](.github/workflows/ci.yml) | *push* e *pull request* na `main` | Testes do núcleo e dos temas, sintaxe dos `.js`, manifest, arquivos do cache offline, CSP sem `unsafe-*` e sem código inline, ausência de `eval` e de segredos no `config.js` |
-| [`deploy.yml`](.github/workflows/deploy.yml) | *push* em `docs/` ou `tests/` e todo dia às 01:17 UTC (21:17 em Cuiabá) | Roda os testes de novo, versiona o *cache* com o hash do commit e publica no GitHub Pages · todo dia publica as cotações da Moeda e, a cada 28 dias, grava a reserva `rates.json` no repositório (o que também evita que o GitHub desligue o agendamento por inatividade) |
+| [`deploy.yml`](.github/workflows/deploy.yml) | *push* em `docs/` ou `tests/` e todo dia às 12:07, 17:07 e 22:17 de Brasília (15:07, 20:07 e 01:17 UTC) | Roda os testes de novo, versiona o *cache* com o hash do commit e publica no GitHub Pages · três vezes por dia publica as cotações da Moeda e, quando a fonte traz cotação nova, grava a reserva `rates.json` no repositório (o que também evita que o GitHub desligue o agendamento por inatividade) |
 | [`manual.yml`](.github/workflows/manual.yml) | Manual (aba **Actions → Verificar site no ar**) | Confere HTTP 200 em todos os arquivos, 404 próprio, CSP no ar, redirecionamento HTTP→HTTPS, validade do certificado TLS e do `security.txt` |
 
 ## ☁️ Publicação no GitHub Pages

@@ -1,7 +1,7 @@
 /*
  * CalcDirect — motor da conversão de Moeda.
  * As cotações vêm do arquivo rates.json do próprio site (base: dólar americano), que o
- * GitHub Actions atualiza uma vez por dia. O aparelho nunca fala com o serviço de
+ * GitHub Actions confere três vezes por dia. O aparelho nunca fala com o serviço de
  * cotações: só com calc.gerivan.me. Nomes e símbolos em português vêm do próprio
  * navegador (Intl), sem tabela externa. Navegador: window.CalcMoney; Node: module.exports.
  */
