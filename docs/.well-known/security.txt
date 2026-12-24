@@ -1,7 +1,7 @@
 # CalcDirect · política de divulgação de vulnerabilidades (RFC 9116)
 Contact: mailto:ask@gerivan.me
 Contact: https://github.com/gerivanc/CalcDirect/security/advisories/new
-Expires: 2027-12-13T23:59:59Z
+Expires: 2027-12-31T23:59:59Z
 Preferred-Languages: pt-BR, en
 Canonical: https://calc.gerivan.me/.well-known/security.txt
 Policy: https://github.com/gerivanc/CalcDirect/blob/main/SECURITY.md
