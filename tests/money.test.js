@@ -38,6 +38,15 @@ ok(l.top[0] === 'BRL' && l.top[1] === 'USD' && l.rest.includes('ZAR'), 'Real e D
 for (const b of [null, { base: 'EUR', taxas: {} }, { base: 'USD', taxas: { USD: 1 } }]) {
   let threw = false; try { M.validate(b); } catch { threw = true; } ok(threw, 'cotações inválidas são recusadas');
 }
+// Boletim do Banco Central: vale só quando é mais recente que a cotação diária
+const dia = { base: 'USD', atualizado: '2026-12-24T00:02:31Z', taxas: { USD: 1, BRL: 5.65, EUR: 0.93, ARS: 1629 } };
+const novo = M.validate({ ...dia, bcb: { atualizado: '2026-12-24T15:05:00Z', taxas: { BRL: 5.7, EUR: 0.92, USD: 2, GBP: 'x' } } });
+ok(novo.taxas.BRL === 5.7 && novo.taxas.EUR === 0.92 && novo.taxas.ARS === 1629 && novo.taxas.USD === 1, 'boletim mais novo substitui só as moedas dele');
+ok(M.origem(novo, 'USD', 'BRL').bancoCentral && M.origem(novo, 'EUR', 'BRL').atualizado === '2026-12-24T15:05:00Z', 'par do Banco Central mostra a data do boletim');
+ok(!M.origem(novo, 'BRL', 'ARS').bancoCentral && M.origem(novo, 'BRL', 'ARS').atualizado === dia.atualizado, 'par com moeda diária mostra a data mais antiga');
+const velho = M.validate({ ...dia, bcb: { atualizado: '2026-12-23T16:05:00Z', taxas: { BRL: 5.7 } } });
+ok(velho.taxas.BRL === 5.65 && velho.oficial === null, 'boletim mais antigo que a cotação diária é ignorado');
+ok(M.validate({ ...dia, bcb: { atualizado: 'x', taxas: null } }).taxas.BRL === 5.65, 'boletim inválido não derruba a Moeda');
 ok(Object.isFrozen(M), 'API imutável');
 
 if (fail) { console.error(`\n${fail} teste(s) falharam`); process.exit(1); }

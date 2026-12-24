@@ -35,7 +35,7 @@
 <li>As contas que você faz <strong>são calculadas só no seu aparelho</strong>. Nada é enviado para o autor nem para ninguém.</li>
 <li>O histórico, o último resultado (Ans), o modo, a unidade de ângulo, o tema e a sua resposta ao convite de instalação ficam <strong>salvos só no seu navegador</strong>, para você não perdê-los ao fechar o app. Você apaga tudo quando quiser.</li>
 <li><strong>Não há cadastro, cookies, anúncios nem estatísticas de acesso.</strong></li>
-<li>As <strong>cotações da Moeda</strong> são baixadas três vezes por dia pelo servidor de publicação do CalcDirect e entregues pelo próprio site. <strong>Seu aparelho nunca fala com o serviço de cotações</strong> (veja a seção 6).</li>
+<li>As <strong>cotações da Moeda</strong> são baixadas três vezes por dia pelo servidor de publicação do CalcDirect e entregues pelo próprio site. <strong>Seu aparelho nunca fala com os serviços de cotações</strong> (veja a seção 6).</li>
 <li>O CalcDirect é uma ferramenta de apoio: confira resultados importantes antes de usá-los em decisões financeiras, médicas, de engenharia ou legais.</li>
 </ul>
 <h2 id="-nesta-página">📑 Nesta página</h2>
@@ -148,11 +148,11 @@
 <h3 id="cotações-de-moedas-exchangerate-api">Cotações de moedas (ExchangeRate-API)</h3>
 <p>A <strong>Moeda</strong> precisa das cotações do dia, que vêm da internet, enquanto o CalcDirect proíbe o seu aparelho de se conectar a outros sites. A solução foi separar as duas coisas:</p>
 <ol>
-<li><strong>Três vezes por dia</strong> (às 12h, às 17h e à noite, horário de Brasília), o processo de publicação do CalcDirect (GitHub Actions, no servidor do GitHub, não no seu aparelho) consulta o serviço de acesso aberto <strong>ExchangeRate-API</strong> (<code>open.er-api.com</code>) e grava as cotações de referência num arquivo do próprio site, o <a href="https://calc.gerivan.me/rates.json"><code>rates.json</code></a>.</li>
-<li>A página <strong>Moeda</strong> lê só esse arquivo, em <code>calc.gerivan.me</code>. <strong>Seu aparelho nunca se conecta ao serviço de cotações</strong>: ele não recebe o seu endereço IP, os valores que você converte nem as moedas que você escolhe. A conversão é feita no seu aparelho.</li>
+<li><strong>Três vezes por dia</strong> (às 12h, às 17h e à noite, horário de Brasília), o processo de publicação do CalcDirect (GitHub Actions, no servidor do GitHub, não no seu aparelho) consulta o serviço de acesso aberto <strong>ExchangeRate-API</strong> (<code>open.er-api.com</code>) e os dados abertos do <strong>Banco Central do Brasil</strong> (boletins PTAX, <code>olinda.bcb.gov.br</code>) e grava as cotações de referência num arquivo do próprio site, o <a href="https://calc.gerivan.me/rates.json"><code>rates.json</code></a>.</li>
+<li>A página <strong>Moeda</strong> lê só esse arquivo, em <code>calc.gerivan.me</code>. <strong>Seu aparelho nunca se conecta aos serviços de cotações</strong>: eles não recebem o seu endereço IP, os valores que você converte nem as moedas que você escolhe. A conversão é feita no seu aparelho.</li>
 <li>Sem internet, a Moeda usa a última cópia do <code>rates.json</code> guardada pelo modo offline e avisa que a cotação pode não ser a do dia.</li>
 </ol>
-<p>As cotações são de <strong>referência</strong> (média de mercado), publicadas pela fonte uma vez por dia, e servem para estimativas. Bancos, operadoras de cartão e casas de câmbio aplicam <em>spread</em>, IOF e tarifas: confira o valor final com eles antes de fechar uma operação. Conforme os termos do serviço, a página Moeda mostra a atribuição <a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a>, e o arquivo <code>rates.json</code> existe só para as conversões do próprio CalcDirect, não como serviço de dados para terceiros.</p>
+<p>As cotações são de <strong>referência</strong> (média de mercado), publicadas uma vez por dia pela ExchangeRate-API e, nos dias úteis, até o começo da tarde pelo Banco Central (real e 10 moedas; vale a mais recente), e servem para estimativas. Bancos, operadoras de cartão e casas de câmbio aplicam <em>spread</em>, IOF e tarifas: confira o valor final com eles antes de fechar uma operação. Conforme os termos do serviço, a página Moeda mostra a atribuição <a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a>, e o arquivo <code>rates.json</code> existe só para as conversões do próprio CalcDirect, não como serviço de dados para terceiros.</p>
 <h3 id="links-externos">Links externos</h3>
 <p>O menu tem links para o GitHub e para esta política. Ao abrir links de outros sites, você passa a seguir as regras de privacidade de cada um. A página não envia o endereço de origem (<code>no-referrer</code>).</p>
 <h2 id="07-seus-direitos-lgpd">07. Seus direitos (LGPD)</h2>
@@ -161,7 +161,7 @@
 <li><strong>Acesso e confirmação:</strong> o mantenedor não recebe nenhum dado seu. O que existe está no seu aparelho, e você vê o histórico tocando em <strong>^</strong> ou no ícone de relógio.</li>
 <li><strong>Correção:</strong> apague e refaça a conta a qualquer momento.</li>
 <li><strong>Eliminação:</strong> use <strong>⋮ → Limpar histórico</strong>, apague os dados do site no navegador ou desinstale o app.</li>
-<li><strong>Compartilhamento:</strong> nenhum. A única empresa que pode ver dados técnicos de acesso é a da hospedagem (GitHub, seção 6). O serviço de cotações não recebe nada do seu aparelho.</li>
+<li><strong>Compartilhamento:</strong> nenhum. A única empresa que pode ver dados técnicos de acesso é a da hospedagem (GitHub, seção 6). Os serviços de cotações não recebem nada do seu aparelho.</li>
 </ul>
 <p>Para dados técnicos guardados pelo GitHub, o pedido deve ser feito diretamente a ele. Para qualquer dúvida sobre o CalcDirect, use o contato da seção 14.</p>
 <h2 id="08-crianças-e-adolescentes">08. Crianças e adolescentes</h2>

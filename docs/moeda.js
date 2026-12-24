@@ -54,9 +54,10 @@
     $('mFromBox').setAttribute('aria-pressed', String(st.side === 'from'));
     $('mToBox').setAttribute('aria-pressed', String(st.side === 'to'));
     $('mRate').textContent = `1 ${st.from} = ${M.rate(M.convert(1, st.from, st.to, T))} ${st.to}`;
-    const d = new Date(st.data.atualizado);
+    const og = M.origem(st.data, st.from, st.to);
+    const d = new Date(og.atualizado);
     const quando = isNaN(d) ? '' : d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-    $('mUpd').textContent = `Atualizado ${quando}` + (st.data.parcial ? ' · lista reduzida até a próxima atualização' : '') + (st.offline ? ' · sem internet: última cotação baixada' : '');
+    $('mUpd').textContent = `Atualizado ${quando}` + (og.bancoCentral ? ' · Banco Central' : '') + (st.data.parcial ? ' · lista reduzida até a próxima atualização' : '') + (st.offline ? ' · sem internet: última cotação baixada' : '');
   }
 
   async function load(force) {

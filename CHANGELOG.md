@@ -9,8 +9,11 @@ Todas as mudanças relevantes do 🧮 **CalcDirect** ficam registradas neste arq
 
 ## [Unreleased]
 
+### Added
+- **Banco Central na Moeda:** real, dólar, euro, libra, iene, franco suíço, dólares canadense e australiano e coroas dinamarquesa, norueguesa e sueca usam o último boletim PTAX quando ele é mais recente que a cotação diária. A tela mostra a data do boletim e “Banco Central”. As demais moedas continuam na ExchangeRate-API, e cada fonte cobre a falha da outra.
+
 ### CI
-- **Cotações conferidas às 12h e às 17h (Brasília)**, além da execução da noite. O job `reserva` deixa de esperar 28 dias: grava o `docs/rates.json` sempre que a fonte tiver publicado cotação nova. A ExchangeRate-API publica uma vez por dia (~00:02 UTC), então há no máximo um commit de cotação por dia; as execuções extras cobrem atrasos e falhas do agendamento. Textos da Moeda, da Política de Privacidade e do README atualizados.
+- **Cotações conferidas às 12h e às 17h (Brasília)**, além da execução da noite. O job `reserva` deixa de esperar 28 dias: grava o `docs/rates.json` sempre que a fonte tiver publicado cotação nova. A ExchangeRate-API publica uma vez por dia (~00:02 UTC), e o Banco Central, em dias úteis, até o começo da tarde. Textos da Moeda, da Política de Privacidade e do README atualizados.
 - **Reserva mensal das cotações:** novo job `reserva` no `deploy.yml`. Nas execuções agendadas, quando o `docs/rates.json` do repositório tem 28 dias ou mais, ele baixa a cotação do dia, confere com `tests/money.test.js` e grava um commit (`chore(cotações): …`). Isso renova a cópia de reserva e mantém o repositório ativo: o GitHub desliga agendamentos de repositórios públicos após 60 dias sem atividade, e as execuções agendadas sozinhas não contam. Só esse job tem permissão de escrita, e só grava `docs/rates.json`; commits feitos pelo `GITHUB_TOKEN` não disparam outros workflows.
 - `workflow_dispatch` do deploy ganhou a opção **forcar_reserva**, para gravar a reserva na hora.
 
