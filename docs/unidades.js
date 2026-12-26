@@ -21,7 +21,7 @@
     massa: [1, 'kg', 'g'], volume: [1, 'L', 'mL'], pressao: [1, 'atm', 'kPa'], temperatura: [25, 'C', 'F'],
     comprimento: [1, 'km', 'm'], energia: [1, 'kcal', 'kJ'], tempo: [1, 'h', 'min'], mol: [1, 'mol', 'ent'],
     area: [1, 'ha', 'm2'], velocidade: [100, 'kmh', 'ms'], potencia: [1, 'cv', 'W'], dados: [1, 'GB', 'MB'], angulo: [180, 'deg', 'rad'],
-    forca: [10, 'kN', 'kgf']
+    forca: [1500, 'kN', 'kgf']
   };
 
   let cat = U.CATS[0];

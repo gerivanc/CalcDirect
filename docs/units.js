@@ -297,7 +297,7 @@
       ],
       relacoes: ['1 kN = 1.000 N', '1 kgf = 9,80665 N', '1 kN ≈ 101,97 kgf', '1 tf = 1.000 kgf ≈ 9,81 kN', '1 kN·m = 1.000 N·m = 100 kN·cm', '1 tf·m ≈ 9,81 kN·m', '1 kN·m ≈ 101,97 kgf·m'],
       dica: 'Conta rápida de obra: 1 kN pesa quase 100 kg (101,97 kgf) e 1 tf é quase 10 kN. O momento é a força vezes o braço: 10 kN na ponta de um balanço de 2 m dão 20 kN·m no engaste.',
-      exemplos: [[10, 'kN', 'kgf'], [20, 'kNm', 'tfm'], [5, 'tf', 'kN']]
+      exemplos: [[1500, 'kN', 'kgf'], [20, 'kNm', 'tfm'], [5, 'tf', 'kN']]
     }
   ];
 

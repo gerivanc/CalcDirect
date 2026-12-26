@@ -43,7 +43,7 @@ const cases = [
   ['dados', 1, 'Kibit', 'bit', '1.024'], ['dados', 1, 'PiB', 'TiB', '1.024'],
   ['angulo', 180, 'deg', 'rad', '3,14159265359'], ['angulo', 1, 'volta', 'deg', '360'], ['angulo', 1, 'deg', 'arcmin', '60'],
   ['angulo', 1, 'arcmin', 'arcsec', '60'], ['angulo', 100, 'grad', 'deg', '90'], ['angulo', 1, 'volta', 'grad', '400'],
-  ['forca', 1, 'kN', 'N', '1.000'], ['forca', 1, 'kgf', 'N', '9,80665'], ['forca', 1, 'kN', 'kgf', '101,971621298'], ['forca', 1, 'tf', 'kN', '9,80665'],
+  ['forca', 1, 'kN', 'N', '1.000'], ['forca', 1, 'kgf', 'N', '9,80665'], ['forca', 1, 'kN', 'kgf', '101,971621298'], ['forca', 1500, 'kN', 'kgf', '152.957,431947'], ['forca', 1, 'tf', 'kN', '9,80665'],
   ['forca', 1, 'kip', 'lbf', '1.000'], ['forca', 1, 'lbf', 'N', '4,44822161526'], ['forca', 1, 'N', 'dyn', '100.000'], ['forca', 1, 'daN', 'N', '10'],
   ['forca', 1, 'kNm', 'Nm', '1.000'], ['forca', 1, 'kNm', 'kNcm', '100'], ['forca', 1, 'tfm', 'kNm', '9,80665'], ['forca', 20, 'kNm', 'tfm', '2,03943242596'],
   ['forca', 1, 'kgfm', 'kgfcm', '100'], ['forca', 1, 'lbfft', 'lbfin', '12'], ['forca', 1, 'kipft', 'lbfft', '1.000'], ['forca', 1, 'MNm', 'kNm', '1.000']

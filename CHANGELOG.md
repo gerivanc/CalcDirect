@@ -17,12 +17,12 @@ Todas as mudanças relevantes do 🧮 **CalcDirect** ficam registradas neste arq
 - **Força e momento no conversor** (`unidades.html#forca`, ☰ → Conversor → **Força e momento** 🏗️), a 14ª grandeza, pensada para estruturas e obras:
   - **Força:** newton (N), decanewton (daN), **quilonewton (kN)**, meganewton (MN), quilograma-força (kgf), tonelada-força (tf), libra-força (lbf), kip e dina;
   - **Momento (força × distância):** N·m, **kN·m**, MN·m, kN·cm, kgf·m, kgf·cm, tf·m, lbf·ft, lbf·in e kip·ft;
-  - gravidade padrão g = 9,80665 m/s² (1 kgf = 9,80665 N; 1 kN ≈ 101,97 kgf; 1 tf·m ≈ 9,81 kN·m), com regra de três, relações, dica de obra e três exemplos resolvidos.
+  - gravidade padrão g = 9,80665 m/s² (1 kgf = 9,80665 N; 1 kN ≈ 101,97 kgf; 1 tf·m ≈ 9,81 kN·m), com regra de três, relações, dica de obra e três exemplos resolvidos; a aba abre com 1.500 kN → kgf.
 - O conversor agora entende grandezas com **dois tipos de unidade**: o **Para** só lista o tipo da unidade do **De**, a tabela “o mesmo valor em todas as unidades” mostra só esse tipo e a lista “Conheça as unidades” separa Força e Momento. Força nunca é convertida em momento (`tipos diferentes`).
 - Conversor: **14 grandezas e 179 unidades** (eram 13 e 160).
 
 ### Tests
-- `tests/units.test.js`: 16 conversões de referência de força e momento, recusa de kN → kN·m, uma unidade-padrão do SI por tipo (N e N·m), contagem de 9 unidades de força e 10 de momento, e a ida e volta feita só dentro de cada tipo.
+- `tests/units.test.js`: 17 conversões (entre elas 1.500 kN = 152.957,43 kgf) de referência de força e momento, recusa de kN → kN·m, uma unidade-padrão do SI por tipo (N e N·m), contagem de 9 unidades de força e 10 de momento, e a ida e volta feita só dentro de cada tipo.
 
 ---
 
