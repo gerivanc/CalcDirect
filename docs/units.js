@@ -1,7 +1,7 @@
 /*
  * CalcDirect — unidades de medida (dados e conversões).
- * Organizado como o roteiro de estudo: 13 grandezas (as 8 do roteiro e as demais da
- * Calculadora do Windows), a unidade-padrão do SI de cada uma e as relações usadas na conversão. Funciona no navegador (window.CalcUnits)
+ * Organizado como o roteiro de estudo: 14 grandezas (as 8 do roteiro, as demais da
+ * Calculadora do Windows e força e momento, para estruturas), a unidade-padrão do SI de cada uma e as relações usadas na conversão. Funciona no navegador (window.CalcUnits)
  * e no Node (module.exports) para os testes. Não usa eval nem new Function.
  */
 (function (root) {
@@ -12,6 +12,7 @@
   // f = valor de 1 unidade na unidade-base da grandeza (multiplica para ir à base)
   // Fatores exatos sempre que a definição oficial é exata (polegada, libra, galão, caloria termoquímica…).
   const IN = 0.0254, FT = 0.3048, YD = 0.9144, MI = 1609.344, LB = 0.45359237;
+  const G = 9.80665; // gravidade padrão (m/s², exata por definição)
   const GAL_US = 3.785411784, GAL_UK = 4.54609, BTU = 1055.05585262, LBF = 4.4482216152605;
 
   // Dados: prefixos decimais (k = 1.000, como na Calculadora do Windows) e binários (Ki = 1.024)
@@ -269,6 +270,34 @@
       relacoes: ['1 volta = 360°', '180° = π rad', '1° = 60′', '1′ = 60″', '100 grad = 90°'],
       dica: 'Para passar de graus a radianos, multiplique por π e divida por 180. Os ângulos do modo científico da calculadora usam DEG (graus) ou RAD (radianos).',
       exemplos: [[180, 'deg', 'rad'], [1, 'volta', 'grad']]
+    },
+    {
+      id: 'forca', nome: 'Força e momento', curto: 'Força e momento', icone: '🏗️', base: 'N', grupos: { F: 'Força', M: 'Momento (força × distância)' },
+      intro: 'A força empurra, puxa ou sustenta: o peso de um corpo é uma força (massa × gravidade). O momento é a força multiplicada pela distância até o ponto de giro: é o que entorta uma viga em balanço e o que o torquímetro aplica no parafuso. Projetos de estrutura usam kN e kN·m; na obra ainda se fala em kgf e tf. Força só se converte em força, e momento em momento. Os cálculos usam a gravidade padrão, g = 9,80665 m/s².',
+      unidades: [
+        { id: 'N', nome: 'Newton', g: 'F', f: 1, si: true },
+        { id: 'daN', nome: 'Decanewton', g: 'F', f: 10 },
+        { id: 'kN', nome: 'Quilonewton', g: 'F', f: 1000 },
+        { id: 'MN', nome: 'Meganewton', g: 'F', f: 1e6 },
+        { id: 'kgf', nome: 'Quilograma-força', g: 'F', f: G },
+        { id: 'tf', nome: 'Tonelada-força', g: 'F', f: G * 1000 },
+        { id: 'lbf', nome: 'Libra-força', g: 'F', f: LBF },
+        { id: 'kip', nome: 'Kip (1.000 lbf)', s: 'kip', g: 'F', f: LBF * 1000 },
+        { id: 'dyn', nome: 'Dina', s: 'dyn', g: 'F', f: 1e-5 },
+        { id: 'Nm', nome: 'Newton-metro', s: 'N·m', g: 'M', f: 1, si: true },
+        { id: 'kNm', nome: 'Quilonewton-metro', s: 'kN·m', g: 'M', f: 1000 },
+        { id: 'MNm', nome: 'Meganewton-metro', s: 'MN·m', g: 'M', f: 1e6 },
+        { id: 'kNcm', nome: 'Quilonewton-centímetro', s: 'kN·cm', g: 'M', f: 10 },
+        { id: 'kgfm', nome: 'Quilograma-força-metro', s: 'kgf·m', g: 'M', f: G },
+        { id: 'kgfcm', nome: 'Quilograma-força-centímetro', s: 'kgf·cm', g: 'M', f: G / 100 },
+        { id: 'tfm', nome: 'Tonelada-força-metro', s: 'tf·m', g: 'M', f: G * 1000 },
+        { id: 'lbfft', nome: 'Libra-força-pé', s: 'lbf·ft', g: 'M', f: LBF * FT },
+        { id: 'lbfin', nome: 'Libra-força-polegada', s: 'lbf·in', g: 'M', f: LBF * IN },
+        { id: 'kipft', nome: 'Kip-pé', s: 'kip·ft', g: 'M', f: LBF * 1000 * FT }
+      ],
+      relacoes: ['1 kN = 1.000 N', '1 kgf = 9,80665 N', '1 kN ≈ 101,97 kgf', '1 tf = 1.000 kgf ≈ 9,81 kN', '1 kN·m = 1.000 N·m = 100 kN·cm', '1 tf·m ≈ 9,81 kN·m', '1 kN·m ≈ 101,97 kgf·m'],
+      dica: 'Conta rápida de obra: 1 kN pesa quase 100 kg (101,97 kgf) e 1 tf é quase 10 kN. O momento é a força vezes o braço: 10 kN na ponta de um balanço de 2 m dão 20 kN·m no engaste.',
+      exemplos: [[10, 'kN', 'kgf'], [20, 'kNm', 'tfm'], [5, 'tf', 'kN']]
     }
   ];
 
@@ -289,7 +318,8 @@
     const cat = byId(catId);
     if (!cat) throw 'grandeza desconhecida';
     if (typeof v !== 'number' || !isFinite(v)) throw 'valor inválido';
-    unit(cat, de); unit(cat, para);
+    const ud = unit(cat, de), up = unit(cat, para);
+    if (ud.g !== up.g) throw 'tipos diferentes'; // força não vira momento (N ≠ N·m)
     if (cat.escala) {
       const k = toK[de](v);
       if (k < -1e-9) throw 'abaixo do zero absoluto';
@@ -309,7 +339,8 @@
     return parseFloat(s.replace('E', 'e'));
   }
 
-  const api = Object.freeze({ CATS, NA, byId, unit, sym, convert, parse });
+  const mesmoTipo = (cat, id) => cat.unidades.filter(u => u.g === unit(cat, id).g);
+  const api = Object.freeze({ CATS, NA, byId, unit, sym, convert, parse, mesmoTipo });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.CalcUnits = api;
 })(typeof self !== 'undefined' ? self : this);

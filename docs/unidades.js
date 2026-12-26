@@ -20,7 +20,8 @@
   const START = {
     massa: [1, 'kg', 'g'], volume: [1, 'L', 'mL'], pressao: [1, 'atm', 'kPa'], temperatura: [25, 'C', 'F'],
     comprimento: [1, 'km', 'm'], energia: [1, 'kcal', 'kJ'], tempo: [1, 'h', 'min'], mol: [1, 'mol', 'ent'],
-    area: [1, 'ha', 'm2'], velocidade: [100, 'kmh', 'ms'], potencia: [1, 'cv', 'W'], dados: [1, 'GB', 'MB'], angulo: [180, 'deg', 'rad']
+    area: [1, 'ha', 'm2'], velocidade: [100, 'kmh', 'ms'], potencia: [1, 'cv', 'W'], dados: [1, 'GB', 'MB'], angulo: [180, 'deg', 'rad'],
+    forca: [10, 'kN', 'kgf']
   };
 
   let cat = U.CATS[0];
@@ -53,14 +54,32 @@
     return [`1 ${b} ——— ${num(inv)} ${a}`, `x ——— ${num(v)} ${a}`, `x = ${num(v)} ÷ ${num(inv)}`, `x = ${num(r)} ${b}`];
   }
 
-  function fillSelect(sel, chosen) {
+  // Grandezas com dois tipos (força e momento) agrupam as opções; o "para" mostra só o tipo do "de"
+  function fillSelect(sel, chosen, tipo) {
     sel.replaceChildren();
+    let grupo = null, alvo = sel;
     cat.unidades.forEach(u => {
+      if (tipo !== undefined && u.g !== tipo) return;
+      if (cat.grupos && u.g !== grupo) {
+        grupo = u.g;
+        alvo = el('optgroup');
+        alvo.label = cat.grupos[u.g];
+        sel.append(alvo);
+      }
       const o = el('option', null, `${U.sym(u)} — ${u.nome}`);
       o.value = u.id;
       if (u.id === chosen) o.selected = true;
-      sel.append(o);
+      alvo.append(o);
     });
+  }
+
+  // Mantém o "para" no mesmo tipo do "de" (só muda algo em força e momento)
+  function syncTo() {
+    if (!cat.grupos) return;
+    const g = U.unit(cat, $('uFrom').value).g, atual = $('uTo').value;
+    const ok = U.mesmoTipo(cat, $('uFrom').value).some(u => u.id === atual);
+    const padrao = U.mesmoTipo(cat, $('uFrom').value).find(u => u.id !== $('uFrom').value);
+    fillSelect($('uTo'), ok ? atual : padrao.id, g);
   }
 
   function calc() {
@@ -81,7 +100,7 @@
       out.classList.remove('err');
       out.textContent = tidy(`${num(v)} ${label(cat, de)} = ${num(r)} ${label(cat, para)}`);
       steps(cat, v, de, para).forEach(l => rule.append(el('div', null, tidy(l))));
-      cat.unidades.forEach(u => {
+      U.mesmoTipo(cat, de).forEach(u => {
         const tr = el('tr');
         if (u.id === de) tr.className = 'here';
         tr.append(el('th', null, u.nome), el('td', null, tidy(`${num(U.convert(cat.id, v, de, u.id))} ${U.sym(u)}`)));
@@ -110,8 +129,15 @@
     $('uIntro').textContent = cat.intro;
     const list = $('uList');
     list.replaceChildren();
+    let grupo = null;
     cat.unidades.forEach(u => {
       const li = el('li');
+      if (cat.grupos && u.g !== grupo) {
+        grupo = u.g;
+        const h = el('li', 'grp');
+        h.append(el('b', null, cat.grupos[u.g]));
+        list.append(h);
+      }
       li.append(el('b', null, U.sym(u)), document.createTextNode(` · ${u.nome}`));
       if (u.si) li.append(el('span', 'si', 'padrão do SI'));
       list.append(li);
@@ -138,7 +164,7 @@
     const [v, de, para] = START[cat.id];
     if (!keep) $('uVal').value = String(v).replace('.', ',');
     fillSelect($('uFrom'), de);
-    fillSelect($('uTo'), para);
+    fillSelect($('uTo'), para, U.unit(cat, de).g);
     $('uConvT').textContent = `Conversão de unidades de ${cat.nome.toLowerCase()}`;
     $('uMol').hidden = cat.id !== 'mol';
     learn();
@@ -148,7 +174,7 @@
     if (b && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
 
-  // Abas das 13 grandezas, montadas a partir dos dados
+  // Abas das 14 grandezas, montadas a partir dos dados
   const tabs = $('uCats');
   U.CATS.forEach(c => {
     const b = el('button', 'cat');
@@ -162,12 +188,12 @@
 
   $('uVal').addEventListener('input', calc);
   $('uPer').addEventListener('input', calc);
-  $('uFrom').addEventListener('change', calc);
+  $('uFrom').addEventListener('change', () => { syncTo(); calc(); });
   $('uTo').addEventListener('change', calc);
   $('uSwap').addEventListener('click', () => {
     const a = $('uFrom').value;
     $('uFrom').value = $('uTo').value;
-    $('uTo').value = a;
+    fillSelect($('uTo'), a, U.unit(cat, a).g);
     calc();
   });
   $('uCopy').addEventListener('click', () => {

@@ -38,7 +38,7 @@ jobs:
       - name: Temas de cores (lista do theme.js = regras do style.css)
         run: node tests/themes.test.js
 
-      - name: Conversor de unidades (13 grandezas, 160 unidades, regra de três, leitura pt-BR)
+      - name: Conversor de unidades (14 grandezas, 179 unidades, força e momento, regra de três, leitura pt-BR)
         run: node tests/units.test.js
 
       - name: Fórmula de Bhaskara (Δ, raízes reais e complexas, 1º grau, precisão)

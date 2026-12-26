@@ -42,7 +42,11 @@ const cases = [
   ['dados', 1, 'GiB', 'MiB', '1.024'], ['dados', 300, 'Mbit', 'MB', '37,5'], ['dados', 1, 'TB', 'GB', '1.000'], ['dados', 1, 'YB', 'ZB', '1.000'],
   ['dados', 1, 'Kibit', 'bit', '1.024'], ['dados', 1, 'PiB', 'TiB', '1.024'],
   ['angulo', 180, 'deg', 'rad', '3,14159265359'], ['angulo', 1, 'volta', 'deg', '360'], ['angulo', 1, 'deg', 'arcmin', '60'],
-  ['angulo', 1, 'arcmin', 'arcsec', '60'], ['angulo', 100, 'grad', 'deg', '90'], ['angulo', 1, 'volta', 'grad', '400']
+  ['angulo', 1, 'arcmin', 'arcsec', '60'], ['angulo', 100, 'grad', 'deg', '90'], ['angulo', 1, 'volta', 'grad', '400'],
+  ['forca', 1, 'kN', 'N', '1.000'], ['forca', 1, 'kgf', 'N', '9,80665'], ['forca', 1, 'kN', 'kgf', '101,971621298'], ['forca', 1, 'tf', 'kN', '9,80665'],
+  ['forca', 1, 'kip', 'lbf', '1.000'], ['forca', 1, 'lbf', 'N', '4,44822161526'], ['forca', 1, 'N', 'dyn', '100.000'], ['forca', 1, 'daN', 'N', '10'],
+  ['forca', 1, 'kNm', 'Nm', '1.000'], ['forca', 1, 'kNm', 'kNcm', '100'], ['forca', 1, 'tfm', 'kNm', '9,80665'], ['forca', 20, 'kNm', 'tfm', '2,03943242596'],
+  ['forca', 1, 'kgfm', 'kgfcm', '100'], ['forca', 1, 'lbfft', 'lbfin', '12'], ['forca', 1, 'kipft', 'lbfft', '1.000'], ['forca', 1, 'MNm', 'kNm', '1.000']
 ];
 for (const [c, v, de, para, want] of cases) {
   let got;
@@ -53,13 +57,20 @@ for (const [c, v, de, para, want] of cases) {
 // Ida e volta em todas as combinações de unidades de cada grandeza
 let roundTrip = true;
 for (const cat of U.CATS) for (const a of cat.unidades) for (const b of cat.unidades) {
+  if (a.g !== b.g) continue; // força e momento: cada tipo só converte no próprio grupo
   const back = U.convert(cat.id, U.convert(cat.id, 123.456, a.id, b.id), b.id, a.id);
   if (Math.abs(back - 123.456) > 1e-9) { roundTrip = false; console.log(`  ida e volta falhou: ${cat.id} ${a.id}↔${b.id}`); }
 }
 ok(roundTrip, 'ida e volta preserva o valor em todas as combinações');
-ok(U.CATS.length === 13, '13 grandezas (as 8 do roteiro + área, velocidade, potência, dados e ângulo)');
+ok(U.CATS.length === 14, '14 grandezas (as 8 do roteiro + área, velocidade, potência, dados, ângulo e força e momento)');
 ok(U.CATS.slice(0, 8).map(c => c.id).join() === 'massa,volume,pressao,temperatura,comprimento,energia,tempo,mol', 'as 8 grandezas do roteiro vêm primeiro, na ordem original');
-ok(U.CATS.every(c => c.unidades.filter(u => u.si).length === (c.semSI ? 0 : 1)), 'cada grandeza tem exatamente uma unidade-padrão do SI (dados não têm)');
+ok(U.CATS.every(c => c.unidades.filter(u => u.si).length === (c.semSI ? 0 : c.grupos ? Object.keys(c.grupos).length : 1)), 'cada grandeza (ou cada tipo, em força e momento) tem exatamente uma unidade-padrão do SI (dados não têm)');
+// Força e momento: N não vira N·m, e o "para" só lista o tipo do "de"
+let cruza = 'não lançou';
+try { U.convert('forca', 1, 'kN', 'kNm'); } catch (e) { cruza = e; }
+ok(cruza === 'tipos diferentes', 'força não converte em momento (kN → kN·m recusado)');
+ok(U.mesmoTipo(U.byId('forca'), 'kN').length === 9 && U.mesmoTipo(U.byId('forca'), 'kNm').length === 10, 'força e momento: 9 unidades de força e 10 de momento');
+ok(U.CATS.filter(c => c.grupos).every(c => c.unidades.every(u => c.grupos[u.g])), 'toda unidade de força e momento tem um tipo conhecido');
 ok(U.CATS.every(c => new Set(c.unidades.map(u => u.id)).size === c.unidades.length), 'nenhuma unidade repetida dentro da grandeza');
 ok(U.CATS.every(c => c.escala || c.unidades.every(u => u.f > 0 && isFinite(u.f))), 'todo fator de conversão é um número positivo');
 ok(U.CATS.every(c => c.exemplos.every(([v, de, para]) => { try { U.convert(c.id, v, de, para); return true; } catch (e) { return false; } })), 'todos os exemplos resolvidos convertem');

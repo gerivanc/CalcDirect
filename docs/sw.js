@@ -3,11 +3,11 @@
  * Ao lançar uma versão nova, suba CACHE_VERSION (padrão calc-vX.Y.Z, conferido no CI).
  * O deploy acrescenta o hash do commit, então o cache sempre se renova em produção.
  *
- * As páginas pedem CSS e JS como nome?v=versão (ex.: style.css?v=1.7.0). Cada versão
+ * As páginas pedem CSS e JS como nome?v=versão (ex.: style.css?v=1.8.0). Cada versão
  * tem endereços próprios: uma página nova nunca recebe o estilo de uma versão antiga.
  * O deploy troca ?v=X.Y.Z por ?v=X.Y.Z-hash nas páginas, igual ao CACHE_VERSION.
  */
-const CACHE_VERSION = 'calc-v1.7.0';
+const CACHE_VERSION = 'calc-v1.8.0';
 const V = CACHE_VERSION.slice('calc-v'.length);
 const versioned = u => /\.(css|js)$/.test(u) ? u + '?v=' + V : u;
 

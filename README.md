@@ -93,7 +93,8 @@ O CalcDirect corta esse caminho:
 
 **Conversor de unidades** (☰ → seção **Conversor**, no padrão da Calculadora do Windows)
 
-- **13 grandezas e 160 unidades**: massa, volume, pressão, temperatura, comprimento, energia na forma de calor, tempo, mol (quantidade de matéria), área, velocidade, potência, dados e ângulo.
+- **14 grandezas e 179 unidades**: massa, volume, pressão, temperatura, comprimento, energia na forma de calor, tempo, mol (quantidade de matéria), área, velocidade, potência, dados, ângulo e **força e momento**.
+- **Força e momento, para estruturas e obras**: força em N, daN, **kN**, MN, kgf, tf, lbf, kip e dina; momento em N·m, **kN·m**, MN·m, kN·cm, kgf·m, kgf·cm, tf·m, lbf·ft, lbf·in e kip·ft (gravidade padrão, g = 9,80665 m/s²). Força só converte em força e momento em momento: ao escolher kN·m no **De**, o **Para** mostra só unidades de momento.
 - **Do Brasil e do mundo**: alqueire paulista e goiano, xícara e colheres no padrão brasileiro, cavalo-vapor, BTU/h do ar-condicionado, psi do calibrador, kWh da conta de luz, polegada da TV, KB × KiB, galão americano × inglês.
 - **Converte na hora**, mostra a **regra de três passo a passo** (ou a fórmula, na temperatura) e o mesmo valor em todas as unidades.
 - **Para aprender**: unidade-padrão do SI, relações entre as unidades e exemplos resolvidos em cada grandeza. No mol, converte para a quantidade de entidades e calcula o total de átomos de uma molécula.
@@ -240,7 +241,7 @@ CalcDirect/
 │   ├── CNAME                        # calc.gerivan.me
 │   ├── index.html                   # estrutura da calculadora (sem CSS/JS embutido)
 │   ├── privacidade.html             # Política de Privacidade e Termos (gerada do .md)
-│   ├── unidades.html                # conversor de unidades: 13 grandezas, 160 unidades
+│   ├── unidades.html                # conversor de unidades: 14 grandezas, 179 unidades
 │   ├── bhaskara.html                # fórmula de Bhaskara: equação do 2º grau
 │   ├── programador.html             # Programador: bases, palavras, bit a bit e deslocamentos
 │   ├── prog.js / programador.js     # motor (BigInt, 64 bits) e tela do Programador
@@ -276,7 +277,7 @@ CalcDirect/
 │   ├── themes.test.js               # cada tema tem cor e amostra no CSS
 │   ├── bhaskara.test.js             # fórmula de Bhaskara: Δ, raízes, complexas, 1º grau e precisão
 │   ├── version.test.js              # versão igual em config, sw, fresh, CSS e páginas
-│   ├── units.test.js                # conversor: 13 grandezas, conversões de referência e leitura pt-BR
+│   ├── units.test.js                # conversor: 14 grandezas, conversões de referência e leitura pt-BR
 │   ├── prog.test.js                 # Programador: bases, estouro, bit a bit e deslocamentos
 │   ├── graph.test.js                # gráfico: funções de x, domínio, raízes e grade
 │   ├── dates.test.js                # datas: diferença, soma, Páscoa, feriados e dias úteis

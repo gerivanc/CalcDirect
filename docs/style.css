@@ -1,6 +1,6 @@
 /* CalcDirect — estilos (sem CSS inline, compatível com CSP style-src 'self') */
 /* Versão deste CSS: o fresh.js compara com a da página e troca o estilo se um cache antigo misturar versões */
-:root{--cd-ver:"1.7.0"}
+:root{--cd-ver:"1.8.0"}
 :root{color-scheme:light;--g:#26a69a;--gd:#1d8178;--on:#fff;--gt:#1d8178;
   --bg:color-mix(in srgb,var(--g) 7%,#ebebeb);--key:#fff;--line:#dcdcdc;--ink:#111;--dim:#7a7a7a;
   --disp:#fff;--surf:#fff;--press:#e3e3e3;--soft:color-mix(in srgb,var(--g) 12%,#fff);--err:#c62828}
@@ -184,6 +184,7 @@ body.unitpage{overflow:auto;user-select:text;-webkit-user-select:text;max-width:
 .all td{text-align:end;font-variant-numeric:tabular-nums;word-break:break-all}
 .all tr.here th,.all tr.here td{color:var(--gt);font-weight:600}
 .ulist,.rel{margin:0;padding-left:20px;line-height:1.7}
+.ulist .grp{list-style:none;margin:8px 0 2px -20px;color:var(--gt)}
 .si{margin-left:8px;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--g);color:var(--on);white-space:nowrap}
 .tip{background:var(--soft);border-left:4px solid var(--g);border-radius:4px;padding:10px 12px;margin-top:12px!important}
 .ex{margin:0 0 12px}

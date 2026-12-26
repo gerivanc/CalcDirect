@@ -1,10 +1,10 @@
-# CalcDirect v1.7.0
+# CalcDirect v1.8.0
 
-**Data da versão:** 23 de dezembro de 2026
+**Data da versão:** 26 de dezembro de 2026
 
 Publicado em 	2026/12/13
 
-Última atualização 	2026/12/23
+Última atualização 	2026/12/26
 
 App web 	[CalcDirect](https://calc.gerivan.me/)
 
@@ -26,7 +26,7 @@ Relatar problemas 	[Abrir uma *issue*](https://github.com/gerivanc/CalcDirect/is
 
 ## 📋 Visão geral
 
-O **🧮 CalcDirect** v1.7.0 deixa a **Moeda** mais completa: o teclado ganha as **quatro operações**, e o real e outras 10 moedas passam a seguir também o **Banco Central**. A v1.6 completou o menu da Calculadora do Windows, com o **Programador**, a **Representação gráfica**, o **Cálculo de data** e a **Moeda**. A v1.5 transformou a página de unidades num **conversor completo: 13 grandezas e 160 unidades**, reuniu as **27 cores num card só** e passou a abrir com o tema **Menta**. A v1.4 trouxe a **fórmula de Bhaskara**; a v1.3, a página **Unidades de medida**, e ajusta o modo científico para caber inteiro em celulares como o Galaxy A34 e o A14. Ele continua convidando você a instalar a calculadora direto da página. Além do teclado padrão e do modo científico que funcionam até no modo avião, agora são **27 temas de cores**, claros e escuros, que ficam salvos no aparelho e mudam até a cor da barra do celular.
+O **🧮 CalcDirect** v1.8.0 traz **Força e momento** ao conversor, para estruturas e obras: **kN**, **kN·m**, kgf, tf, tf·m e mais, com a gravidade padrão. A v1.7.0 deixou a **Moeda** mais completa: o teclado ganha as **quatro operações**, e o real e outras 10 moedas passam a seguir também o **Banco Central**. A v1.6 completou o menu da Calculadora do Windows, com o **Programador**, a **Representação gráfica**, o **Cálculo de data** e a **Moeda**. A v1.5 transformou a página de unidades num **conversor completo: 13 grandezas e 160 unidades**, reuniu as **27 cores num card só** e passou a abrir com o tema **Menta**. A v1.4 trouxe a **fórmula de Bhaskara**; a v1.3, a página **Unidades de medida**, e ajusta o modo científico para caber inteiro em celulares como o Galaxy A34 e o A14. Ele continua convidando você a instalar a calculadora direto da página. Além do teclado padrão e do modo científico que funcionam até no modo avião, agora são **27 temas de cores**, claros e escuros, que ficam salvos no aparelho e mudam até a cor da barra do celular.
 
 Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaScript puros no GitHub Pages, com CSP estrita sem `unsafe-inline`, instalável no celular e no computador.
 
@@ -47,7 +47,7 @@ Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaSc
 
 ### Na v1.5
 
-- **Conversor no padrão do Windows** (☰ → seção **Conversor**): Massa, Volume, Pressão, Temperatura, Comprimento, Energia, Tempo, Mol, **Área**, **Velocidade**, **Potência**, **Dados** e **Ângulo**, com 160 unidades. Tem até o que o Windows não tem: alqueire paulista e goiano, xícara e colheres no padrão brasileiro, cavalo-vapor e BTU/h de ar-condicionado.
+- **Conversor no padrão do Windows** (☰ → seção **Conversor**): Massa, Volume, Pressão, Temperatura, Comprimento, Energia, Tempo, Mol, **Área**, **Velocidade**, **Potência**, **Dados**, **Ângulo** e **Força e momento** (kN, kN·m, kgf, tf·m…), com 179 unidades. Tem até o que o Windows não tem: alqueire paulista e goiano, xícara e colheres no padrão brasileiro, cavalo-vapor e BTU/h de ar-condicionado.
 - **Todas as cores num card só**: os 27 temas aparecem de uma vez, sem rolar a tela.
 - **Menta é a cor padrão** de quem abre a CalcDirect pela primeira vez.
 
@@ -79,7 +79,7 @@ Sem cadastro, sem servidor, sem anúncios e sem rastreamento: HTML, CSS e JavaSc
 - **Teclado padrão** com **C**, **( )** inteligente, **%**, **00**, **±**, vírgula decimal e separador de milhar.
 - **Modo científico**: `sin`, `cos`, `tan` e inversas (DEG/RAD), `ln`, `log`, `√`, `x²`, `xʸ`, `n!`, `1/x`, `|x|`, `π`, `e`, `EXP` e `Ans`.
 - **Resultado ao vivo**, **histórico** das últimas 50 contas e **Copiar resultado**.
-- **Conversor de unidades**: 13 grandezas e 160 unidades, com regra de três, o valor em todas as unidades e explicações.
+- **Conversor de unidades**: 14 grandezas e 179 unidades, incluindo força (kN, kgf, tf) e momento (kN·m, tf·m), com regra de três, o valor em todas as unidades e explicações.
 - **Programador**, **Representação gráfica**, **Cálculo de data** e **Moeda**, como na Calculadora do Windows. Na Moeda, o teclado faz as quatro operações.
 - **Fórmula de Bhaskara**: Δ, raízes reais e complexas, passo a passo, gráfico, vértice e histórico.
 - **Offline-first**: funciona sem internet depois da primeira visita.
