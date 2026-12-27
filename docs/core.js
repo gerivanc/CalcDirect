@@ -15,17 +15,65 @@
     return r;
   }
 
+  /** Resto da divisão com o sinal do divisor (−7 mod 3 = 2), como na matemática e no Windows. */
+  function mod(a, b) {
+    if (b === 0) throw 'divisão por zero';
+    let r;
+    if (Number.isInteger(a) && Number.isInteger(b)) r = a % b;
+    else {
+      const q = Number((a / b).toPrecision(14)); // 0,3 mod 0,1 = 0 (e não 0,1 pelo ruído binário)
+      if (Number.isInteger(q)) return 0;
+      r = a - b * Math.trunc(q);
+    }
+    return r !== 0 && (r < 0) !== (b < 0) ? r + b : r + 0;
+  }
+
+  function checkNR(n, r, nome) {
+    if (!Number.isInteger(n) || !Number.isInteger(r) || n < 0 || r < 0) throw nome + ' só para inteiros ≥ 0';
+  }
+  /** Arranjos: n!/(n−r)! */
+  function nPr(n, r) {
+    checkNR(n, r, 'nPr');
+    if (r > n) return 0;
+    let v = 1;
+    for (let i = 0; i < r && v !== Infinity; i++) v *= n - i;
+    return v;
+  }
+  /** Combinações: n!/(r!·(n−r)!) */
+  function nCr(n, r) {
+    checkNR(n, r, 'nCr');
+    if (r > n) return 0;
+    const k = Math.min(r, n - r);
+    let v = 1;
+    for (let i = 1; i <= k && v !== Infinity; i++) v = v * (n - k + i) / i;
+    return v < 9e15 ? Math.round(v) : v;
+  }
+  /** Raiz de índice n. Índice ímpar aceita radicando negativo: 3 ⁿ√ −8 = −2. */
+  function yroot(n, x) {
+    if (n === 0) throw 'índice da raiz não pode ser 0';
+    if (x < 0 && !(Number.isInteger(n) && n % 2 !== 0)) return NaN;
+    const v = Math.sign(x) * Math.pow(Math.abs(x), 1 / n);
+    if (x === 0) return n > 0 ? 0 : Infinity;
+    const near = Math.round(v);
+    return Math.pow(near, n) === x ? near : v; // ⁵√243 = 3 exato
+  }
+
   function makeFns(deg) {
     const rad = x => (deg ? x * Math.PI / 180 : x);
     const dg = x => (deg ? x * 180 / Math.PI : x);
     return {
       sin: x => Math.sin(rad(x)), cos: x => Math.cos(rad(x)), tan: x => Math.tan(rad(x)),
       asin: x => dg(Math.asin(x)), acos: x => dg(Math.acos(x)), atan: x => dg(Math.atan(x)),
-      ln: Math.log, log: Math.log10, '√': Math.sqrt, abs: Math.abs
+      // hiperbólicas não dependem de DEG/RAD
+      sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh, asinh: Math.asinh, acosh: Math.acosh, atanh: Math.atanh,
+      ln: Math.log, log: Math.log10, exp: Math.exp, '√': Math.sqrt, '∛': Math.cbrt, abs: Math.abs
     };
   }
 
-  const FN_NAMES = ['asin', 'acos', 'atan', 'sin', 'cos', 'tan', 'abs', 'log', 'ln', '√'];
+  // nomes mais longos primeiro (asinh antes de asin, sinh antes de sin)
+  const FN_NAMES = ['asinh', 'acosh', 'atanh', 'asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh', 'sin', 'cos', 'tan', 'abs', 'log', 'exp', 'ln', '√', '∛'];
+  // Operações entre dois números escritas por extenso: 17 mod 5, 5 nPr 2, 5 nCr 2, 3 yroot 27 (³√27)
+  const WORDS = ['yroot', 'mod', 'nPr', 'nCr'];
 
   function tokens(s, ans) {
     const t = [];
@@ -46,6 +94,9 @@
         i = j;
         continue;
       }
+      if (c === ' ') { i++; continue; }
+      const w = WORDS.find(k => s.startsWith(k, i));
+      if (w) { t.push({ o: w }); i += w.length; continue; }
       const f = FN_NAMES.find(k => s.startsWith(k, i));
       if (f) { t.push({ f }); i += f.length; continue; }
       if (s.startsWith('Ans', i)) { t.push({ n: ans }); i += 3; continue; }
@@ -89,16 +140,25 @@
       return v;
     }
     function term() {
-      let v = unary();
+      let v = combo();
       for (;;) {
-        if (is('×') || is('÷')) {
-          const o = t[p++].o, r = unary();
+        if (is('mod')) {
+          p++;
+          v = mod(v, combo());
+        } else if (is('×') || is('÷')) {
+          const o = t[p++].o, r = combo();
           if (o === '÷' && r === 0) throw 'divisão por zero';
           v = o === '×' ? v * r : v / r;
         } else if (startsPrimary(peek())) {
-          v *= unary(); // multiplicação implícita: 2π, 3(4)
+          v *= combo(); // multiplicação implícita: 2π, 3(4)
         } else return v;
       }
+    }
+    // nPr e nCr vêm antes de × e ÷: 2 × 5 nCr 2 = 20
+    function combo() {
+      let v = unary();
+      while (is('nPr') || is('nCr')) v = t[p++].o === 'nPr' ? nPr(v, unary()) : nCr(v, unary());
+      return v;
     }
     function unary() {
       if (is('−')) { p++; return -unary(); }
@@ -108,6 +168,7 @@
     function power() {
       const b = postfix();
       if (is('^')) { p++; return Math.pow(b, unary()); }
+      if (is('yroot')) { p++; return yroot(b, unary()); }
       return b;
     }
     function postfix() {
@@ -158,7 +219,7 @@
 
   /** Exibe a expressão interna (ponto decimal) no formato pt-BR. */
   function show(s) {
-    return s.replace(/\d+(\.\d*)?/g, m => {
+    return s.replace(/\s*(mod|nPr|nCr|yroot)\s*/g, (m, w) => ` ${w === 'yroot' ? 'ⁿ√' : w} `).replace(/\d+(\.\d*)?/g, m => {
       const [a, b] = m.split('.');
       const A = a.length > 3 ? a.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : a;
       return b !== undefined ? A + ',' + b : A;

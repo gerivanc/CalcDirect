@@ -21,7 +21,10 @@
     massa: [1, 'kg', 'g'], volume: [1, 'L', 'mL'], pressao: [1, 'atm', 'kPa'], temperatura: [25, 'C', 'F'],
     comprimento: [1, 'km', 'm'], energia: [1, 'kcal', 'kJ'], tempo: [1, 'h', 'min'], mol: [1, 'mol', 'ent'],
     area: [1, 'ha', 'm2'], velocidade: [100, 'kmh', 'ms'], potencia: [1, 'cv', 'W'], dados: [1, 'GB', 'MB'], angulo: [180, 'deg', 'rad'],
-    forca: [1500, 'kN', 'kgf']
+    forca: [1500, 'kN', 'kgf'], aceleracao: [1, 'g0', 'ms2'], 'taxa-dados': [500, 'Mbps', 'MBs'], frequencia: [3600, 'rpm', 'Hz'],
+    densidade: [1, 'gcm3', 'kgm3'], vazao: [10, 'Ls', 'm3h'], consumo: [12.5, 'kmL', 'L100'], viscosidade: [1, 'Pas', 'cP'],
+    corrente: [1, 'A', 'mA'], tensao: [13.8, 'kV', 'V'], resistencia: [4.7, 'kohm', 'ohm'], carga: [5000, 'mAh', 'Ah'],
+    luminosidade: [500, 'lx', 'fc'], concentracao: [0.9, 'pct', 'gL'], radioatividade: [10, 'mCi', 'MBq']
   };
 
   let cat = U.CATS[0];
@@ -47,6 +50,9 @@
       return [...linhas, `${b === 'K' ? 'K' : b} = ${num(r)}`];
     }
     const f = U.convert(c.id, 1, de, para);
+    if (!!U.unit(c, de).inv !== !!U.unit(c, para).inv) { // grandezas inversas: km/L ↔ L/100 km
+      return [`${b} = ${num(f)} ÷ (${a})`, `x = ${num(f)} ÷ ${num(v)}`, `x = ${num(r)} ${b}`];
+    }
     if (f >= 1) {
       return [`1 ${a} ——— ${num(f)} ${b}`, `${num(v)} ${a} ——— x`, `x = ${num(v)} × ${num(f)}`, `x = ${num(r)} ${b}`];
     }
@@ -54,7 +60,7 @@
     return [`1 ${b} ——— ${num(inv)} ${a}`, `x ——— ${num(v)} ${a}`, `x = ${num(v)} ÷ ${num(inv)}`, `x = ${num(r)} ${b}`];
   }
 
-  // Grandezas com dois tipos (força e momento) agrupam as opções; o "para" mostra só o tipo do "de"
+  // Grandezas com mais de um tipo (força e momento, vazão, viscosidade…) agrupam as opções; o "para" mostra só o tipo do "de"
   function fillSelect(sel, chosen, tipo) {
     sel.replaceChildren();
     let grupo = null, alvo = sel;
@@ -73,7 +79,7 @@
     });
   }
 
-  // Mantém o "para" no mesmo tipo do "de" (só muda algo em força e momento)
+  // Mantém o "para" no mesmo tipo do "de" (só muda algo nas grandezas com grupos)
   function syncTo() {
     if (!cat.grupos) return;
     const g = U.unit(cat, $('uFrom').value).g, atual = $('uTo').value;
@@ -103,11 +109,13 @@
       U.mesmoTipo(cat, de).forEach(u => {
         const tr = el('tr');
         if (u.id === de) tr.className = 'here';
-        tr.append(el('th', null, u.nome), el('td', null, tidy(`${num(U.convert(cat.id, v, de, u.id))} ${U.sym(u)}`)));
+        let val = '—'; // 0 km/L não tem inverso em L/100 km
+        try { val = tidy(`${num(U.convert(cat.id, v, de, u.id))} ${U.sym(u)}`); } catch (e) { /* sem valor nesta unidade */ }
+        tr.append(el('th', null, u.nome), el('td', null, val));
         all.append(tr);
       });
     } catch (e) {
-      out.textContent = e === 'abaixo do zero absoluto' ? 'Abaixo do zero absoluto (0 K = −273,15 °C): essa temperatura não existe.' : 'Não foi possível converter.';
+      out.textContent = e === 'abaixo do zero absoluto' ? 'Abaixo do zero absoluto (0 K = −273,15 °C): essa temperatura não existe.' : e === 'sem inverso' ? 'Digite um valor diferente de zero: esta conversão divide por ele.' : 'Não foi possível converter.';
       out.classList.add('err');
       return;
     }
@@ -174,7 +182,7 @@
     if (b && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
 
-  // Abas das 14 grandezas, montadas a partir dos dados
+  // Abas das 28 grandezas, montadas a partir dos dados
   const tabs = $('uCats');
   U.CATS.forEach(c => {
     const b = el('button', 'cat');

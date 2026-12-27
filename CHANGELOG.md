@@ -11,6 +11,32 @@ Todas as mudanças relevantes do 🧮 **CalcDirect** ficam registradas neste arq
 
 ---
 
+## [1.9.0] - 2026-12-27
+
+### Added
+- **13 teclas no modo científico**, que passa de 20 para 33 teclas:
+  - hiperbólicas `sinh`, `cosh`, `tanh` e as inversas `sinh⁻¹`, `cosh⁻¹`, `tanh⁻¹` (não dependem de DEG/RAD);
+  - raiz cúbica `∛` e raiz de índice n `ⁿ√x` (`3 ⁿ√ 27 = 3`; índice ímpar aceita número negativo);
+  - `10ˣ` e `eˣ`;
+  - `mod` (resto com o sinal do divisor: `−7 mod 3 = 2`), `nPr` (arranjos) e `nCr` (combinações).
+- **14 grandezas no conversor**: Aceleração, Taxa de dados, Frequência, Densidade, Vazão, Consumo de combustível, Viscosidade, Corrente elétrica, Tensão elétrica, Resistência elétrica, Carga elétrica, Luminosidade, Concentração e Radioatividade. Conversor: **28 grandezas e 349 unidades** (eram 14 e 179), cada uma com relações, dica e exemplos resolvidos.
+- Conversão entre unidades **inversas**: `12,5 km/L = 8 L/100 km`, com a conta explicada na tela.
+
+### Changed
+- Teclado científico com 7 fileiras. Em telas baixas ele rola, sem espremer as teclas nem cortar o teclado numérico; o visor fica mais compacto nesse modo.
+- Tocar em `10ˣ` depois de um número multiplica: `5` e `10ˣ` viram `5×10^(`.
+
+### Fixed
+- Continuar uma conta a partir de um **resultado negativo** (`3 − 5 =` e depois `+ 3`) dava “símbolo inválido”.
+- `x²` sobre um resultado negativo agora eleva o número inteiro: `(−2)² = 4`.
+- Em telas de 320×568, a tecla **=** ficava fora da tela no modo científico.
+
+### Tests
+- `tests/ui.test.js` (novo): aperta todas as teclas do `index.html` e confere que cada uma tem função.
+- `tests/core.test.js` e `tests/units.test.js`: casos de referência das funções e grandezas novas, recusa de tipos que não se convertem e mesma ordem no menu e nas abas.
+
+---
+
 ## [1.8.0] - 2026-12-26
 
 ### Added

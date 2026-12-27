@@ -1,7 +1,7 @@
 /*
  * CalcDirect — unidades de medida (dados e conversões).
- * Organizado como o roteiro de estudo: 14 grandezas (as 8 do roteiro, as demais da
- * Calculadora do Windows e força e momento, para estruturas), a unidade-padrão do SI de cada uma e as relações usadas na conversão. Funciona no navegador (window.CalcUnits)
+ * Organizado como o roteiro de estudo: 28 grandezas (as 8 do roteiro, as demais da
+ * Calculadora do Windows, força e momento para estruturas, e as de física, engenharia e química), a unidade-padrão do SI de cada uma e as relações usadas na conversão. Funciona no navegador (window.CalcUnits)
  * e no Node (module.exports) para os testes. Não usa eval nem new Function.
  */
 (function (root) {
@@ -10,8 +10,10 @@
   const NA = 6.02214076e23; // constante de Avogadro (valor exato no SI desde 2019)
 
   // f = valor de 1 unidade na unidade-base da grandeza (multiplica para ir à base)
+  // inv = unidade inversa da base (L/100 km × km/L): base = f ÷ valor
   // Fatores exatos sempre que a definição oficial é exata (polegada, libra, galão, caloria termoquímica…).
   const IN = 0.0254, FT = 0.3048, YD = 0.9144, MI = 1609.344, LB = 0.45359237;
+  const QE = 1.602176634e-19; // carga elementar (C, exata no SI desde 2019)
   const G = 9.80665; // gravidade padrão (m/s², exata por definição)
   const GAL_US = 3.785411784, GAL_UK = 4.54609, BTU = 1055.05585262, LBF = 4.4482216152605;
 
@@ -232,6 +234,24 @@
       exemplos: [[100, 'kmh', 'ms'], [20, 'kn', 'kmh']]
     },
     {
+      id: 'aceleracao', nome: 'Aceleração', icone: '🚀', base: 'm/s²',
+      intro: 'A aceleração diz quanto a velocidade muda a cada segundo: o carro que arranca, o elevador que parte, o objeto que cai. A gravidade da Terra, g, também é uma aceleração.',
+      unidades: [
+        { id: 'ms2', nome: 'Metro por segundo ao quadrado', s: 'm/s²', f: 1, si: true },
+        { id: 'cms2', nome: 'Centímetro por segundo ao quadrado (gal)', s: 'cm/s² (Gal)', f: 0.01 },
+        { id: 'mGal', nome: 'Miligal (geofísica)', s: 'mGal', f: 1e-5 },
+        { id: 'g0', nome: 'Gravidade padrão', s: 'g', f: G },
+        { id: 'kmhs', nome: 'Quilômetro por hora por segundo', s: 'km/h/s', f: 1 / 3.6 },
+        { id: 'kmh2', nome: 'Quilômetro por hora ao quadrado', s: 'km/h²', f: 1 / 12960 },
+        { id: 'fts2', nome: 'Pé por segundo ao quadrado', s: 'ft/s²', f: FT },
+        { id: 'ins2', nome: 'Polegada por segundo ao quadrado', s: 'in/s²', f: IN },
+        { id: 'mphs', nome: 'Milha por hora por segundo', s: 'mph/s', f: MI / 3600 }
+      ],
+      relacoes: ['1 g = 9,80665 m/s²', '1 m/s² = 100 cm/s²', '1 m/s² = 3,6 km/h/s', '1 Gal = 1.000 mGal', '1 ft/s² = 0,3048 m/s²'],
+      dica: 'Um carro que vai de 0 a 100 km/h em 10 s acelera em média 10 km/h por segundo, ou 2,78 m/s²: quase 0,3 g.',
+      exemplos: [[1, 'g0', 'ms2'], [10, 'kmhs', 'ms2']]
+    },
+    {
       id: 'potencia', nome: 'Potência', icone: '⚡', base: 'W',
       intro: 'A potência mede quanta energia é usada a cada segundo: a lâmpada (W), o chuveiro (kW), o motor do carro (cv) e o ar-condicionado (BTU/h).',
       unidades: [
@@ -255,6 +275,31 @@
       relacoes: ['1 byte = 8 bits', '1 nibble = 4 bits', '1 KB = 1.000 bytes', '1 KiB = 1.024 bytes', '1 GB = 1.000 MB', '1 GiB = 1.024 MiB'],
       dica: 'Velocidade de internet vem em bits (Mbit/s, o “mega” do plano) e arquivos em bytes: divida por 8. Um plano de 300 Mbit/s baixa até 37,5 MB por segundo.',
       exemplos: [[300, 'Mbit', 'MB'], [1, 'TB', 'GiB']]
+    },
+    {
+      id: 'taxa-dados', nome: 'Taxa de dados', icone: '📶', base: 'bit/s', semSI: true,
+      intro: 'A taxa de dados mede a velocidade da internet, do Wi-Fi ou do pen drive: quantos dados passam por segundo. O plano é vendido em bits por segundo (Mbit/s, o “mega”) e o download aparece em bytes por segundo (MB/s).',
+      unidades: [
+        { id: 'bps', nome: 'Bit por segundo', s: 'bit/s', f: 1 },
+        { id: 'kbps', nome: 'Quilobit por segundo', s: 'kbit/s', f: 1e3 },
+        { id: 'Mbps', nome: 'Megabit por segundo', s: 'Mbit/s', f: 1e6 },
+        { id: 'Gbps', nome: 'Gigabit por segundo', s: 'Gbit/s', f: 1e9 },
+        { id: 'Tbps', nome: 'Terabit por segundo', s: 'Tbit/s', f: 1e12 },
+        { id: 'Bs', nome: 'Byte por segundo', s: 'B/s', f: 8 },
+        { id: 'KBs', nome: 'Quilobyte por segundo', s: 'KB/s', f: 8e3 },
+        { id: 'MBs', nome: 'Megabyte por segundo', s: 'MB/s', f: 8e6 },
+        { id: 'GBs', nome: 'Gigabyte por segundo', s: 'GB/s', f: 8e9 },
+        { id: 'TBs', nome: 'Terabyte por segundo', s: 'TB/s', f: 8e12 },
+        { id: 'Kibps', nome: 'Kibibit por segundo', s: 'Kibit/s', f: 1024 },
+        { id: 'Mibps', nome: 'Mebibit por segundo', s: 'Mibit/s', f: 1048576 },
+        { id: 'Gibps', nome: 'Gibibit por segundo', s: 'Gibit/s', f: 1073741824 },
+        { id: 'KiBs', nome: 'Kibibyte por segundo', s: 'KiB/s', f: 8192 },
+        { id: 'MiBs', nome: 'Mebibyte por segundo', s: 'MiB/s', f: 8388608 },
+        { id: 'GiBs', nome: 'Gibibyte por segundo', s: 'GiB/s', f: 8589934592 }
+      ],
+      relacoes: ['1 B/s = 8 bit/s', '1 MB/s = 8 Mbit/s', '1 Gbit/s = 1.000 Mbit/s', '1 MiB/s = 1.024 KiB/s', '100 Mbit/s = 12,5 MB/s'],
+      dica: 'Para saber a velocidade de download em MB/s, divida os “megas” do plano por 8: 500 Mbit/s dão até 62,5 MB/s.',
+      exemplos: [[500, 'Mbps', 'MBs'], [1, 'Gbps', 'MBs']]
     },
     {
       id: 'angulo', nome: 'Ângulo', icone: '🧭', base: 'rad',
@@ -298,6 +343,259 @@
       relacoes: ['1 kN = 1.000 N', '1 kgf = 9,80665 N', '1 kN ≈ 101,97 kgf', '1 tf = 1.000 kgf ≈ 9,81 kN', '1 kN·m = 1.000 N·m = 100 kN·cm', '1 tf·m ≈ 9,81 kN·m', '1 kN·m ≈ 101,97 kgf·m'],
       dica: 'Conta rápida de obra: 1 kN pesa quase 100 kg (101,97 kgf) e 1 tf é quase 10 kN. O momento é a força vezes o braço: 10 kN na ponta de um balanço de 2 m dão 20 kN·m no engaste.',
       exemplos: [[1500, 'kN', 'kgf'], [20, 'kNm', 'tfm'], [5, 'tf', 'kN']]
+    },
+    {
+      id: 'frequencia', nome: 'Frequência', icone: '〰️', base: 'Hz',
+      intro: 'A frequência conta quantas vezes algo se repete por segundo: a onda do rádio, a rede elétrica (60 Hz no Brasil), o processador (GHz), o motor (rpm) e o coração (bpm).',
+      unidades: [
+        { id: 'Hz', nome: 'Hertz', s: 'Hz', f: 1, si: true },
+        { id: 'mHz', nome: 'Mili-hertz', s: 'mHz', f: 1e-3 },
+        { id: 'kHz', nome: 'Quilo-hertz', s: 'kHz', f: 1e3 },
+        { id: 'MHz', nome: 'Mega-hertz', s: 'MHz', f: 1e6 },
+        { id: 'GHz', nome: 'Giga-hertz', s: 'GHz', f: 1e9 },
+        { id: 'THz', nome: 'Tera-hertz', s: 'THz', f: 1e12 },
+        { id: 'rpm', nome: 'Rotação por minuto', s: 'rpm', f: 1 / 60 },
+        { id: 'rps', nome: 'Rotação por segundo', s: 'rps', f: 1 },
+        { id: 'bpm', nome: 'Batimento por minuto', s: 'bpm', f: 1 / 60 },
+        { id: 'rads', nome: 'Radiano por segundo (velocidade angular)', s: 'rad/s', f: 1 / (2 * Math.PI) },
+        { id: 'grs', nome: 'Grau por segundo (velocidade angular)', s: '°/s', f: 1 / 360 }
+      ],
+      relacoes: ['1 Hz = 1 ciclo por segundo', '1 Hz = 60 rpm', '1 kHz = 1.000 Hz', '1 GHz = 1.000 MHz', '1 rps = 2π rad/s'],
+      dica: 'De rpm para Hz, divida por 60. Um motor de 2 polos na rede de 60 Hz gira a cerca de 3.600 rpm.',
+      exemplos: [[3600, 'rpm', 'Hz'], [60, 'Hz', 'rads']]
+    },
+    {
+      id: 'densidade', nome: 'Densidade', icone: '🧱', base: 'kg/m³',
+      intro: 'A densidade diz quanta massa cabe em um volume. É por ela que o gelo flutua e o ferro afunda, e é com ela que se calcula o peso do concreto e do aço de uma obra.',
+      unidades: [
+        { id: 'kgm3', nome: 'Quilograma por metro cúbico', s: 'kg/m³', f: 1, si: true },
+        { id: 'tm3', nome: 'Tonelada por metro cúbico', s: 't/m³', f: 1000 },
+        { id: 'gcm3', nome: 'Grama por centímetro cúbico', s: 'g/cm³', f: 1000 },
+        { id: 'gmL', nome: 'Grama por mililitro', s: 'g/mL', f: 1000 },
+        { id: 'kgL', nome: 'Quilograma por litro', s: 'kg/L', f: 1000 },
+        { id: 'gL', nome: 'Grama por litro', s: 'g/L', f: 1 },
+        { id: 'mgcm3', nome: 'Miligrama por centímetro cúbico', s: 'mg/cm³', f: 1 },
+        { id: 'lbft3', nome: 'Libra por pé cúbico', s: 'lb/ft³', f: LB / Math.pow(FT, 3) },
+        { id: 'lbin3', nome: 'Libra por polegada cúbica', s: 'lb/in³', f: LB / Math.pow(IN, 3) },
+        { id: 'lbgal', nome: 'Libra por galão (EUA)', s: 'lb/gal (EUA)', f: LB / (GAL_US / 1000) },
+        { id: 'ozin3', nome: 'Onça por polegada cúbica', s: 'oz/in³', f: LB / 16 / Math.pow(IN, 3) }
+      ],
+      relacoes: ['1 g/cm³ = 1.000 kg/m³', '1 g/cm³ = 1 kg/L = 1 t/m³', '1 g/L = 1 kg/m³', '1 lb/ft³ ≈ 16,02 kg/m³'],
+      dica: 'Valores de referência: água 1.000 kg/m³, concreto armado 2.500 kg/m³, aço 7.850 kg/m³. Massa = densidade × volume.',
+      exemplos: [[2500, 'kgm3', 'tm3'], [7.85, 'gcm3', 'kgm3']]
+    },
+    {
+      id: 'vazao', nome: 'Vazão', icone: '🚰', base: 'm³/s', grupos: { V: 'Vazão em volume', M: 'Vazão em massa' },
+      intro: 'A vazão mede quanto passa por um lugar em certo tempo: a água da torneira, a bomba da piscina, o soro da veia. Pode ser em volume (L/min, m³/h) ou em massa (kg/s, t/h). Um tipo só vira o outro quando se conhece a densidade, por isso aqui eles não se misturam.',
+      unidades: [
+        { id: 'm3s', nome: 'Metro cúbico por segundo', s: 'm³/s', g: 'V', f: 1, si: true },
+        { id: 'm3min', nome: 'Metro cúbico por minuto', s: 'm³/min', g: 'V', f: 1 / 60 },
+        { id: 'm3h', nome: 'Metro cúbico por hora', s: 'm³/h', g: 'V', f: 1 / 3600 },
+        { id: 'm3d', nome: 'Metro cúbico por dia', s: 'm³/dia', g: 'V', f: 1 / 86400 },
+        { id: 'Ls', nome: 'Litro por segundo', s: 'L/s', g: 'V', f: 1e-3 },
+        { id: 'Lmin', nome: 'Litro por minuto', s: 'L/min', g: 'V', f: 1e-3 / 60 },
+        { id: 'Lh', nome: 'Litro por hora', s: 'L/h', g: 'V', f: 1e-3 / 3600 },
+        { id: 'mLs', nome: 'Mililitro por segundo', s: 'mL/s', g: 'V', f: 1e-6 },
+        { id: 'mLmin', nome: 'Mililitro por minuto', s: 'mL/min', g: 'V', f: 1e-6 / 60 },
+        { id: 'mLh', nome: 'Mililitro por hora', s: 'mL/h', g: 'V', f: 1e-6 / 3600 },
+        { id: 'gpmUS', nome: 'Galão por minuto (EUA)', s: 'gal/min (EUA)', g: 'V', f: GAL_US / 60000 },
+        { id: 'gpmUK', nome: 'Galão por minuto (RU)', s: 'gal/min (RU)', g: 'V', f: GAL_UK / 60000 },
+        { id: 'ft3s', nome: 'Pé cúbico por segundo', s: 'ft³/s', g: 'V', f: Math.pow(FT, 3) },
+        { id: 'cfm', nome: 'Pé cúbico por minuto (CFM)', s: 'ft³/min (CFM)', g: 'V', f: Math.pow(FT, 3) / 60 },
+        { id: 'bbld', nome: 'Barril de petróleo por dia', s: 'bbl/dia', g: 'V', f: 42 * GAL_US / 1000 / 86400 },
+        { id: 'kgs', nome: 'Quilograma por segundo', s: 'kg/s', g: 'M', f: 1, si: true },
+        { id: 'gs', nome: 'Grama por segundo', s: 'g/s', g: 'M', f: 1e-3 },
+        { id: 'kgmin', nome: 'Quilograma por minuto', s: 'kg/min', g: 'M', f: 1 / 60 },
+        { id: 'kgh', nome: 'Quilograma por hora', s: 'kg/h', g: 'M', f: 1 / 3600 },
+        { id: 'th', nome: 'Tonelada por hora', s: 't/h', g: 'M', f: 1 / 3.6 },
+        { id: 'lbs', nome: 'Libra por segundo', s: 'lb/s', g: 'M', f: LB },
+        { id: 'lbh', nome: 'Libra por hora', s: 'lb/h', g: 'M', f: LB / 3600 }
+      ],
+      relacoes: ['1 m³/s = 1.000 L/s', '1 L/s = 3,6 m³/h', '1 L/s = 60 L/min', '1 m³/h ≈ 16,67 L/min', '1 kg/s = 3,6 t/h'],
+      dica: 'De L/s para m³/h, multiplique por 3,6. Uma torneira de 6 L/min enche um balde de 12 L em 2 minutos.',
+      exemplos: [[10, 'Ls', 'm3h'], [1, 'm3h', 'Lmin'], [36, 'th', 'kgs']]
+    },
+    {
+      id: 'consumo', nome: 'Consumo de combustível', icone: '⛽', base: 'km/L', semSI: true,
+      intro: 'O consumo compara a distância rodada com o combustível gasto. No Brasil usamos km/L (quanto maior, melhor); na Europa, L/100 km (quanto menor, melhor); nos EUA e no Reino Unido, milhas por galão, com galões de tamanhos diferentes.',
+      unidades: [
+        { id: 'kmL', nome: 'Quilômetro por litro', s: 'km/L', f: 1 },
+        { id: 'L100', nome: 'Litro por 100 km', s: 'L/100 km', f: 100, inv: true },
+        { id: 'Lkm', nome: 'Litro por quilômetro', s: 'L/km', f: 1, inv: true },
+        { id: 'mpgUS', nome: 'Milha por galão (EUA)', s: 'mpg (EUA)', f: MI / 1000 / GAL_US },
+        { id: 'mpgUK', nome: 'Milha por galão (RU)', s: 'mpg (RU)', f: MI / 1000 / GAL_UK },
+        { id: 'miL', nome: 'Milha por litro', s: 'mi/L', f: MI / 1000 },
+        { id: 'gal100', nome: 'Galão (EUA) por 100 milhas', s: 'gal/100 mi (EUA)', f: MI / 10 / GAL_US, inv: true }
+      ],
+      relacoes: ['L/100 km = 100 ÷ km/L', '10 km/L = 10 L/100 km', '20 km/L = 5 L/100 km', '1 mpg (EUA) ≈ 0,4251 km/L', '1 mpg (RU) ≈ 0,354 km/L'],
+      dica: 'km/L e L/100 km são inversos: divida 100 pelo valor que você tem para achar o outro. Dobrar os km/L corta os litros pela metade.',
+      exemplos: [[12.5, 'kmL', 'L100'], [30, 'mpgUS', 'kmL'], [8, 'L100', 'kmL']]
+    },
+    {
+      id: 'viscosidade', nome: 'Viscosidade', icone: '🛢️', base: 'Pa·s', grupos: { D: 'Viscosidade dinâmica', C: 'Viscosidade cinemática' },
+      intro: 'A viscosidade é a resistência de um líquido a escorrer: o mel tem muita, a água tem pouca. A dinâmica mede a força para mover o líquido; a cinemática é a dinâmica dividida pela densidade, e é a que aparece no óleo do motor (cSt). Um tipo não vira o outro sem a densidade.',
+      unidades: [
+        { id: 'Pas', nome: 'Pascal-segundo', s: 'Pa·s', g: 'D', f: 1, si: true },
+        { id: 'mPas', nome: 'Milipascal-segundo', s: 'mPa·s', g: 'D', f: 1e-3 },
+        { id: 'P', nome: 'Poise', s: 'P', g: 'D', f: 0.1 },
+        { id: 'cP', nome: 'Centipoise', s: 'cP', g: 'D', f: 1e-3 },
+        { id: 'kgfsm2', nome: 'Quilograma-força-segundo por m²', s: 'kgf·s/m²', g: 'D', f: G },
+        { id: 'lbfts', nome: 'Libra por pé-segundo', s: 'lb/(ft·s)', g: 'D', f: LB / FT },
+        { id: 'lbfsft2', nome: 'Libra-força-segundo por pé²', s: 'lbf·s/ft²', g: 'D', f: LBF / (FT * FT) },
+        { id: 'm2s', nome: 'Metro quadrado por segundo', s: 'm²/s', g: 'C', f: 1, si: true },
+        { id: 'mm2s', nome: 'Milímetro quadrado por segundo', s: 'mm²/s', g: 'C', f: 1e-6 },
+        { id: 'St', nome: 'Stokes', s: 'St', g: 'C', f: 1e-4 },
+        { id: 'cSt', nome: 'Centistokes', s: 'cSt', g: 'C', f: 1e-6 },
+        { id: 'ft2s', nome: 'Pé quadrado por segundo', s: 'ft²/s', g: 'C', f: FT * FT }
+      ],
+      relacoes: ['1 Pa·s = 1.000 cP', '1 P = 100 cP', '1 cP = 1 mPa·s', '1 St = 100 cSt', '1 cSt = 1 mm²/s'],
+      dica: 'A água a 20 °C tem cerca de 1 cP (1 mPa·s). Para passar de cP a cSt, divida pela densidade em g/cm³.',
+      exemplos: [[1500, 'cP', 'Pas'], [100, 'cSt', 'm2s']]
+    },
+    {
+      id: 'corrente', nome: 'Corrente elétrica', icone: '🔌', base: 'A',
+      intro: 'A corrente mede quanta carga elétrica passa pelo fio a cada segundo. É ela que define a grossura do fio e o disjuntor: o chuveiro puxa dezenas de ampères; o LED, alguns miliampères.',
+      unidades: [
+        { id: 'A', nome: 'Ampère', s: 'A', f: 1, si: true },
+        { id: 'MA', nome: 'Mega-ampère', s: 'MA', f: 1e6 },
+        { id: 'kA', nome: 'Quiloampère', s: 'kA', f: 1e3 },
+        { id: 'mA', nome: 'Miliampère', s: 'mA', f: 1e-3 },
+        { id: 'uA', nome: 'Microampère', s: 'µA', f: 1e-6 },
+        { id: 'nA', nome: 'Nanoampère', s: 'nA', f: 1e-9 },
+        { id: 'pA', nome: 'Picoampère', s: 'pA', f: 1e-12 },
+        { id: 'abA', nome: 'Abampère (biot, CGS)', s: 'abA', f: 10 },
+        { id: 'statA', nome: 'Statampère (CGS)', s: 'statA', f: 1 / 2997924580 }
+      ],
+      relacoes: ['1 A = 1.000 mA', '1 mA = 1.000 µA', '1 kA = 1.000 A', '1 A = 1 C/s'],
+      dica: 'Corrente = potência ÷ tensão: um chuveiro de 5.500 W em 220 V puxa 25 A. Instalações elétricas devem ser feitas por profissional.',
+      exemplos: [[0.25, 'A', 'mA'], [25, 'kA', 'A']]
+    },
+    {
+      id: 'tensao', nome: 'Tensão elétrica', icone: '🔋', base: 'V',
+      intro: 'A tensão (a “voltagem”) é o que empurra a corrente pelo circuito. A pilha tem 1,5 V, a tomada tem 127 V ou 220 V e a linha de transmissão chega a centenas de quilovolts.',
+      unidades: [
+        { id: 'V', nome: 'Volt', s: 'V', f: 1, si: true },
+        { id: 'MV', nome: 'Megavolt', s: 'MV', f: 1e6 },
+        { id: 'kV', nome: 'Quilovolt', s: 'kV', f: 1e3 },
+        { id: 'mV', nome: 'Milivolt', s: 'mV', f: 1e-3 },
+        { id: 'uV', nome: 'Microvolt', s: 'µV', f: 1e-6 },
+        { id: 'nV', nome: 'Nanovolt', s: 'nV', f: 1e-9 },
+        { id: 'abV', nome: 'Abvolt (CGS)', s: 'abV', f: 1e-8 },
+        { id: 'statV', nome: 'Statvolt (CGS)', s: 'statV', f: 299.792458 }
+      ],
+      relacoes: ['1 kV = 1.000 V', '1 V = 1.000 mV', '1 mV = 1.000 µV', '1 V = 1 J/C'],
+      dica: 'Lei de Ohm: tensão = resistência × corrente (V = R × I).',
+      exemplos: [[13.8, 'kV', 'V'], [1.5, 'V', 'mV']]
+    },
+    {
+      id: 'resistencia', nome: 'Resistência elétrica', icone: 'Ω', base: 'Ω',
+      intro: 'A resistência diz o quanto um material dificulta a passagem da corrente. O fio de cobre tem quase nada; o resistor da placa tem de poucos ohms a milhões; o isolante, bilhões.',
+      unidades: [
+        { id: 'ohm', nome: 'Ohm', s: 'Ω', f: 1, si: true },
+        { id: 'uohm', nome: 'Micro-ohm', s: 'µΩ', f: 1e-6 },
+        { id: 'mohm', nome: 'Miliohm', s: 'mΩ', f: 1e-3 },
+        { id: 'kohm', nome: 'Quilo-ohm', s: 'kΩ', f: 1e3 },
+        { id: 'Mohm', nome: 'Megaohm', s: 'MΩ', f: 1e6 },
+        { id: 'Gohm', nome: 'Gigaohm', s: 'GΩ', f: 1e9 },
+        { id: 'abohm', nome: 'Abohm (CGS)', s: 'abΩ', f: 1e-9 }
+      ],
+      relacoes: ['1 kΩ = 1.000 Ω', '1 MΩ = 1.000 kΩ', '1 Ω = 1.000 mΩ', '1 Ω = 1 V/A'],
+      dica: 'Lei de Ohm: resistência = tensão ÷ corrente. No esquema eletrônico, “4k7” quer dizer 4,7 kΩ.',
+      exemplos: [[4.7, 'kohm', 'ohm'], [2.2, 'Mohm', 'kohm']]
+    },
+    {
+      id: 'carga', nome: 'Carga elétrica', icone: '🧲', base: 'C',
+      intro: 'A carga é a quantidade de eletricidade. Na bateria do celular ela aparece em miliampère-hora (mAh); na bateria do carro, em ampère-hora (Ah); na física, em coulombs.',
+      unidades: [
+        { id: 'C', nome: 'Coulomb', s: 'C', f: 1, si: true },
+        { id: 'mC', nome: 'Milicoulomb', s: 'mC', f: 1e-3 },
+        { id: 'uC', nome: 'Microcoulomb', s: 'µC', f: 1e-6 },
+        { id: 'nC', nome: 'Nanocoulomb', s: 'nC', f: 1e-9 },
+        { id: 'pC', nome: 'Picocoulomb', s: 'pC', f: 1e-12 },
+        { id: 'kC', nome: 'Quilocoulomb', s: 'kC', f: 1e3 },
+        { id: 'Ah', nome: 'Ampère-hora', s: 'Ah', f: 3600 },
+        { id: 'mAh', nome: 'Miliampère-hora', s: 'mAh', f: 3.6 },
+        { id: 'e', nome: 'Carga elementar (do elétron)', s: 'e', f: QE },
+        { id: 'Fd', nome: 'Faraday (1 mol de elétrons)', s: 'F (faraday)', f: QE * NA },
+        { id: 'abC', nome: 'Abcoulomb (CGS)', s: 'abC', f: 10 },
+        { id: 'statC', nome: 'Statcoulomb (franklin, CGS)', s: 'statC', f: 1 / 2997924580 }
+      ],
+      relacoes: ['1 Ah = 3.600 C', '1 Ah = 1.000 mAh', '1 C = 1 A × 1 s', '1 e = 1,602176634 × 10⁻¹⁹ C'],
+      dica: 'Uma bateria de 5.000 mAh entrega 5 A por 1 hora ou 0,5 A por 10 horas. Para comparar a energia, multiplique pela tensão.',
+      exemplos: [[5000, 'mAh', 'Ah'], [60, 'Ah', 'C']]
+    },
+    {
+      id: 'luminosidade', nome: 'Luminosidade', icone: '💡', base: 'lx', grupos: { I: 'Iluminância (luz que chega)', L: 'Luminância (brilho que sai)' },
+      intro: 'A iluminância (lux) é a luz que chega a uma superfície, como a mesa de estudo: 1 lux é 1 lúmen por metro quadrado. A luminância (cd/m², ou nit) é o brilho que sai de uma superfície, como a tela do celular. São medidas diferentes e não se convertem entre si.',
+      unidades: [
+        { id: 'lx', nome: 'Lux', s: 'lx', g: 'I', f: 1, si: true },
+        { id: 'klx', nome: 'Quilolux', s: 'klx', g: 'I', f: 1e3 },
+        { id: 'fc', nome: 'Pé-vela (lúmen por pé²)', s: 'fc', g: 'I', f: 1 / (FT * FT) },
+        { id: 'ph', nome: 'Phot (CGS)', s: 'ph', g: 'I', f: 1e4 },
+        { id: 'cdm2', nome: 'Candela por metro quadrado', s: 'cd/m²', g: 'L', f: 1, si: true },
+        { id: 'nit', nome: 'Nit', s: 'nit', g: 'L', f: 1 },
+        { id: 'kcdm2', nome: 'Quilocandela por metro quadrado', s: 'kcd/m²', g: 'L', f: 1e3 },
+        { id: 'sb', nome: 'Stilb (CGS)', s: 'sb', g: 'L', f: 1e4 },
+        { id: 'fL', nome: 'Pé-lambert', s: 'fL', g: 'L', f: 1 / (Math.PI * FT * FT) },
+        { id: 'La', nome: 'Lambert (CGS)', s: 'La', g: 'L', f: 1e4 / Math.PI }
+      ],
+      relacoes: ['1 lx = 1 lm/m²', '1 fc ≈ 10,764 lx', '1 nit = 1 cd/m²', '1 fL ≈ 3,426 cd/m²'],
+      dica: 'Ordem de grandeza: noite de lua cheia, menos de 1 lx; escritório, cerca de 500 lx; sol direto, perto de 100.000 lx.',
+      exemplos: [[500, 'lx', 'fc'], [1000, 'nit', 'fL']]
+    },
+    {
+      id: 'concentracao', nome: 'Concentração', icone: '🧫', base: 'g/L', grupos: { M: 'Concentração em massa', Q: 'Concentração em quantidade de matéria' },
+      intro: 'A concentração diz quanto de uma substância há em uma solução. Pode ser em massa (g/L, mg/dL) ou em quantidade de matéria (mol/L). Passar de uma para a outra exige a massa molar da substância, por isso aqui os dois tipos não se misturam.',
+      unidades: [
+        { id: 'kgm3', nome: 'Quilograma por metro cúbico', s: 'kg/m³', g: 'M', f: 1, si: true },
+        { id: 'gL', nome: 'Grama por litro', s: 'g/L', g: 'M', f: 1 },
+        { id: 'mgL', nome: 'Miligrama por litro', s: 'mg/L', g: 'M', f: 1e-3 },
+        { id: 'ugL', nome: 'Micrograma por litro', s: 'µg/L', g: 'M', f: 1e-6 },
+        { id: 'gmL', nome: 'Grama por mililitro', s: 'g/mL', g: 'M', f: 1e3 },
+        { id: 'mgmL', nome: 'Miligrama por mililitro', s: 'mg/mL', g: 'M', f: 1 },
+        { id: 'ugmL', nome: 'Micrograma por mililitro', s: 'µg/mL', g: 'M', f: 1e-3 },
+        { id: 'ngmL', nome: 'Nanograma por mililitro', s: 'ng/mL', g: 'M', f: 1e-6 },
+        { id: 'gdL', nome: 'Grama por decilitro', s: 'g/dL', g: 'M', f: 10 },
+        { id: 'mgdL', nome: 'Miligrama por decilitro', s: 'mg/dL', g: 'M', f: 0.01 },
+        { id: 'pct', nome: 'Porcentagem massa/volume (g em 100 mL)', s: '% (m/v)', g: 'M', f: 10 },
+        { id: 'ppm', nome: 'Parte por milhão (em água, 1 mg/L)', s: 'ppm (água)', g: 'M', f: 1e-3 },
+        { id: 'ppb', nome: 'Parte por bilhão (em água, 1 µg/L)', s: 'ppb (água)', g: 'M', f: 1e-6 },
+        { id: 'molm3', nome: 'Mol por metro cúbico', s: 'mol/m³', g: 'Q', f: 1, si: true },
+        { id: 'molL', nome: 'Mol por litro (molar)', s: 'mol/L', g: 'Q', f: 1e3 },
+        { id: 'mmolL', nome: 'Milimol por litro', s: 'mmol/L', g: 'Q', f: 1 },
+        { id: 'umolL', nome: 'Micromol por litro', s: 'µmol/L', g: 'Q', f: 1e-3 },
+        { id: 'nmolL', nome: 'Nanomol por litro', s: 'nmol/L', g: 'Q', f: 1e-6 }
+      ],
+      relacoes: ['1 g/L = 1 mg/mL', '1 g/dL = 10 g/L', '1 mg/dL = 10 mg/L', '1% (m/v) = 10 g/L', '1 mol/L = 1.000 mmol/L', '1 ppm em água ≈ 1 mg/L'],
+      dica: 'Soro fisiológico a 0,9% tem 9 g de sal por litro. Para passar de g/L a mol/L, divida pela massa molar (sal de cozinha: 58,44 g/mol). Página de estudo: não use para calcular dose de remédio.',
+      exemplos: [[0.9, 'pct', 'gL'], [100, 'mgdL', 'gL'], [0.5, 'molL', 'mmolL']]
+    },
+    {
+      id: 'radioatividade', nome: 'Radioatividade', icone: '☢️', base: 'Bq', grupos: { A: 'Atividade', D: 'Dose absorvida', E: 'Dose equivalente' },
+      intro: 'A atividade conta quantos átomos se desintegram por segundo. A dose absorvida é a energia que a radiação deixa no corpo. A dose equivalente leva em conta o efeito biológico do tipo de radiação. São três medidas diferentes, e uma não se converte na outra.',
+      unidades: [
+        { id: 'Bq', nome: 'Becquerel', s: 'Bq', g: 'A', f: 1, si: true },
+        { id: 'kBq', nome: 'Quilobecquerel', s: 'kBq', g: 'A', f: 1e3 },
+        { id: 'MBq', nome: 'Megabecquerel', s: 'MBq', g: 'A', f: 1e6 },
+        { id: 'GBq', nome: 'Gigabecquerel', s: 'GBq', g: 'A', f: 1e9 },
+        { id: 'TBq', nome: 'Terabecquerel', s: 'TBq', g: 'A', f: 1e12 },
+        { id: 'Ci', nome: 'Curie', s: 'Ci', g: 'A', f: 3.7e10 },
+        { id: 'mCi', nome: 'Milicurie', s: 'mCi', g: 'A', f: 3.7e7 },
+        { id: 'uCi', nome: 'Microcurie', s: 'µCi', g: 'A', f: 3.7e4 },
+        { id: 'dpm', nome: 'Desintegração por minuto', s: 'dpm', g: 'A', f: 1 / 60 },
+        { id: 'Gy', nome: 'Gray', s: 'Gy', g: 'D', f: 1, si: true },
+        { id: 'mGy', nome: 'Miligray', s: 'mGy', g: 'D', f: 1e-3 },
+        { id: 'uGy', nome: 'Microgray', s: 'µGy', g: 'D', f: 1e-6 },
+        { id: 'rd', nome: 'Rad (dose absorvida)', s: 'rad', g: 'D', f: 0.01 },
+        { id: 'Sv', nome: 'Sievert', s: 'Sv', g: 'E', f: 1, si: true },
+        { id: 'mSv', nome: 'Milisievert', s: 'mSv', g: 'E', f: 1e-3 },
+        { id: 'uSv', nome: 'Microsievert', s: 'µSv', g: 'E', f: 1e-6 },
+        { id: 'rem', nome: 'Rem', s: 'rem', g: 'E', f: 0.01 },
+        { id: 'mrem', nome: 'Milirem', s: 'mrem', g: 'E', f: 1e-5 }
+      ],
+      relacoes: ['1 Ci = 3,7 × 10¹⁰ Bq', '1 mCi = 37 MBq', '1 Gy = 100 rad', '1 Sv = 100 rem', '1 mSv = 1.000 µSv'],
+      dica: 'Ordem de grandeza: a radiação natural soma cerca de 2,4 mSv por ano, na média mundial (UNSCEAR). Página de estudo: não use para decisões de saúde ou de proteção radiológica.',
+      exemplos: [[10, 'mCi', 'MBq'], [2.4, 'mSv', 'mrem']]
     }
   ];
 
@@ -325,6 +623,11 @@
       if (k < -1e-9) throw 'abaixo do zero absoluto';
       return fromK[para](k);
     }
+    if (!!ud.inv !== !!up.inv) { // km/L ↔ L/100 km: um é o inverso do outro
+      if (v === 0) throw 'sem inverso';
+      return Number((ud.inv ? ud.f / v / up.f : up.f / (v * ud.f)).toPrecision(15));
+    }
+    if (ud.inv) return Number((v * up.f / ud.f).toPrecision(15));
     // limpa o ruído do ponto flutuante (ex.: 0,30000000000000004)
     return Number((v * unit(cat, de).f / unit(cat, para).f).toPrecision(15));
   }

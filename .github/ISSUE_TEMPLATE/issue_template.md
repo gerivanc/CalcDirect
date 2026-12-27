@@ -13,7 +13,7 @@ Obrigado por contribuir com o **CalcDirect**! Preencha as seções abaixo para e
 
 ## 📌 Descrição
 Explique a sugestão ou o problema. Por exemplo:
-- "Adicionar as funções `sinh`, `cosh` e `tanh` no modo científico."
+- "Adicionar uma grandeza nova ao conversor de unidades."
 - "Criar um tema **Sépia** para leitura noturna."
 - "Mostrar o histórico agrupado por dia."
 

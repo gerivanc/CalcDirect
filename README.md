@@ -89,11 +89,15 @@ O CalcDirect corta esse caminho:
 
 - `sin`, `cos`, `tan` e as inversas, em **graus (DEG)** ou **radianos (RAD)**.
 - `ln`, `log`, `√`, `x²`, `xʸ`, `n!`, `1/x`, `|x|`, `π`, `e`, notação **EXP** e **Ans** (último resultado).
+- **Hiperbólicas** `sinh`, `cosh`, `tanh` e as inversas; **raiz cúbica** `∛` e **raiz de qualquer índice** `ⁿ√x`; `10ˣ` e `eˣ`.
+- **Resto da divisão** (`mod`), **arranjos** (`nPr`) e **combinações** (`nCr`).
+- Teclas de dois números: digite o primeiro, toque na tecla e digite o segundo. `5 nPr 2` = `20`; `60 nCr 6` = `50.063.860`; `17 mod 5` = `2`; `3 ⁿ√ 27` = `3`.
 - **Multiplicação implícita**: `2π` e `3(4+1)` funcionam como no papel.
 
 **Conversor de unidades** (☰ → seção **Conversor**, no padrão da Calculadora do Windows)
 
-- **14 grandezas e 179 unidades**: massa, volume, pressão, temperatura, comprimento, energia na forma de calor, tempo, mol (quantidade de matéria), área, velocidade, potência, dados, ângulo e **força e momento**.
+- **28 grandezas e 349 unidades**: massa, volume, pressão, temperatura, comprimento, energia na forma de calor, tempo, mol (quantidade de matéria), área, velocidade, **aceleração**, potência, dados, **taxa de dados**, ângulo, força e momento, **frequência**, **densidade**, **vazão**, **consumo de combustível**, **viscosidade**, **corrente**, **tensão**, **resistência** e **carga elétrica**, **luminosidade**, **concentração** e **radioatividade**.
+- **Não mistura o que não se converte**: vazão em volume e em massa, viscosidade dinâmica e cinemática, iluminância e luminância, g/L e mol/L, atividade e dose ficam em grupos separados.
 - **Força e momento, para estruturas e obras**: força em N, daN, **kN**, MN, kgf, tf, lbf, kip e dina; momento em N·m, **kN·m**, MN·m, kN·cm, kgf·m, kgf·cm, tf·m, lbf·ft, lbf·in e kip·ft (gravidade padrão, g = 9,80665 m/s²). Força só converte em força e momento em momento: ao escolher kN·m no **De**, o **Para** mostra só unidades de momento.
 - **Do Brasil e do mundo**: alqueire paulista e goiano, xícara e colheres no padrão brasileiro, cavalo-vapor, BTU/h do ar-condicionado, psi do calibrador, kWh da conta de luz, polegada da TV, KB × KiB, galão americano × inglês.
 - **Converte na hora**, mostra a **regra de três passo a passo** (ou a fórmula, na temperatura) e o mesmo valor em todas as unidades.
@@ -241,7 +245,7 @@ CalcDirect/
 │   ├── CNAME                        # calc.gerivan.me
 │   ├── index.html                   # estrutura da calculadora (sem CSS/JS embutido)
 │   ├── privacidade.html             # Política de Privacidade e Termos (gerada do .md)
-│   ├── unidades.html                # conversor de unidades: 14 grandezas, 179 unidades
+│   ├── unidades.html                # conversor de unidades: 28 grandezas, 349 unidades
 │   ├── bhaskara.html                # fórmula de Bhaskara: equação do 2º grau
 │   ├── programador.html             # Programador: bases, palavras, bit a bit e deslocamentos
 │   ├── prog.js / programador.js     # motor (BigInt, 64 bits) e tela do Programador
@@ -277,7 +281,8 @@ CalcDirect/
 │   ├── themes.test.js               # cada tema tem cor e amostra no CSS
 │   ├── bhaskara.test.js             # fórmula de Bhaskara: Δ, raízes, complexas, 1º grau e precisão
 │   ├── version.test.js              # versão igual em config, sw, fresh, CSS e páginas
-│   ├── units.test.js                # conversor: 14 grandezas, conversões de referência e leitura pt-BR
+│   ├── ui.test.js                   # digitação: aperta todas as teclas do index.html
+│   ├── units.test.js                # conversor: 28 grandezas, conversões de referência e leitura pt-BR
 │   ├── prog.test.js                 # Programador: bases, estouro, bit a bit e deslocamentos
 │   ├── graph.test.js                # gráfico: funções de x, domínio, raízes e grade
 │   ├── dates.test.js                # datas: diferença, soma, Páscoa, feriados e dias úteis
@@ -318,6 +323,7 @@ Rode os mesmos testes do CI (precisa de **Node.js 18+**):
 
 ```bash
 node tests/core.test.js     # motor de cálculo
+node tests/ui.test.js       # digitação (todas as teclas da tela)
 node tests/themes.test.js   # temas
 node tests/units.test.js    # conversor de unidades
 node tests/bhaskara.test.js # fórmula de Bhaskara

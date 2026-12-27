@@ -59,6 +59,7 @@ jobs:
       - name: Testes do núcleo (barreira antes de publicar)
         run: |
           node tests/core.test.js
+          node tests/ui.test.js
           node tests/themes.test.js
           node tests/units.test.js
           node tests/bhaskara.test.js

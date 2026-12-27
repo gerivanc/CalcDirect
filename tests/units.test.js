@@ -46,7 +46,20 @@ const cases = [
   ['forca', 1, 'kN', 'N', '1.000'], ['forca', 1, 'kgf', 'N', '9,80665'], ['forca', 1, 'kN', 'kgf', '101,971621298'], ['forca', 1500, 'kN', 'kgf', '152.957,431947'], ['forca', 1, 'tf', 'kN', '9,80665'],
   ['forca', 1, 'kip', 'lbf', '1.000'], ['forca', 1, 'lbf', 'N', '4,44822161526'], ['forca', 1, 'N', 'dyn', '100.000'], ['forca', 1, 'daN', 'N', '10'],
   ['forca', 1, 'kNm', 'Nm', '1.000'], ['forca', 1, 'kNm', 'kNcm', '100'], ['forca', 1, 'tfm', 'kNm', '9,80665'], ['forca', 20, 'kNm', 'tfm', '2,03943242596'],
-  ['forca', 1, 'kgfm', 'kgfcm', '100'], ['forca', 1, 'lbfft', 'lbfin', '12'], ['forca', 1, 'kipft', 'lbfft', '1.000'], ['forca', 1, 'MNm', 'kNm', '1.000']
+  ['forca', 1, 'kgfm', 'kgfcm', '100'], ['forca', 1, 'lbfft', 'lbfin', '12'], ['forca', 1, 'kipft', 'lbfft', '1.000'], ['forca', 1, 'MNm', 'kNm', '1.000'],
+  // v1.9.0
+  ['aceleracao', 1, 'g0', 'ms2', '9,80665'], ['aceleracao', 1, 'ms2', 'kmhs', '3,6'], ['aceleracao', 1, 'cms2', 'mGal', '1.000'], ['aceleracao', 1, 'g0', 'fts2', '32,1740485564'], ['aceleracao', 1, 'kmhs', 'kmh2', '3.600'],
+  ['taxa-dados', 500, 'Mbps', 'MBs', '62,5'], ['taxa-dados', 1, 'Gbps', 'Mbps', '1.000'], ['taxa-dados', 1, 'MiBs', 'KiBs', '1.024'], ['taxa-dados', 1, 'GiBs', 'Gibps', '8'],
+  ['frequencia', 3600, 'rpm', 'Hz', '60'], ['frequencia', 1, 'rps', 'rads', '6,28318530718'], ['frequencia', 1, 'Hz', 'grs', '360'], ['frequencia', 2.4, 'GHz', 'MHz', '2.400'], ['frequencia', 72, 'bpm', 'Hz', '1,2'],
+  ['densidade', 1, 'gcm3', 'kgm3', '1.000'], ['densidade', 1, 'lbft3', 'kgm3', '16,018463374'], ['densidade', 1, 'lbgal', 'gL', '119,826427317'], ['densidade', 1, 'lbin3', 'ozin3', '16'], ['densidade', 2500, 'kgm3', 'tm3', '2,5'],
+  ['vazao', 10, 'Ls', 'm3h', '36'], ['vazao', 1, 'm3h', 'Lmin', '16,6666666667'], ['vazao', 1, 'gpmUS', 'Lmin', '3,785411784'], ['vazao', 1, 'ft3s', 'cfm', '60'], ['vazao', 1, 'bbld', 'm3d', '0,158987294928'], ['vazao', 36, 'th', 'kgs', '10'],
+  ['consumo', 12.5, 'kmL', 'L100', '8'], ['consumo', 8, 'L100', 'kmL', '12,5'], ['consumo', 30, 'mpgUS', 'kmL', '12,7543112229'], ['consumo', 1, 'mpgUS', 'L100', '235,214583333'], ['consumo', 5, 'L100', 'Lkm', '0,05'], ['consumo', 25, 'mpgUS', 'gal100', '4'],
+  ['viscosidade', 1, 'Pas', 'cP', '1.000'], ['viscosidade', 1, 'P', 'mPas', '100'], ['viscosidade', 1, 'St', 'cSt', '100'], ['viscosidade', 1, 'lbfsft2', 'Pas', '47,8802589803'], ['viscosidade', 1, 'ft2s', 'm2s', '0,09290304'],
+  ['corrente', 0.25, 'A', 'mA', '250'], ['corrente', 1, 'abA', 'A', '10'], ['corrente', 1, 'A', 'statA', '2.997.924.580'], ['tensao', 13.8, 'kV', 'V', '13.800'], ['tensao', 1, 'statV', 'V', '299,792458'],
+  ['resistencia', 4.7, 'kohm', 'ohm', '4.700'], ['resistencia', 1, 'Gohm', 'Mohm', '1.000'], ['carga', 5000, 'mAh', 'Ah', '5'], ['carga', 1, 'Ah', 'C', '3.600'], ['carga', 1, 'Fd', 'C', '96.485,3321233'], ['carga', 1, 'e', 'C', '1,602176634E−19'],
+  ['luminosidade', 1, 'fc', 'lx', '10,7639104167'], ['luminosidade', 1, 'fL', 'cdm2', '3,42625909964'], ['luminosidade', 1, 'ph', 'lx', '10.000'], ['luminosidade', 1, 'sb', 'nit', '10.000'],
+  ['concentracao', 0.9, 'pct', 'gL', '9'], ['concentracao', 100, 'mgdL', 'gL', '1'], ['concentracao', 1, 'ppm', 'mgL', '1'], ['concentracao', 0.5, 'molL', 'mmolL', '500'],
+  ['radioatividade', 10, 'mCi', 'MBq', '370'], ['radioatividade', 1, 'Ci', 'GBq', '37'], ['radioatividade', 1, 'Gy', 'rd', '100'], ['radioatividade', 2.4, 'mSv', 'mrem', '240'], ['radioatividade', 60, 'dpm', 'Bq', '1']
 ];
 for (const [c, v, de, para, want] of cases) {
   let got;
@@ -62,7 +75,7 @@ for (const cat of U.CATS) for (const a of cat.unidades) for (const b of cat.unid
   if (Math.abs(back - 123.456) > 1e-9) { roundTrip = false; console.log(`  ida e volta falhou: ${cat.id} ${a.id}↔${b.id}`); }
 }
 ok(roundTrip, 'ida e volta preserva o valor em todas as combinações');
-ok(U.CATS.length === 14, '14 grandezas (as 8 do roteiro + área, velocidade, potência, dados, ângulo e força e momento)');
+ok(U.CATS.length === 28, '28 grandezas (as 14 da v1.8.0 e mais 14 de física, engenharia e química)');
 ok(U.CATS.slice(0, 8).map(c => c.id).join() === 'massa,volume,pressao,temperatura,comprimento,energia,tempo,mol', 'as 8 grandezas do roteiro vêm primeiro, na ordem original');
 ok(U.CATS.every(c => c.unidades.filter(u => u.si).length === (c.semSI ? 0 : c.grupos ? Object.keys(c.grupos).length : 1)), 'cada grandeza (ou cada tipo, em força e momento) tem exatamente uma unidade-padrão do SI (dados não têm)');
 // Força e momento: N não vira N·m, e o "para" só lista o tipo do "de"
@@ -70,7 +83,16 @@ let cruza = 'não lançou';
 try { U.convert('forca', 1, 'kN', 'kNm'); } catch (e) { cruza = e; }
 ok(cruza === 'tipos diferentes', 'força não converte em momento (kN → kN·m recusado)');
 ok(U.mesmoTipo(U.byId('forca'), 'kN').length === 9 && U.mesmoTipo(U.byId('forca'), 'kNm').length === 10, 'força e momento: 9 unidades de força e 10 de momento');
-ok(U.CATS.filter(c => c.grupos).every(c => c.unidades.every(u => c.grupos[u.g])), 'toda unidade de força e momento tem um tipo conhecido');
+for (const [c, a, b] of [['vazao', 'Ls', 'kgs'], ['viscosidade', 'cP', 'cSt'], ['luminosidade', 'lx', 'nit'], ['concentracao', 'gL', 'molL'], ['radioatividade', 'Gy', 'Sv'], ['radioatividade', 'Bq', 'Gy']]) {
+  let r = 'converteu';
+  try { U.convert(c, 1, a, b); } catch (e) { r = e; }
+  ok(r === 'tipos diferentes', `${c}: ${a} → ${b} recusado (tipos diferentes)`);
+}
+let zero = 'converteu';
+try { U.convert('consumo', 0, 'kmL', 'L100'); } catch (e) { zero = e; }
+ok(zero === 'sem inverso', 'consumo: 0 km/L não tem equivalente em L/100 km');
+ok(U.CATS.every(c => !c.grupos || Object.keys(c.grupos).every(g => c.unidades.filter(u => u.g === g).length >= 2)), 'cada tipo tem pelo menos duas unidades para converter');
+ok(U.CATS.filter(c => c.grupos).every(c => c.unidades.every(u => c.grupos[u.g])), 'toda unidade de grandeza com tipos tem um tipo conhecido');
 ok(U.CATS.every(c => new Set(c.unidades.map(u => u.id)).size === c.unidades.length), 'nenhuma unidade repetida dentro da grandeza');
 ok(U.CATS.every(c => c.escala || c.unidades.every(u => u.f > 0 && isFinite(u.f))), 'todo fator de conversão é um número positivo');
 ok(U.CATS.every(c => c.exemplos.every(([v, de, para]) => { try { U.convert(c.id, v, de, para); return true; } catch (e) { return false; } })), 'todos os exemplos resolvidos convertem');
@@ -80,7 +102,10 @@ ok(U.CATS.reduce((n, c) => n + c.unidades.length, 0) >= 150, U.CATS.reduce((n, c
 const idx = require('node:fs').readFileSync(path.join(__dirname, '..', 'docs', 'index.html'), 'utf8');
 for (const c of U.CATS) ok(idx.includes(`href="unidades.html#${c.id}"`), `menu Conversor tem ${c.curto || c.nome}`);
 const js = require('node:fs').readFileSync(path.join(__dirname, '..', 'docs', 'unidades.js'), 'utf8');
-for (const c of U.CATS) ok(new RegExp('\\b' + c.id + ': \\[').test(js), `unidades.js tem valor inicial para ${c.id}`);
+for (const c of U.CATS) ok(new RegExp('\\b' + c.id + "'?: \\[").test(js), `unidades.js tem valor inicial para ${c.id}`);
+
+const doMenu = [...idx.matchAll(/href="unidades\.html#([\w-]+)"/g)].map(m => m[1]);
+ok(doMenu.join() === U.CATS.map(c => c.id).join(), 'o menu e as abas têm as mesmas grandezas, na mesma ordem');
 
 // Leitura de números no padrão brasileiro
 const parses = [['2,5', 2.5], ['1.250,75', 1250.75], ['1.250', 1250], ['-40', -40], ['−3,5', -3.5], ['0,000004', 0.000004], ['6,02E23', 6.02e23], ['2.5', 2.5]];

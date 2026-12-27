@@ -30,9 +30,9 @@
 <link rel="icon" href="favicon-96x96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=1.8.0">
-<script src="fresh.js?v=1.8.0"></script>
-<script src="theme.js?v=1.8.0"></script>
+<link rel="stylesheet" href="style.css?v=1.9.0">
+<script src="fresh.js?v=1.9.0"></script>
+<script src="theme.js?v=1.9.0"></script>
 </head>
 <body>
 <main class="app">
@@ -59,8 +59,11 @@
 <div class="sci" id="sci">
     <button data-k="sin(">sin</button><button data-k="cos(">cos</button><button data-k="tan(">tan</button><button data-k="^">xʸ</button><button data-k="^2">x²</button>
     <button data-k="asin(">sin⁻¹</button><button data-k="acos(">cos⁻¹</button><button data-k="atan(">tan⁻¹</button><button data-k="√(">√</button><button data-k="!">n!</button>
+    <button data-k="sinh(">sinh</button><button data-k="cosh(">cosh</button><button data-k="tanh(">tanh</button><button data-k="∛(">∛</button><button data-k="yroot(">ⁿ√x</button>
+    <button data-k="asinh(">sinh⁻¹</button><button data-k="acosh(">cosh⁻¹</button><button data-k="atanh(">tanh⁻¹</button><button data-k="10^(">10ˣ</button><button data-k="exp(">eˣ</button>
     <button data-k="ln(">ln</button><button data-k="log(">log</button><button data-k="π">π</button><button data-k="e">e</button><button data-k="inv">1/x</button>
-    <button id="ang">DEG</button><button data-k="abs(">|x|</button><button data-k="E">EXP</button><button data-k="ans">Ans</button><button data-k="neg">±</button>
+    <button data-k=" mod ">mod</button><button data-k="nPr(">nPr</button><button data-k="nCr(">nCr</button><button data-k="abs(">|x|</button><button data-k="E">EXP</button>
+    <button id="ang">DEG</button><button data-k="ans">Ans</button><button data-k="neg">±</button>
   </div>
   <div class="pad" id="pad">
     <button class="g cb" data-k="ac">C</button><button class="g" data-k="par">( )</button><button class="g" data-k="%">%</button><button class="g op" data-k="÷">÷</button>
@@ -92,10 +95,24 @@
   <a class="dconv" href="unidades.html#mol"><span class="dic" aria-hidden="true">⚛️</span>Mol</a>
   <a class="dconv" href="unidades.html#area"><span class="dic" aria-hidden="true">📐</span>Área</a>
   <a class="dconv" href="unidades.html#velocidade"><span class="dic" aria-hidden="true">🚗</span>Velocidade</a>
+  <a class="dconv" href="unidades.html#aceleracao"><span class="dic" aria-hidden="true">🚀</span>Aceleração</a>
   <a class="dconv" href="unidades.html#potencia"><span class="dic" aria-hidden="true">⚡</span>Potência</a>
   <a class="dconv" href="unidades.html#dados"><span class="dic" aria-hidden="true">💾</span>Dados</a>
+  <a class="dconv" href="unidades.html#taxa-dados"><span class="dic" aria-hidden="true">📶</span>Taxa de dados</a>
   <a class="dconv" href="unidades.html#angulo"><span class="dic" aria-hidden="true">🧭</span>Ângulo</a>
   <a class="dconv" href="unidades.html#forca"><span class="dic" aria-hidden="true">🏗️</span>Força e momento</a>
+  <a class="dconv" href="unidades.html#frequencia"><span class="dic" aria-hidden="true">〰️</span>Frequência</a>
+  <a class="dconv" href="unidades.html#densidade"><span class="dic" aria-hidden="true">🧱</span>Densidade</a>
+  <a class="dconv" href="unidades.html#vazao"><span class="dic" aria-hidden="true">🚰</span>Vazão</a>
+  <a class="dconv" href="unidades.html#consumo"><span class="dic" aria-hidden="true">⛽</span>Consumo de combustível</a>
+  <a class="dconv" href="unidades.html#viscosidade"><span class="dic" aria-hidden="true">🛢️</span>Viscosidade</a>
+  <a class="dconv" href="unidades.html#corrente"><span class="dic" aria-hidden="true">🔌</span>Corrente elétrica</a>
+  <a class="dconv" href="unidades.html#tensao"><span class="dic" aria-hidden="true">🔋</span>Tensão elétrica</a>
+  <a class="dconv" href="unidades.html#resistencia"><span class="dic" aria-hidden="true">Ω</span>Resistência elétrica</a>
+  <a class="dconv" href="unidades.html#carga"><span class="dic" aria-hidden="true">🧲</span>Carga elétrica</a>
+  <a class="dconv" href="unidades.html#luminosidade"><span class="dic" aria-hidden="true">💡</span>Luminosidade</a>
+  <a class="dconv" href="unidades.html#concentracao"><span class="dic" aria-hidden="true">🧫</span>Concentração</a>
+  <a class="dconv" href="unidades.html#radioatividade"><span class="dic" aria-hidden="true">☢️</span>Radioatividade</a>
   <hr>
   <button id="dTema">Temas de cores <span id="dTemaV"></span></button>
   <button id="dInst" hidden>Instalar app <span>📲</span></button>
@@ -154,9 +171,9 @@
   <button class="go wide" id="manOk">Entendi</button>
 </section>
 
-<script src="config.js?v=1.8.0"></script>
-<script src="core.js?v=1.8.0"></script>
-<script src="ui.js?v=1.8.0"></script>
-<script src="app.js?v=1.8.0"></script>
+<script src="config.js?v=1.9.0"></script>
+<script src="core.js?v=1.9.0"></script>
+<script src="ui.js?v=1.9.0"></script>
+<script src="app.js?v=1.9.0"></script>
 </body>
 </html>

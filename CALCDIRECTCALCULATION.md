@@ -28,8 +28,9 @@ A expressão é quebrada em *tokens*, da esquerda para a direita:
 | --- | --- | --- |
 | Número | `12`, `0.5`, `.5`, `1.5E3`, `2E−4` | Um único ponto por número; `E` marca notação científica |
 | Constante | `π`, `e`, `Ans` | `Ans` vale o último resultado obtido com **=** |
-| Função | `sin cos tan asin acos atan ln log √ abs` | Sempre seguida de `(` |
+| Função | `sin cos tan asin acos atan sinh cosh tanh asinh acosh atanh ln log exp √ ∛ abs` | Sempre seguida de `(` |
 | Operador | `+ − × ÷ ^` | |
+| Operador por extenso | `mod`, `nPr`, `nCr`, `yroot` (no visor, `ⁿ√`) | Entre dois números: `5 nPr 2` |
 | Pósfixo | `!`, `%` | Aplicados ao valor à esquerda |
 | Agrupamento | `(`, `)` | |
 
@@ -43,9 +44,10 @@ O analisador é **descendente recursivo**. Cada nível só chama o nível de pri
 
 ```
 expressão  →  termo  ( (+ | −) termo )*
-termo      →  unário ( (× | ÷ | implícita) unário )*
+termo      →  combin ( (× | ÷ | mod | implícita) combin )*
+combin     →  unário ( (nPr | nCr) unário )*
 unário     →  (− | +) unário  |  potência
-potência   →  pósfixo ( ^ unário )?
+potência   →  pósfixo ( (^ | ⁿ√) unário )?
 pósfixo    →  primário ( ! | % )*
 primário   →  número | π | e | Ans | função( expressão ) | ( expressão )
 ```
@@ -54,10 +56,11 @@ Da maior para a menor prioridade:
 
 1. **Parênteses e funções**: `(…)`, `sin(…)`, `√(…)`
 2. **Pósfixos**: `!` e `%`
-3. **Potência** `^`, resolvida **da direita para a esquerda**: `2^3^2 = 2^9 = 512`
+3. **Potência** `^` e **raiz de índice n** `ⁿ√`; a potência é resolvida **da direita para a esquerda**: `2^3^2 = 2^9 = 512`
 4. **Sinal** `−` na frente: `−2^2 = −(2^2) = −4` (para elevar o negativo, use `(−2)^2 = 4`)
-5. **Multiplicação, divisão e multiplicação implícita**, da esquerda para a direita
-6. **Soma e subtração**, da esquerda para a direita
+5. **Arranjos e combinações** `nPr`, `nCr`: `2 × 5 nCr 2 = 20`
+6. **Multiplicação, divisão, `mod` e multiplicação implícita**, da esquerda para a direita
+7. **Soma e subtração**, da esquerda para a direita
 
 ### Multiplicação implícita
 
@@ -104,6 +107,14 @@ A porcentagem vira “porcentagem do valor anterior” **somente** quando o term
 | `n!` | fatorial | Só inteiros de 0 a 170; acima disso, `∞` |
 | `1/x` | inverso | Envolve a conta atual: `1÷(…)` |
 | `\|x\|` | valor absoluto | |
+| `sinh cosh tanh` | seno, cosseno e tangente hiperbólicos | Não dependem de DEG/RAD |
+| `sinh⁻¹ cosh⁻¹ tanh⁻¹` | inversas das hiperbólicas | `cosh⁻¹` só aceita `x ≥ 1`; `tanh⁻¹`, `−1 < x < 1` (nos extremos, `±∞`) |
+| `∛` | raiz cúbica | Aceita negativos: `∛(−8) = −2` |
+| `ⁿ√x` | raiz de índice n | `3 ⁿ√ 27 = 3`; número negativo só com índice ímpar |
+| `10ˣ`, `eˣ` | potências de 10 e de e | `10^(…)` e `exp(…)` |
+| `mod` | resto da divisão | Sinal do divisor: `−7 mod 3 = 2`; `mod 0` dá **“divisão por zero”** |
+| `nPr` | arranjos: `n! ÷ (n−r)!` | Inteiros ≥ 0; `r > n` dá 0 |
+| `nCr` | combinações: `n! ÷ (r!·(n−r)!)` | Inteiros ≥ 0; `r > n` dá 0 |
 | `EXP` | notação científica | `1.5E3` = `1.500` |
 | `Ans` | último resultado | Guardado no aparelho |
 
@@ -168,6 +179,11 @@ Saídas de `fmt(evaluate(…))`:
 | `123456789×987654321` | — | `1,219326311E17` |
 | `1.5E3` | — | `1.500` |
 | `171!` | — | `∞` |
+| `5 nPr 2` | — | `20` |
+| `60 nCr 6` | — | `50.063.860` |
+| `17 mod 5` | — | `2` |
+| `3 ⁿ√ 27` | — | `3` |
+| `sinh(1` | — | `1,17520119364` |
 
 Erros, mostrados em vermelho abaixo do visor:
 
@@ -203,6 +219,12 @@ arredondada a 15 algarismos significativos para limpar o ruído do ponto flutuan
 | Energia (calor) | J, kJ, cal, kcal | J | 1 cal = 4,184 J (caloria termoquímica) |
 | Tempo | h, min, s | s | 1 h = 60 min; 1 min = 60 s |
 | Mol | mol, entidades | mol | 1 mol = 6,02214076 × 10²³ entidades (Avogadro, valor exato no SI) |
+
+As outras grandezas (28 no total, 349 unidades) seguem a mesma regra; a lista completa, com as relações e os exemplos de cada uma, está na própria página e em `docs/units.js`.
+
+**Unidades inversas.** Em **Consumo de combustível**, `km/L` e `L/100 km` são inversos um do outro: `L/100 km = 100 ÷ (km/L)`. Por isso `12,5 km/L = 8 L/100 km`, e o valor 0 não tem equivalente.
+
+**Tipos que não se misturam.** Força e momento, vazão em volume e em massa, viscosidade dinâmica e cinemática, iluminância e luminância, concentração em g/L e em mol/L, e atividade, dose absorvida e dose equivalente aparecem na mesma aba, mas em grupos: a conversão só acontece dentro do grupo, porque passar de um para outro exige um dado a mais (densidade, massa molar, tipo de radiação).
 
 **Temperatura** não tem fator fixo, porque as escalas começam em pontos diferentes. Tudo passa por kelvin: `K = °C + 273,15` e `°F = °C × 9 ÷ 5 + 32`. Valores abaixo do zero absoluto (0 K = −273,15 °C) são recusados.
 

@@ -21,6 +21,14 @@
     hist: Array.isArray(store.get('hist', [])) ? store.get('hist', []) : []
   };
 
+  // Teclas de dois números: digite o primeiro, toque na tecla e digite o segundo (5 nPr 2, 3 ⁿ√ 27)
+  const WORD = { ' mod ': 'mod', 'nPr(': 'nPr', 'nCr(': 'nCr', 'yroot(': 'yroot' };
+  const ENDW = /(mod|nPr|nCr|yroot)$/;
+  // Número → texto da expressão (sinal tipográfico e E), para continuar a conta a partir dele
+  const toEx = v => String(parseFloat(v.toPrecision(15))).replace('e+', 'E').replace('e', 'E').replace(/-/g, '−');
+  // −8 seguido de x², xʸ, !, nPr… vira (−8), senão o sinal ficaria de fora da potência
+  const wrapNeg = k => { if (/^−[\d.E−]+$/.test(st.ex) && (WORD[k] || ['^', '^2', '!'].includes(k))) st.ex = '(' + st.ex + ')'; };
+
   const isOp = c => '+−×÷^'.includes(c);
   const last = () => st.ex.slice(-1);
   const calc = s => core.evaluate(s, { deg: st.deg, ans: st.ans });
@@ -54,7 +62,7 @@
     const pv = $('prev');
     pv.classList.remove('err');
     pv.textContent = '';
-    if (st.ex && !st.done && /[+−×÷^!%(πe√]|sin|cos|tan|ln|log|abs|Ans/.test(st.ex)) {
+    if (st.ex && !st.done && /[+−×÷^!%(πe√∛]|Ans|mod|nPr|nCr|yroot/.test(st.ex)) {
       try { pv.textContent = core.fmt(calc(st.ex)); } catch (e) { /* conta incompleta */ }
     }
     $('ang').textContent = st.deg ? 'DEG' : 'RAD';
@@ -73,7 +81,7 @@
     if (k === 'ac') { st.ex = ''; st.done = false; return render(); }
     if (k === 'del') {
       if (st.done) { st.ex = ''; st.done = false; return render(); }
-      const m = st.ex.match(/(asin\(|acos\(|atan\(|sin\(|cos\(|tan\(|log\(|abs\(|ln\(|√\(|Ans)$/);
+      const m = st.ex.match(/(a?(sin|cos|tan)h?\(|(log|abs|exp|ln|√|∛)\(|Ans|mod|nPr|nCr|yroot)$/);
       st.ex = m ? st.ex.slice(0, -m[0].length) : st.ex.slice(0, -1);
       return render();
     }
@@ -87,8 +95,7 @@
         st.hist = st.hist.slice(-C.historyLimit);
         store.set('hist', st.hist);
         store.set('ans', st.ans);
-        st.ex = String(parseFloat(v.toPrecision(15)));
-        if (/e/.test(st.ex)) st.ex = st.ex.replace('e', 'E').replace('E-', 'E−').replace('E+', 'E');
+        st.ex = toEx(v);
         st.done = true;
         st.shown = r;
         render();
@@ -101,9 +108,18 @@
       return;
     }
     if (st.done) {
-      if (!(isOp(k) || k === '!' || k === '%' || k === '^2' || k === 'inv')) st.ex = '';
+      if (!(isOp(k) || WORD[k] || k === '!' || k === '%' || k === '^2' || k === 'inv')) st.ex = '';
       st.done = false;
+      wrapNeg(k);
     }
+    if (WORD[k]) {
+      if (!st.ex) { st.ex = toEx(st.ans); wrapNeg(k); }
+      st.ex = st.ex.replace(ENDW, '');
+      while (isOp(last()) && st.ex) st.ex = st.ex.slice(0, -1);
+      if (st.ex && last() !== '(') st.ex += WORD[k];
+      return render();
+    }
+    if (k === '10^(' && /[\d.]$/.test(st.ex)) k = '×10^('; // 5 e 10ˣ = 5×10^( (e não 510^)
     if (k === 'par') {
       const o = (st.ex.match(/\(/g) || []).length - (st.ex.match(/\)/g) || []).length;
       k = (o > 0 && /[\d)!%πe.]$/.test(st.ex)) ? ')' : '(';
@@ -113,7 +129,7 @@
       const m = st.ex.match(/(\d*\.?\d+(E−?\d+)?|\))$/);
       if (m) {
         const i = st.ex.length - m[0].length, ex = st.ex;
-        st.ex = ex[i - 1] === '−' && (i === 1 || isOp(ex[i - 2]) || ex[i - 2] === '(')
+        st.ex = ex[i - 1] === '−' && (i === 1 || isOp(ex[i - 2]) || ex[i - 2] === '(' || ENDW.test(ex.slice(0, i - 1)))
           ? ex.slice(0, i - 1) + ex.slice(i)
           : ex.slice(0, i) + '−' + ex.slice(i);
       }
@@ -136,8 +152,10 @@
     if (isOp(k) || k === '^2') {
       if (!st.ex) {
         if (k === '−') { st.ex = '−'; return render(); }
-        st.ex = String(st.ans);
+        st.ex = toEx(st.ans);
+        wrapNeg(k);
       }
+      if (k !== '−') st.ex = st.ex.replace(ENDW, '');
       if (k !== '−' && isOp(last())) st.ex = st.ex.slice(0, -1);
       else if (k === '−' && last() === '−') return;
       st.ex += k;
