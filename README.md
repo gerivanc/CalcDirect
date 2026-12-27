@@ -263,6 +263,7 @@ CalcDirect/
 │   ├── ui.js                        # teclas, visor, histórico e menus
 │   ├── units.js                     # unidades de medida: dados e conversões (sem eval)
 │   ├── unidades.js                  # tela da página de unidades
+│   ├── picker.js                    # painel de escolha de unidade e moeda (busca, ✕ e Voltar)
 │   ├── quad.js                      # equação do 2º grau: Δ, raízes, vértice (sem eval)
 │   ├── bhaskara.js                  # tela da página de Bhaskara (gráfico em SVG, histórico)
 │   ├── fresh.js                     # confere se o CSS é da mesma versão da página

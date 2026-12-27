@@ -9,6 +9,9 @@ Todas as mudanças relevantes do 🧮 **CalcDirect** ficam registradas neste arq
 
 ## [Unreleased]
 
+### Changed
+- **Painel de escolha** de unidade e moeda no lugar da lista nativa do Android: tem busca, botão **✕** e fecha também tocando fora ou no **Voltar** do celular. A unidade atual já aparece marcada.
+
 ---
 
 ## [1.9.0] - 2026-12-27

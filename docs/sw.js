@@ -25,6 +25,7 @@ const REQUIRED_ASSETS = [
   'unidades.html',
   'units.js',
   'unidades.js',
+  'picker.js',
   'fresh.js',
   'bhaskara.html',
   'quad.js',

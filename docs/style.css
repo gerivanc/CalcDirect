@@ -432,3 +432,27 @@ body.apppage{overflow:hidden;max-width:none}
 .fchip.c4{background:#8e24aa}.fchip.c5{background:#00897b}.fchip.c6{background:#d81b60}.fchip.c7{background:#6d4c41}
 .ppad .eq,.mpad .eq{font-size:clamp(28px,8.4vw,40px)}
 @media (max-width:380px){.ptools .pt{padding:0 6px;font-size:14px}.ptools .pt svg{width:20px;height:20px}}
+
+/* Painel de escolha de unidade e moeda (picker.js) */
+.pick-w{display:block;position:relative}
+.pick-b{position:absolute;inset:0;width:100%;border-radius:6px}
+.pick{position:fixed;inset:auto 0 0;width:100%;max-width:600px;max-height:82dvh;margin:0 auto;padding:0 0 env(safe-area-inset-bottom);border:0;border-radius:16px 16px 0 0;background:var(--surf);color:var(--ink);box-shadow:0 -6px 24px rgba(0,0,0,.3);overflow:hidden}
+.pick[open]{display:flex;flex-direction:column}
+.pick.tall{height:82dvh}
+.pick-s::-webkit-search-cancel-button{display:none}
+.pick::backdrop{background:rgba(0,0,0,.45)}
+.pick-h{flex:none;display:flex;align-items:center;justify-content:space-between;padding:8px 8px 4px 16px}
+.pick-h h2{margin:0;font-size:20px;font-weight:600}
+.pick-x{width:48px;height:48px;border-radius:50%;font-size:22px;color:var(--gt)}
+.pick-x:active,.pick-o:active{background:var(--press)}
+.pick-s{flex:none;margin:0 16px 8px;min-height:48px;padding:0 14px;font:inherit;font-size:17px;color:var(--ink);background:var(--key);border:1px solid var(--line);border-radius:24px}
+.pick-s:focus-visible{outline:2px solid var(--gt);outline-offset:0}
+.pick-l{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:0 0 12px;border-top:1px solid var(--line)}
+.pick-g{position:sticky;top:0;padding:10px 16px 6px;background:var(--surf);color:var(--gt);font-size:14px;font-weight:600}
+.pick-o{display:block;width:100%;min-height:52px;padding:8px 16px;text-align:start;border-bottom:1px solid var(--line)}
+.pick-o b{display:block;font-size:17px;font-weight:600}
+.pick-o span{display:block;font-size:14px;color:var(--dim)}
+.pick-o[aria-current]{background:var(--soft)}
+.pick-o[aria-current] b::after{content:" ✓";color:var(--gt)}
+.pick-n{margin:0;padding:20px 16px;color:var(--dim)}
+@media (min-width:700px){.pick{inset:0;margin:auto;height:fit-content;max-height:80dvh;border-radius:16px}.pick.tall{height:80dvh}}

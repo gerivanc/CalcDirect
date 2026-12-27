@@ -34,11 +34,11 @@
   <section class="card mcard" aria-label="Conversão">
     <button type="button" class="mamt" id="mFromBox" aria-pressed="true" aria-label="Valor de origem"><span class="msym" id="mFromSym">US$</span><span class="mval" id="mFromVal">1</span><span class="mtot" id="mFromTot"></span></button>
     <label class="fld sr" for="mFrom">Moeda de origem</label>
-    <select id="mFrom" class="msel"></select>
+    <select id="mFrom" class="msel" data-pick="Converter de"></select>
     <button type="button" class="swap mswap" id="mSwap" aria-label="Inverter as moedas">⇅</button>
     <button type="button" class="mamt" id="mToBox" aria-pressed="false" aria-label="Valor convertido"><span class="msym" id="mToSym">R$</span><span class="mval" id="mToVal">0</span><span class="mtot" id="mToTot"></span></button>
     <label class="fld sr" for="mTo">Moeda de destino</label>
-    <select id="mTo" class="msel"></select>
+    <select id="mTo" class="msel" data-pick="Converter para"></select>
     <p class="mrate" id="mRate"></p>
     <p class="mupd" id="mUpd"></p>
     <button type="button" class="mlink" id="mRefresh">Atualizar taxas</button>
@@ -56,5 +56,6 @@
 <script src="core.js?v=1.9.0"></script>
 <script src="money.js?v=1.9.0"></script>
 <script src="moeda.js?v=1.9.0"></script>
+<script src="picker.js?v=1.9.0"></script>
 </body>
 </html>

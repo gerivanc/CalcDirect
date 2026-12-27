@@ -34,7 +34,7 @@ jobs:
       - name: Páginas e arquivos respondem com HTTPS
         run: |
           fail=0
-          for p in / /index.html /privacidade.html /unidades.html /bhaskara.html /programador.html /grafico.html /datas.html /moeda.html /style.css /fresh.js /theme.js /config.js /core.js /ui.js /app.js /units.js /unidades.js /quad.js /bhaskara.js /prog.js /programador.js /graphcore.js /grafico.js /dates.js /datas.js /money.js /moeda.js /rates.json /sw.js /site.webmanifest /favicon.svg /favicon.ico /favicon-96x96.png /apple-touch-icon.png /icon-192.png /icon-512.png /og-image.png /screenshot-padrao.png /screenshot-cientifica.png /screenshot-temas.png /404.html /robots.txt /sitemap.xml /.well-known/security.txt; do
+          for p in / /index.html /privacidade.html /unidades.html /bhaskara.html /programador.html /grafico.html /datas.html /moeda.html /style.css /fresh.js /theme.js /config.js /core.js /ui.js /app.js /units.js /unidades.js /picker.js /quad.js /bhaskara.js /prog.js /programador.js /graphcore.js /grafico.js /dates.js /datas.js /money.js /moeda.js /rates.json /sw.js /site.webmanifest /favicon.svg /favicon.ico /favicon-96x96.png /apple-touch-icon.png /icon-192.png /icon-512.png /og-image.png /screenshot-padrao.png /screenshot-cientifica.png /screenshot-temas.png /404.html /robots.txt /sitemap.xml /.well-known/security.txt; do
             size=$(curl -s -o /tmp/body -w "%{http_code} %{size_download}" --max-time 10 "$SITE$p" || echo "000 0")
             code=${size% *}; bytes=${size#* }
             printf '%s  %6s bytes  %s\n' "$code" "$bytes" "$p"
