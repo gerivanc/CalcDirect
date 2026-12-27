@@ -111,8 +111,15 @@
   };
   $('mFromBox').addEventListener('click', () => pick('from'));
   $('mToBox').addEventListener('click', () => pick('to'));
-  $('mFrom').addEventListener('change', e => { st.from = e.target.value; save(); render(); });
-  $('mTo').addEventListener('change', e => { st.to = e.target.value; save(); render(); });
+  // Escolher em um campo a moeda que já está no outro inverte as duas
+  $('mFrom').addEventListener('change', e => {
+    if (e.target.value === st.to) { st.to = st.from; $('mTo').value = st.to; }
+    st.from = e.target.value; save(); render();
+  });
+  $('mTo').addEventListener('change', e => {
+    if (e.target.value === st.from) { st.from = st.to; $('mFrom').value = st.from; }
+    st.to = e.target.value; save(); render();
+  });
   $('mSwap').addEventListener('click', () => {
     [st.from, st.to] = [st.to, st.from];
     st.side = st.side === 'from' ? 'to' : 'from';

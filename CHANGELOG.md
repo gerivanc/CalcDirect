@@ -11,6 +11,7 @@ Todas as mudanças relevantes do 🧮 **CalcDirect** ficam registradas neste arq
 
 ### Changed
 - **Painel de escolha** de unidade e moeda no lugar da lista nativa do Android: tem busca, botão **✕** e fecha também tocando fora ou no **Voltar** do celular. A unidade atual já aparece marcada.
+- Escolher em **De** a unidade (ou moeda) que já está em **Para**, ou o contrário, agora **inverte as duas**, em vez de converter uma unidade nela mesma.
 
 ---
 

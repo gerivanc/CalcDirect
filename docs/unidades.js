@@ -88,7 +88,10 @@
     fillSelect($('uTo'), ok ? atual : padrao.id, g);
   }
 
+  let antes = { de: '', para: '' }; // último par usado, para inverter quando a pessoa repete a unidade
+
   function calc() {
+    antes = { de: $('uFrom').value, para: $('uTo').value };
     const out = $('uOut'), rule = $('uRule'), all = $('uAll');
     rule.replaceChildren();
     all.replaceChildren();
@@ -196,8 +199,16 @@
 
   $('uVal').addEventListener('input', calc);
   $('uPer').addEventListener('input', calc);
-  $('uFrom').addEventListener('change', () => { syncTo(); calc(); });
-  $('uTo').addEventListener('change', calc);
+  // Escolher em um campo a unidade que já está no outro inverte as duas (evita "2,85 = 2,85")
+  $('uFrom').addEventListener('change', () => {
+    syncTo();
+    if ($('uFrom').value === $('uTo').value) $('uTo').value = antes.de;
+    calc();
+  });
+  $('uTo').addEventListener('change', () => {
+    if ($('uTo').value === $('uFrom').value) $('uFrom').value = antes.para;
+    calc();
+  });
   $('uSwap').addEventListener('click', () => {
     const a = $('uFrom').value;
     $('uFrom').value = $('uTo').value;
