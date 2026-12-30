@@ -4,7 +4,7 @@
   "link": "https://www.exchangerate-api.com",
   "base": "USD",
   "atualizado": "2026-12-30T00:02:32Z",
-  "proxima": "2026-12-31T00:25:02Z",
+  "proxima": "2026-12-31T00:31:42Z",
   "taxas": {
     "AED": 3.6725,
     "AFN": 66.870666,
@@ -175,18 +175,18 @@
   },
   "bcb": {
     "fonte": "Banco Central do Brasil, boletins PTAX (dados abertos, ODbL)",
-    "atualizado": "2026-12-30T14:08:13Z",
+    "atualizado": "2026-12-30T16:03:42Z",
     "taxas": {
-      "BRL": 5.6884,
-      "AUD": 1.5441631,
-      "CAD": 1.44295,
-      "CHF": 0.86785,
-      "DKK": 7.04595,
-      "EUR": 0.94255149,
-      "GBP": 0.78641082,
-      "JPY": 162.47,
-      "NOK": 10.0049,
-      "SEK": 10.5835
+      "BRL": 5.6765,
+      "AUD": 1.5414258,
+      "CAD": 1.4397,
+      "CHF": 0.86645,
+      "DKK": 7.03975,
+      "EUR": 0.94170826,
+      "GBP": 0.78536087,
+      "JPY": 162.28,
+      "NOK": 9.9931,
+      "SEK": 10.5567
     }
   }
 }
